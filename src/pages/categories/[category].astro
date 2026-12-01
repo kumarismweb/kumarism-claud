@@ -13,7 +13,7 @@ export async function getStaticPaths() {
   )];
 
   return categories.map((category) => ({
-    params: { category: encodeURIComponent(category) },
+    params: { category },
     props: {
       category,
       posts: posts
