@@ -35,77 +35,30 @@ const { category, posts } = Astro.props;
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width" />
   <title>{category} | Kumarism</title>
-  <meta name="description" content={`${category}カテゴリーの記事一覧です。`} />
+  <meta name="description" content={`${category}の記事。熊本の魅力をKumarismが紹介します。`} /><link rel="stylesheet" href="/styles/site.css" /><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="Kumarism RSS" href="/rss.xml"/>
 </head>
 <body>
-  <header>
-    <a href="/">Kumarism</a>
-    <nav>
-      <a href="/">ホーム</a>
-      <a href="/articles/">記事一覧</a>
-      <a href="/categories/">カテゴリー</a>
-    </nav>
-  </header>
+  <header class="site-header"><div class="header-inner"><a class="site-brand" href="/"><span class="brand-word">Kumarism</span><span class="brand-tagline">For us<br/>For Kumamoto</span></a><nav class="site-nav" aria-label="メインナビ"><a href="/">ホーム</a><a href="/articles/">記事を読む</a><a href="/categories/">カテゴリー</a><a href="/about/">私たちについて</a></nav></div></header>
 
-  <main>
+  <main class="page-shell section-block">
     <p><a href="/categories/">カテゴリー一覧へ戻る</a></p>
-    <h1>{category}</h1>
+    <span class="page-kicker">Category</span><h1 class="page-title">{category}</h1><p class="page-intro">{posts.length} 件の記事</p><div class="listing-grid">
 
     {posts.map((post) => (
-      <article>
-        <h2>
+      <article class="story-card">
+        {post.data.thumbnail && <a class="story-image" href={`/articles/${post.data.slug}/`}><img src={post.data.thumbnail} alt={post.data.title} loading="lazy"/></a>}<div class="story-meta"><span class="story-category">{post.data.category}</span><time>{post.data.publishedAt.toLocaleDateString("ja-JP")}</time></div><h2 class="story-title">
           <a href={`/articles/${post.data.slug}/`}>
             {post.data.title}
           </a>
         </h2>
-        <p>{post.data.description}</p>
+        <p class="story-description">{post.data.description}</p>
         <small>
           {post.data.publishedAt.toLocaleDateString('ja-JP')}
         </small>
       </article>
     ))}
-  </main>
+  </div></main><footer class="site-footer"><div class="footer-inner"><div class="footer-top"><a class="footer-brand" href="/">Kumarism</a><nav class="footer-nav"><a href="/articles/">記事一覧</a><a href="/categories/">カテゴリー</a><a href="/about/">私たちについて</a></nav></div><p class="footer-motto">For us For Kumamoto</p><div class="footer-bottom">© {new Date().getFullYear()} Kumarism くまりずむ</div></div></footer>
 </body>
 </html>
 
-<style>
-  body {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 24px;
-    color: #252525;
-    font-family: sans-serif;
-    line-height: 1.8;
-  }
 
-  header {
-    display: flex;
-    justify-content: space-between;
-    padding-bottom: 20px;
-    border-bottom: 1px solid #eee;
-  }
-
-  header > a {
-    font-size: 24px;
-    font-weight: bold;
-  }
-
-  nav {
-    display: flex;
-    gap: 20px;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  article {
-    padding: 20px 0;
-    border-bottom: 1px solid #eee;
-  }
-
-  article a:hover {
-    text-decoration: underline;
-  }
-</style>

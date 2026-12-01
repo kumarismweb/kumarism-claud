@@ -21,7 +21,14 @@ const { Content } = await render(post);
 <html lang="ja">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#9c3d2f" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={`${post.data.title} | Kumarism`} />
+    <meta property="og:description" content={post.data.description} />
+    <meta property="og:url" content={`https://kumarism.jp/articles/${post.data.slug}/`} />
+    {post.data.thumbnail && <meta property="og:image" content={`https://kumarism.jp${post.data.thumbnail}`} />}
+    <link rel="stylesheet" href="/styles/site.css" /><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="Kumarism RSS" href="/rss.xml"/>
     <title>{post.data.title} | Kumarism</title>
     <meta name="description" content={post.data.description} />
     <link
@@ -31,18 +38,13 @@ const { Content } = await render(post);
   </head>
 
   <body>
-    <header>
-      <a href="/">Kumarism</a>
-    </header>
+    <header class="site-header"><div class="header-inner"><a class="site-brand" href="/"><span class="brand-word">Kumarism</span><span class="brand-tagline">For us<br/>For Kumamoto</span></a><nav class="site-nav" aria-label="メインナビ"><a href="/">ホーム</a><a href="/articles/">記事を読む</a><a href="/categories/">カテゴリー</a><a href="/about/">私たちについて</a></nav></div></header>
 
-    <main>
-      <nav>
-        <a href="/">トップ</a> /
-        <a href="/articles/">記事一覧</a>
-      </nav>
+    <main class="article-layout">
+      <nav class="breadcrumbs" aria-label="パンくず"><a href="/">ホーム</a> › <a href="/articles/">記事一覧</a> › {post.data.category}</nav>
 
       <article>
-        <small>{post.data.category}</small>
+        <header class="article-heading"><span class="page-kicker">{post.data.category}</span>
         <h1>{post.data.title}</h1>
 
         {post.data.thumbnail && (
@@ -53,156 +55,15 @@ const { Content } = await render(post);
           />
         )}
 
-        <p>
-          {post.data.publishedAt.toLocaleDateString('ja-JP')}
-          ／ {post.data.author}
-        </p>
+        <p class="article-byline"><time datetime={post.data.publishedAt.toISOString()}>{post.data.publishedAt.toLocaleDateString("ja-JP")}</time><span>執筆：{post.data.author}</span></p></header>
 
-        <div class="content">
+        <div class="content article-content">
           <Content />
         </div>
-      </article>
 
-      <a href="/articles/">記事一覧へ戻る</a>
-    </main>
+      <div class="article-bottom"><a class="section-link" href={`/categories/${encodeURIComponent(post.data.category)}/`}>{post.data.category}の記事を見る →</a><p><a class="section-link" href="/articles/">記事一覧へ戻る →</a></p></div>
+    </article></main><footer class="site-footer"><div class="footer-inner"><div class="footer-top"><a class="footer-brand" href="/">Kumarism</a><nav class="footer-nav"><a href="/articles/">記事一覧</a><a href="/categories/">カテゴリー</a><a href="/about/">私たちについて</a></nav></div><p class="footer-motto">For us For Kumamoto</p><div class="footer-bottom">© {new Date().getFullYear()} Kumarism くまりずむ</div></div></footer>
   </body>
 </html>
 
-<style>
-  body {
-    max-width: 850px;
-    margin: 0 auto;
-    padding: 24px;
-    color: #252525;
-    font-family: sans-serif;
-    line-height: 1.9;
-  }
 
-  header {
-    padding-bottom: 20px;
-    border-bottom: 1px solid #eee;
-  }
-
-  header a {
-    color: inherit;
-    font-size: 24px;
-    font-weight: bold;
-    text-decoration: none;
-  }
-
-  main {
-    margin-top: 40px;
-  }
-
-  h1 {
-    font-size: 36px;
-  }
-
-  .content {
-    margin: 50px 0;
-    min-width: 0;
-  }
-
-  /*
-   * CMS標準の画像ボタンは ![alt](url) をMarkdownとして保存する。
-   * これは figure.article-image ではないため、旧CSSのfigure専用指定が
-   * 一切当たらず、本文中の文字と画像が同じ行に混在していた。
-   * Markdown画像を独立したブロックとして描画する。
-   */
-  :global(.content p > img),
-  :global(.content p > a > img) {
-    display: block;
-    float: none;
-    clear: both;
-    box-sizing: border-box;
-    width: auto;
-    max-width: 100%;
-    height: auto;
-    margin: 1.25rem 0;
-    vertical-align: initial;
-    border-radius: 8px;
-  }
-
-  :global(.content p > a:has(img)) {
-    display: block;
-    width: fit-content;
-    max-width: 100%;
-  }
-
-  .article-thumbnail {
-    display: block;
-    width: 100%;
-    max-height: 480px;
-    object-fit: cover;
-    border-radius: 12px;
-    margin: 24px 0;
-  }
-
-  /* CMS画像は通常の本文フローに置き、figure標準の左右余白によるズレを防ぐ */
-  :global(.content figure.article-image) {
-    box-sizing: border-box;
-    display: block;
-    float: none;
-    clear: both;
-    max-width: 100%;
-    margin-block: 1.75rem;
-    padding: 0;
-  }
-
-  :global(.content figure.article-image[data-width="50"]) {
-    width: 50%;
-  }
-
-  :global(.content figure.article-image[data-width="75"]) {
-    width: 75%;
-  }
-
-  :global(.content figure.article-image[data-width="100"]) {
-    width: 100%;
-  }
-
-  :global(.content figure.article-image--left) {
-    margin-inline: 0 auto;
-  }
-
-  :global(.content figure.article-image--center) {
-    margin-inline: auto;
-  }
-
-  :global(.content figure.article-image--right) {
-    margin-inline: auto 0;
-  }
-
-  :global(.content figure.article-image img) {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    margin: 0;
-    border-radius: 8px;
-  }
-
-  :global(.content figure.article-image figcaption) {
-    margin-top: 0.55rem;
-    color: #777;
-    font-size: 0.9rem;
-    line-height: 1.6;
-    text-align: center;
-    overflow-wrap: anywhere;
-  }
-
-  @media (max-width: 600px) {
-    body {
-      padding: 16px;
-    }
-
-    h1 {
-      font-size: 28px;
-    }
-
-    :global(.content figure.article-image[data-width="50"]),
-    :global(.content figure.article-image[data-width="75"]) {
-      width: 100%;
-    }
-  }
-</style>
