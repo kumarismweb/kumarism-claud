@@ -128,3 +128,88 @@ CMS.registerEditorComponent({
 
   toPreview: (data) => createImageFigure(data)
 });
+
+// CMS table block: creates an editable Markdown table at the cursor position.
+function splitTableCells(line) {
+  return line.trim().replace(/^\\|/, '').replace(/\\|$/, '').split('|')
+    .map((cell) => cell.trim().replace(/\\\\\\|/g, '|'));
+}
+
+function markdownTableFromData(data) {
+  const headers = String(data.headers || '').split('|').map((cell) => cell.trim()).filter(Boolean);
+  if (!headers.length) headers.push('項目', '内容');
+
+  const rows = String(data.rows || '').split(/\\r?\\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => line.split('|').map((cell) => cell.trim()));
+
+  const escapeCell = (cell) => String(cell ?? '').replace(/\\|/g, '\\\\|').replace(/\\r?\\n/g, ' ');
+  const formatRow = (cells) => '| ' + headers.map((_, index) => escapeCell(cells[index] || '')).join(' | ') + ' |';
+  const separator = '| ' + headers.map(() => '---').join(' | ') + ' |';
+
+  return [formatRow(headers), separator, ...rows.map(formatRow)].join('\\n');
+}
+
+function createTablePreview(markdown) {
+  const wrapper = document.createElement('div');
+  wrapper.style.cssText = 'max-width:100%;overflow-x:auto;padding:12px;border:1px solid #d5deea;border-radius:10px;background:#fff;';
+  const table = document.createElement('table');
+  table.style.cssText = 'width:100%;border-collapse:collapse;font-size:14px;line-height:1.6;';
+  const lines = String(markdown || '').split(/\\r?\\n/).filter(Boolean);
+  const header = splitTableCells(lines[0] || '');
+  const bodyLines = lines.slice(2);
+
+  const makeCell = (tag, value) => {
+    const cell = document.createElement(tag);
+    cell.textContent = value;
+    cell.style.cssText = 'padding:8px 10px;border:1px solid #dbe3ec;text-align:left;vertical-align:top;';
+    if (tag === 'th') cell.style.background = '#f1f5f9';
+    return cell;
+  };
+
+  const thead = document.createElement('thead');
+  const headerRow = document.createElement('tr');
+  header.forEach((value) => headerRow.appendChild(makeCell('th', value)));
+  thead.appendChild(headerRow);
+  table.appendChild(thead);
+
+  const tbody = document.createElement('tbody');
+  bodyLines.forEach((line) => {
+    const row = document.createElement('tr');
+    splitTableCells(line).forEach((value) => row.appendChild(makeCell('td', value)));
+    tbody.appendChild(row);
+  });
+  table.appendChild(tbody);
+  wrapper.appendChild(table);
+  return wrapper;
+}
+
+CMS.registerEditorComponent({
+  id: 'article-table',
+  label: '表（テーブル）を挿入',
+  icon: 'table',
+  fields: [
+    {
+      name: 'headers',
+      label: '見出し行',
+      widget: 'string',
+      hint: '列ごとの見出しを「項目 | 内容」のように | で区切って入力します。'
+    },
+    {
+      name: 'rows',
+      label: 'データ行',
+      widget: 'text',
+      hint: '1行につき1行分のデータを入力し、列は | で区切ります。例：熊本 | 九州'
+    }
+  ],
+  pattern: /^\\s*(?<table>\\|[^\\n]+\\|\\s*\\n\\|[\\s:|-]+\\|\\s*(?:\\n\\|[^\\n]+\\|\\s*)*)\\s*$/m,
+  fromBlock: (match) => {
+    const lines = match.groups.table.split(/\\r?\\n/).filter(Boolean);
+    const headers = splitTableCells(lines[0]).join(' | ');
+    const rows = lines.slice(2).map((line) => splitTableCells(line).join(' | ')).join('\\n');
+    return { headers, rows };
+  },
+  toBlock: (data) => markdownTableFromData(data),
+  toPreview: (data) => createTablePreview(markdownTableFromData(data))
+});
