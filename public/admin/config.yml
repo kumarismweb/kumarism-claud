@@ -77,18 +77,9 @@ collections:
       - label: 本文
         name: body
         widget: markdown
-        buttons:
-          - bold
-          - italic
-          - link
-          - heading-one
-          - heading-two
-          - heading-three
-          - quote
-          - bulleted-list
-          - numbered-list
         editor_components:
           - image
+          - article-image
 
   - name: categories
     label: カテゴリー管理
