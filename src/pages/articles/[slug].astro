@@ -45,6 +45,14 @@ const { Content } = await render(post);
         <small>{post.data.category}</small>
         <h1>{post.data.title}</h1>
 
+        {post.data.thumbnail && (
+          <img
+            src={post.data.thumbnail}
+            alt={post.data.title}
+            class="article-thumbnail"
+          />
+        )}
+
         <p>
           {post.data.publishedAt.toLocaleDateString('ja-JP')}
           ／ {post.data.author}
