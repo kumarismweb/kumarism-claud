@@ -18,23 +18,17 @@ const categories = [...new Set(
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width" />
   <title>カテゴリー一覧 | Kumarism</title>
-  <meta name="description" content="Kumarismの記事カテゴリー一覧です。" />
+  <meta name="description" content="熊本の観光・グルメ・旅の記事をカテゴリーから探せます。" /><link rel="canonical" href="https://kumarism.jp/categories/" /><link rel="stylesheet" href="/styles/site.css" />
 </head>
 <body>
-  <header>
-    <a href="/">Kumarism</a>
-    <nav>
-      <a href="/">ホーム</a>
-      <a href="/articles/">記事一覧</a>
-    </nav>
-  </header>
+  <header class="site-header"><div class="header-inner"><a class="site-brand" href="/"><span class="brand-word">Kumarism</span><span class="brand-tagline">For us<br/>For Kumamoto</span></a><nav class="site-nav" aria-label="メインナビ"><a href="/">ホーム</a><a href="/articles/">記事を読む</a><a href="/categories/" aria-current="page">カテゴリー</a><a href="/about/">私たちについて</a></nav></div></header>
 
-  <main>
-    <h1>カテゴリー一覧</h1>
+  <main class="page-shell section-block"><span class="page-kicker">Explore</span>
+    <h1 class="page-title">カテゴリー一覧</h1><p class="page-intro">気になるテーマから、熊本の魅力を見つけてください。</p>
 
-    <div class="categories">
+    <div class="category-cloud">
       {categories.map((category) => (
-        <a href={`/categories/${category}/`}>
+        <a class="category-pill" href={`/categories/${encodeURIComponent(category)}/`}>
           {category}
           <span>
             {posts.filter((post) => post.data.category === category).length} 記事
@@ -44,68 +38,8 @@ const categories = [...new Set(
     </div>
   </main>
 
-  <footer>
-    <a href="/">Kumarism</a>
-  </footer>
+  </main><footer class="site-footer"><div class="footer-inner"><div class="footer-top"><a class="footer-brand" href="/">Kumarism</a><nav class="footer-nav"><a href="/articles/">記事一覧</a><a href="/about/">私たちについて</a></nav></div><p class="footer-motto">For us For Kumamoto</p><div class="footer-bottom">© {new Date().getFullYear()} Kumarism くまりずむ</div></div></footer>
 </body>
 </html>
 
-<style>
-  body {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 24px;
-    color: #252525;
-    font-family: sans-serif;
-    line-height: 1.8;
-  }
 
-  header {
-    display: flex;
-    justify-content: space-between;
-    padding-bottom: 20px;
-    border-bottom: 1px solid #eee;
-  }
-
-  header > a {
-    font-size: 24px;
-    font-weight: bold;
-  }
-
-  nav {
-    display: flex;
-    gap: 20px;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  main {
-    min-height: 70vh;
-    padding: 40px 0;
-  }
-
-  .categories {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px;
-  }
-
-  .categories > a {
-    padding: 20px;
-    border: 1px solid #eee;
-    display: flex;
-    justify-content: space-between;
-  }
-
-  .categories > a:hover {
-    background: #f7f7f7;
-  }
-
-  span {
-    color: #888;
-    font-size: 12px;
-  }
-</style>
