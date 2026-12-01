@@ -30,14 +30,22 @@ function createImageFigure(data) {
   figure.className = `article-image article-image--${align}`;
   figure.dataset.width = width;
 
+  // Preview styles are inline because the CMS preview is isolated from admin.css.
+  figure.style.cssText = 'box-sizing:border-box;display:block;max-width:100%;margin:18px 0;padding:12px;border:1px solid #d5deea;border-radius:10px;background:#f8fafc;';
+  figure.style.width = width + '%';
+  figure.style.marginLeft = align === 'right' ? 'auto' : '0';
+  figure.style.marginRight = align === 'left' ? 'auto' : '0';
+
   img.src = data.src || '';
   img.alt = data.alt || '';
+  img.style.cssText = 'display:block;width:100%;max-width:100%;height:auto;border-radius:6px;';
 
   figure.appendChild(img);
 
   if (data.caption) {
     const caption = document.createElement('figcaption');
     caption.textContent = data.caption;
+    caption.style.cssText = 'display:block;margin-top:8px;color:#64748b;font-size:13px;line-height:1.6;text-align:center;';
     figure.appendChild(caption);
   }
 
@@ -46,30 +54,34 @@ function createImageFigure(data) {
 
 CMS.registerEditorComponent({
   id: 'article-image',
-  label: '画像（配置・サイズ設定）',
+  label: '画像ブロック（配置・幅・説明文）',
   icon: 'image',
   fields: [
     {
       name: 'src',
-      label: '画像',
-      widget: 'image'
+      label: '画像ファイル',
+      widget: 'image',
+      hint: '本文内に独立した画像ブロックとして挿入します。画像の位置と幅は下の項目で指定できます。'
     },
     {
       name: 'alt',
-      label: '代替テキスト',
+      label: '代替テキスト（画像の説明）',
       widget: 'string',
+      hint: '画像が表示できない場合や読み上げ時に使われます。',
       required: false
     },
     {
       name: 'caption',
-      label: 'キャプション',
+      label: '画像下のキャプション',
       widget: 'string',
+      hint: '公開ページの画像の下に表示されます。空欄なら表示しません。',
       required: false
     },
     {
       name: 'align',
-      label: '配置',
+      label: '横位置',
       widget: 'select',
+      hint: '画像の横方向の位置を選びます。',
       options: [
         { label: '左寄せ', value: 'left' },
         { label: '中央', value: 'center' },
@@ -79,8 +91,9 @@ CMS.registerEditorComponent({
     },
     {
       name: 'width',
-      label: '画像の表示幅',
+      label: '本文に対する画像幅',
       widget: 'select',
+      hint: 'スマートフォンでは小さい幅も画面幅に合わせて表示します。',
       options: [
         { label: '50%', value: '50' },
         { label: '75%', value: '75' },
