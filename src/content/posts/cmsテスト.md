@@ -9,4 +9,4 @@ thumbnail: ''
 draft: false
 ---
 
-あ
+あ![](/images/first-post.webp)
