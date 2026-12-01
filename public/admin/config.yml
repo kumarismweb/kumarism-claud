@@ -77,6 +77,7 @@ collections:
       - label: 本文
         name: body
         widget: markdown
+        hint: "画像を文章から独立させるには、画像の前後で改行を2回入れてください。通常の画像ボタンは本文幅の画像として挿入します。配置や50%・75%幅を指定する場合は「画像ブロック（配置・幅・説明文）」を使ってください。"
         editor_components:
           - image
           - article-image
