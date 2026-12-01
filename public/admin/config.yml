@@ -13,7 +13,7 @@ public_folder: /images
 
 locale: ja
 
-site_url: https://kumarism.jp
+site_url: https://kumarism.kumarism2016.workers.dev
 
 collections:
   - name: posts
