@@ -28,7 +28,7 @@ const { Content } = await render(post);
     <meta property="og:description" content={post.data.description} />
     <meta property="og:url" content={`https://kumarism.jp/articles/${post.data.slug}/`} />
     {post.data.thumbnail && <meta property="og:image" content={`https://kumarism.jp${post.data.thumbnail}`} />}
-    <link rel="stylesheet" href="/styles/site.css" />
+    <link rel="stylesheet" href="/styles/site.css" /><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="Kumarism RSS" href="/rss.xml"/>
     <title>{post.data.title} | Kumarism</title>
     <meta name="description" content={post.data.description} />
     <link
