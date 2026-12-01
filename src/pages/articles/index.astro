@@ -1,79 +1,104 @@
 
 ---
-const posts = await Astro.glob('../../content/posts/*.md');
-const publishedPosts = posts.filter(
-  (post) => post.frontmatter.draft !== true
-);
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('posts'))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) =>
+    b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf()
+  );
 ---
 
-<!doctype html>
 <html lang="ja">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>記事一覧 | Kumarism</title>
-    <meta name="description" content="Kumarismの記事一覧です。" />
-  </head>
-  <body>
-    <header>
-      <a href="/">Kumarism</a>
-    </header>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>記事一覧 | Kumarism</title>
+  <meta name="description" content="Kumarismの記事一覧です。" />
+</head>
+<body>
+  <header>
+    <a href="/">Kumarism</a>
+    <nav>
+      <a href="/">ホーム</a>
+      <a href="/articles/">記事一覧</a>
+      <a href="/categories/">カテゴリー</a>
+    </nav>
+  </header>
 
-    <main>
-      <h1>記事一覧</h1>
+  <main>
+    <h1>記事一覧</h1>
 
-      {publishedPosts.map((post) => (
+    <div class="articles">
+      {posts.map((post) => (
         <article>
-          <h2>
-            <a href={`/articles/${post.frontmatter.slug}/`}>
-              {post.frontmatter.title}
-            </a>
-          </h2>
-          <p>{post.frontmatter.description}</p>
-          <small>{String(post.frontmatter.publishedAt)}</small>
+          <a href={`/articles/${post.data.slug}/`}>
+            {post.data.thumbnail && (
+              <img
+                src={post.data.thumbnail}
+                alt={post.data.title}
+                loading="lazy"
+              />
+            )}
+            <h2>{post.data.title}</h2>
+            <p>{post.data.description}</p>
+            <small>
+              {post.data.category} · {post.data.publishedAt.toLocaleDateString('ja-JP')}
+            </small>
+          </a>
         </article>
       ))}
-    </main>
-
-    <footer>
-      <a href="/">トップページへ戻る</a>
-    </footer>
-  </body>
+    </div>
+  </main>
+</body>
 </html>
 
 <style>
   body {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 24px;
-    color: #252525;
+    margin: 0;
     font-family: sans-serif;
-    line-height: 1.8;
+    color: #222;
   }
-
   header {
-    padding-bottom: 20px;
+    padding: 20px 5%;
     border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
   }
-
-  header a {
-    color: inherit;
-    font-size: 24px;
+  header > a {
     font-weight: bold;
-    text-decoration: none;
+    font-size: 22px;
   }
-
-  article {
-    padding: 24px 0;
-    border-bottom: 1px solid #eee;
+  nav {
+    display: flex;
+    gap: 20px;
   }
-
-  article a {
+  a {
     color: inherit;
     text-decoration: none;
   }
-
-  article a:hover {
-    text-decoration: underline;
+  main {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+  .articles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 28px;
+  }
+  article img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  article h2 {
+    font-size: 20px;
+  }
+  article p, article small {
+    color: #666;
   }
 </style>
