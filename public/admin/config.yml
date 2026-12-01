@@ -6,7 +6,7 @@ backend:
   repo: kumarismweb/kumarism
   branch: main
   auth_type: additions
-  base_url: https://あとで設定する.workers.dev
+  base_url: https://kumarism-cms-auth.kumarism2016.workers.dev
 
 media_folder: /public/images
 public_folder: /images
