@@ -1,0 +1,66 @@
+/* Kumarism CMS: 外側の管理画面と編集フォームを読みやすく整える */
+:root {
+  color-scheme: light;
+  --kumarism-editor-bg: #f5f7fb;
+  --kumarism-editor-border: #d9e0eb;
+  --kumarism-editor-accent: #315f9b;
+}
+
+html, body {
+  min-height: 100%;
+  background: var(--kumarism-editor-bg);
+  color: #202938;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+/* フォームの入力欄を広く、操作しやすく */
+input, textarea, select, [contenteditable="true"] {
+  font: inherit;
+  line-height: 1.65;
+}
+
+input, textarea, select {
+  box-sizing: border-box;
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+textarea {
+  min-height: 10rem;
+  padding: 0.8rem 1rem;
+  resize: vertical;
+}
+
+button {
+  font: inherit;
+}
+
+/* マークダウン本文に表示される画像ブロックの視認性 */
+figure.article-image {
+  box-sizing: border-box;
+  display: block;
+  max-width: 100%;
+  margin: 1.5rem auto;
+  padding: 0.85rem;
+  border: 1px solid var(--kumarism-editor-border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+figure.article-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+figure.article-image figcaption {
+  margin-top: 0.6rem;
+  color: #657184;
+  font-size: 0.9rem;
+  text-align: center;
+}
