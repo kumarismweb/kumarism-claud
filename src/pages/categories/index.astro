@@ -34,7 +34,7 @@ const categories = [...new Set(
 
     <div class="categories">
       {categories.map((category) => (
-        <a href={`/categories/${encodeURIComponent(category)}/`}>
+        <a href={`/categories/${category}/`}>
           {category}
           <span>
             {posts.filter((post) => post.data.category === category).length} 記事
