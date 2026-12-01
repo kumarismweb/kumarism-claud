@@ -1,0 +1,73 @@
+
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: kumarismweb/kumarism
+  branch: main
+  auth_type: additions
+  base_url: https://あとで設定する.workers.dev
+
+media_folder: /public/images
+public_folder: /images
+
+locale: ja
+
+site_url: https://kumarism.jp
+
+collections:
+  - name: posts
+    label: 記事
+    label_singular: 記事
+    folder: /src/content/posts
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    sortable_fields:
+      - publishedAt
+      - title
+    fields:
+      - label: タイトル
+        name: title
+        widget: string
+
+      - label: URLスラッグ
+        name: slug
+        widget: string
+        hint: URLに使用する半角英数字の識別名
+
+      - label: 概要
+        name: description
+        widget: text
+
+      - label: カテゴリー
+        name: category
+        widget: string
+
+      - label: 公開日
+        name: publishedAt
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+
+      - label: 著者
+        name: author
+        widget: string
+
+      - label: アイキャッチ画像
+        name: thumbnail
+        widget: image
+        required: false
+
+      - label: 下書き
+        name: draft
+        widget: boolean
+        default: false
+
+      - label: 本文
+        name: body
+        widget: markdown
