@@ -1,0 +1,111 @@
+
+---
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection(
+    'posts',
+    ({ data }) => data.draft !== true
+  );
+
+  const categories = [...new Set(
+    posts.map((post) => post.data.category)
+  )];
+
+  return categories.map((category) => ({
+    params: { category: encodeURIComponent(category) },
+    props: {
+      category,
+      posts: posts
+        .filter((post) => post.data.category === category)
+        .sort(
+          (a, b) =>
+            b.data.publishedAt.getTime() - a.data.publishedAt.getTime()
+        )
+    }
+  }));
+}
+
+const { category, posts } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>{category} | Kumarism</title>
+  <meta name="description" content={`${category}カテゴリーの記事一覧です。`} />
+</head>
+<body>
+  <header>
+    <a href="/">Kumarism</a>
+    <nav>
+      <a href="/">ホーム</a>
+      <a href="/articles/">記事一覧</a>
+      <a href="/categories/">カテゴリー</a>
+    </nav>
+  </header>
+
+  <main>
+    <p><a href="/categories/">カテゴリー一覧へ戻る</a></p>
+    <h1>{category}</h1>
+
+    {posts.map((post) => (
+      <article>
+        <h2>
+          <a href={`/articles/${post.data.slug}/`}>
+            {post.data.title}
+          </a>
+        </h2>
+        <p>{post.data.description}</p>
+        <small>
+          {post.data.publishedAt.toLocaleDateString('ja-JP')}
+        </small>
+      </article>
+    ))}
+  </main>
+</body>
+</html>
+
+<style>
+  body {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px;
+    color: #252525;
+    font-family: sans-serif;
+    line-height: 1.8;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+  }
+
+  header > a {
+    font-size: 24px;
+    font-weight: bold;
+  }
+
+  nav {
+    display: flex;
+    gap: 20px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  article {
+    padding: 20px 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  article a:hover {
+    text-decoration: underline;
+  }
+</style>
