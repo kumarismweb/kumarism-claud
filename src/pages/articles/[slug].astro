@@ -103,6 +103,32 @@ const { Content } = await render(post);
     min-width: 0;
   }
 
+  /*
+   * CMS標準の画像ボタンは ![alt](url) をMarkdownとして保存する。
+   * これは figure.article-image ではないため、旧CSSのfigure専用指定が
+   * 一切当たらず、本文中の文字と画像が同じ行に混在していた。
+   * Markdown画像を独立したブロックとして描画する。
+   */
+  :global(.content p > img),
+  :global(.content p > a > img) {
+    display: block;
+    float: none;
+    clear: both;
+    box-sizing: border-box;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    margin: 1.25rem 0;
+    vertical-align: initial;
+    border-radius: 8px;
+  }
+
+  :global(.content p > a:has(img)) {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+  }
+
   .article-thumbnail {
     display: block;
     width: 100%;
