@@ -112,4 +112,62 @@ const { Content } = await render(post);
     margin: 24px 0;
   }
 
+
+/* CMSで挿入した画像 */
+:global(.article-image) {
+  display: block;
+  max-width: 100%;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+:global(.article-image[data-width="50"]) {
+  width: 50%;
+}
+
+:global(.article-image[data-width="75"]) {
+  width: 75%;
+}
+
+:global(.article-image[data-width="100"]) {
+  width: 100%;
+}
+
+:global(.article-image--left) {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+:global(.article-image--center) {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+:global(.article-image--right) {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+:global(.article-image img) {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+:global(.article-image figcaption) {
+  margin-top: 8px;
+  color: #777;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  :global(.article-image[data-width="50"]),
+  :global(.article-image[data-width="75"]) {
+    width: 100%;
+  }
+}
+
+
 </style>
