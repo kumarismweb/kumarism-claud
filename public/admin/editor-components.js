@@ -90,14 +90,15 @@ CMS.registerEditorComponent({
     }
   ],
 
-  pattern: /^<figure class="article-image article-image--(?<align>left|center|right)" data-width="(?<width>50|75|100)"><img src="(?<src>[^"]*)" alt="(?<alt>[^"]*)"><figcaption>(?<caption>[\s\S]*?)<\/figcaption><\/figure>$/m,
+  // Caption is optional; tolerate whitespace/newlines in the saved HTML.
+  pattern: /^\\s*<figure\\s+class="article-image article-image--(?<align>left|center|right)"\\s+data-width="(?<width>50|75|100)"\\s*>\\s*<img\\s+src="(?<src>[^"]*)"\\s+alt="(?<alt>[^"]*)"\\s*\\/?>\\s*(?:<figcaption>(?<caption>[\\s\\S]*?)<\\/figcaption>\\s*)?<\\/figure>\\s*$/m,
 
   fromBlock: (match) => ({
     align: match.groups.align,
     width: match.groups.width,
     src: decodeHTML(match.groups.src),
     alt: decodeHTML(match.groups.alt),
-    caption: decodeHTML(match.groups.caption)
+    caption: decodeHTML(match.groups.caption ?? '')
   }),
 
   toBlock: (data) => {
