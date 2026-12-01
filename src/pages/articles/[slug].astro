@@ -1,0 +1,96 @@
+---
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection(
+    'posts',
+    ({ data }) => data.draft !== true
+  );
+
+  return posts.map((post) => ({
+    params: { slug: post.data.slug },
+    props: { post }
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{post.data.title} | Kumarism</title>
+    <meta name="description" content={post.data.description} />
+    <link
+      rel="canonical"
+      href={`https://kumarism.jp/articles/${post.data.slug}/`}
+    />
+  </head>
+
+  <body>
+    <header>
+      <a href="/">Kumarism</a>
+    </header>
+
+    <main>
+      <nav>
+        <a href="/">トップ</a> /
+        <a href="/articles/">記事一覧</a>
+      </nav>
+
+      <article>
+        <small>{post.data.category}</small>
+        <h1>{post.data.title}</h1>
+
+        <p>
+          {post.data.publishedAt.toLocaleDateString('ja-JP')}
+          ／ {post.data.author}
+        </p>
+
+        <div class="content">
+          <Content />
+        </div>
+      </article>
+
+      <a href="/articles/">記事一覧へ戻る</a>
+    </main>
+  </body>
+</html>
+
+<style>
+  body {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 24px;
+    color: #252525;
+    font-family: sans-serif;
+    line-height: 1.9;
+  }
+
+  header {
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+  }
+
+  header a {
+    color: inherit;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  main {
+    margin-top: 40px;
+  }
+
+  h1 {
+    font-size: 36px;
+  }
+
+  .content {
+    margin: 50px 0;
+  }
+</style>
