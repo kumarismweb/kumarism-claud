@@ -13,6 +13,9 @@ public_folder: /images
 
 locale: ja
 
+# WordPressの「下書き・レビュー・公開」に近い編集フロー
+publish_mode: editorial_workflow
+
 site_url: https://kumarism.kumarism2016.workers.dev
 
 collections:
@@ -25,7 +28,9 @@ collections:
     extension: md
     format: frontmatter
     slug: "{{slug}}"
-    summary: "{{title}}"
+    summary: "{{title}} — {{category}}"
+    thumbnail: thumbnail
+    preview_path: "/articles/{{slug}}/"
     sortable_fields:
       - publishedAt
       - title
@@ -69,15 +74,16 @@ collections:
         widget: image
         required: false
 
-      - label: 下書き
+      - label: 下書き（公開しない）
         name: draft
         widget: boolean
         default: false
+        hint: 公開ページには表示されません。公開する場合はチェックを外してください。
 
       - label: 本文
         name: body
-        widget: markdown
-        hint: "画像を文章から独立させるには、画像の前後で改行を2回入れてください。通常の画像ボタンは本文幅の画像として挿入します。配置や50%・75%幅は「画像ブロック（配置・幅・説明文）」、表は「表（テーブル）を挿入」から追加できます。表の見出し・データ列は | で区切り、データは1行ずつ入力します。"
+        widget: richtext
+        hint: "WordPressのブロックエディターに近いビジュアル編集を使用できます。段落・見出し・リスト・引用・リンク・画像などをツールバーから追加してください。画像の配置や幅・説明文は「画像ブロック」、表は「表を挿入」から編集できます。"
         editor_components:
           - image
           - article-image
