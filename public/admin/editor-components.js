@@ -126,6 +126,31 @@ CMS.registerEditorComponent({
     return `<figure class="article-image article-image--${align}" data-width="${width}"><img src="${escapeHTML(data.src)}" alt="${escapeHTML(data.alt)}"><figcaption>${escapeHTML(data.caption)}</figcaption></figure>`;
   },
 
+  htmlSelector: 'figure.article-image',
+  fromBlockHTML: (element) => ({
+    align: element.classList.contains('article-image--left') ? 'left' : element.classList.contains('article-image--right') ? 'right' : 'center',
+    width: element.dataset.width || '100',
+    src: element.querySelector('img')?.getAttribute('src') || '',
+    alt: element.querySelector('img')?.getAttribute('alt') || '',
+    caption: element.querySelector('figcaption')?.textContent || ''
+  }),
+  toBlockHTML: (data = {}) => {
+    const figure = document.createElement('figure');
+    const img = document.createElement('img');
+    const align = ['left', 'center', 'right'].includes(data.align) ? data.align : 'center';
+    const width = ['50', '75', '100'].includes(String(data.width)) ? String(data.width) : '100';
+    figure.className = `article-image article-image--${align}`;
+    figure.dataset.width = width;
+    img.setAttribute('src', data.src || '');
+    img.setAttribute('alt', data.alt || '');
+    figure.appendChild(img);
+    if (data.caption) {
+      const caption = document.createElement('figcaption');
+      caption.textContent = data.caption;
+      figure.appendChild(caption);
+    }
+    return figure;
+  },
   toPreview: (data) => createImageFigure(data)
 });
 
@@ -211,6 +236,32 @@ CMS.registerEditorComponent({
     return { headers, rows };
   },
   toBlock: (data) => markdownTableFromData(data),
+  htmlSelector: 'table.article-table',
+  fromBlockHTML: (element) => ({
+    headers: [...element.querySelectorAll('thead th')].map((cell) => cell.textContent || '').join(' | '),
+    rows: [...element.querySelectorAll('tbody tr')].map((row) => [...row.cells].map((cell) => cell.textContent || '').join(' | ')).join('\\n')
+  }),
+  toBlockHTML: (data = {}) => {
+    const source = markdownTableFromData(data).split(/\\r?\\n/);
+    const table = document.createElement('table');
+    table.className = 'article-table';
+    const makeRow = (line, tag) => {
+      const row = document.createElement('tr');
+      splitTableCells(line).forEach((value) => {
+        const cell = document.createElement(tag);
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+      return row;
+    };
+    const thead = document.createElement('thead');
+    thead.appendChild(makeRow(source[0], 'th'));
+    table.appendChild(thead);
+    const tbody = document.createElement('tbody');
+    source.slice(2).forEach((line) => tbody.appendChild(makeRow(line, 'td')));
+    table.appendChild(tbody);
+    return table;
+  },
   toPreview: (data) => createTablePreview(markdownTableFromData(data))
 });
 
@@ -263,6 +314,13 @@ CMS.registerEditorComponent({
     const title = data.title || ({ info: '補足', tip: 'ポイント', warning: '注意' }[type]);
     return `<aside class="article-callout article-callout--${type}"><strong>${esc(title)}</strong><p>${esc(data.text || '')}</p></aside>`;
   },
+  htmlSelector: 'aside.article-callout',
+  fromBlockHTML: (element) => ({
+    type: [...element.classList].find((name) => name.startsWith('article-callout--'))?.replace('article-callout--', '') || 'info',
+    title: element.querySelector('strong')?.textContent || '',
+    text: element.querySelector('p')?.textContent || ''
+  }),
+  toBlockHTML: (data = {}) => createCallout(data),
   toPreview: (data) => createCallout(data)
 });
 
@@ -283,6 +341,25 @@ CMS.registerEditorComponent({
     const label = escapeHTML(data.label || '詳しく見る');
     const target = data.newTab ? ' target="_blank" rel="noopener noreferrer"' : '';
     return `<p class="article-button-wrap"><a class="article-button" href="${url}"${target}>${label}</a></p>`;
+  },
+  htmlSelector: 'p.article-button-wrap',
+  fromBlockHTML: (element) => {
+    const link = element.querySelector('a.article-button');
+    return { label: link?.textContent || '', url: link?.getAttribute('href') || '', newTab: link?.getAttribute('target') === '_blank' };
+  },
+  toBlockHTML: (data = {}) => {
+    const p = document.createElement('p');
+    p.className = 'article-button-wrap';
+    const a = document.createElement('a');
+    a.className = 'article-button';
+    a.setAttribute('href', data.url || '#');
+    a.textContent = data.label || '詳しく見る';
+    if (data.newTab) {
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener noreferrer');
+    }
+    p.appendChild(a);
+    return p;
   },
   toPreview: (data = {}) => {
     const p = document.createElement('p');
