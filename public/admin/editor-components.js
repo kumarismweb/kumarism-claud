@@ -251,15 +251,15 @@ CMS.registerEditorComponent({
     { name: 'title', label: '見出し', widget: 'string', required: false },
     { name: 'text', label: '本文', widget: 'text' }
   ],
-  pattern: /^<aside class="article-callout article-callout--(?<type>info|tip|warning)"><strong>(?<title>[\\s\\S]*?)<\\/strong><p>(?<text>[\\s\\S]*?)<\\/p><\\/aside>$/m,
+  pattern: /^<aside class="article-callout article-callout--(?<type>info|tip|warning)"><strong>(?<title>[\s\S]*?)<\/strong><p>(?<text>[\s\S]*?)<\/p><\/aside>$/m,
   fromBlock: (match) => ({
     type: match.groups.type,
     title: match.groups.title,
-    text: match.groups.text.replace(/<br\\s*\\/?>/gi, '\\n')
+    text: match.groups.text.replace(/<br\s*\/?>/gi, '\n')
   }),
   toBlock: (data = {}) => {
     const type = ['info', 'tip', 'warning'].includes(data.type) ? data.type : 'info';
-    const esc = (v) => escapeHTML(v).replace(/\\r?\\n/g, '<br>');
+    const esc = (v) => escapeHTML(v).replace(/\r?\n/g, '<br>');
     const title = data.title || ({ info: '補足', tip: 'ポイント', warning: '注意' }[type]);
     return `<aside class="article-callout article-callout--${type}"><strong>${esc(title)}</strong><p>${esc(data.text || '')}</p></aside>`;
   },
@@ -276,7 +276,7 @@ CMS.registerEditorComponent({
     { name: 'url', label: 'リンク先URL', widget: 'string' },
     { name: 'newTab', label: '新しいタブで開く', widget: 'boolean', default: false }
   ],
-  pattern: /^<p class="article-button-wrap"><a class="article-button" href="(?<url>[^"]*)"(?<target> target="_blank" rel="noopener noreferrer")?>(?<label>[\\s\\S]*?)<\\/a><\\/p>$/m,
+  pattern: /^<p class="article-button-wrap"><a class="article-button" href="(?<url>[^"]*)"(?<target> target="_blank" rel="noopener noreferrer")?>(?<label>[\s\S]*?)<\/a><\/p>$/m,
   fromBlock: (match) => ({ url: decodeHTML(match.groups.url), label: decodeHTML(match.groups.label), newTab: Boolean(match.groups.target) }),
   toBlock: (data = {}) => {
     const url = escapeHTML(data.url || '#');
