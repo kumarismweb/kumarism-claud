@@ -9,9 +9,9 @@
   </head>
   <body>
     <script defer src="/admin/dashboard.js"></script>
-    <script defer src="/admin/editor-shell.js"></script>
+    <!-- Sveltia owns the editor, auth and save/publish lifecycle.
+         Do not inject a second editor chrome over its DOM. -->
     <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
     <script src="/admin/editor-components.js"></script>
-    <script src="/admin/editor-enhancements.js"></script>
   </body>
 </html>
