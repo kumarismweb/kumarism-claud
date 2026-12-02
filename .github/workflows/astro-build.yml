@@ -16,3 +16,6 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: node --check functions/auth-worker/index.js
       - run: npm run build
+      # Validate the exact Wrangler configuration used by Cloudflare before
+      # the Cloudflare Git integration attempts a preview deployment.
+      - run: npx --yes wrangler@4 deploy --dry-run --config wrangler.jsonc
