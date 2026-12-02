@@ -4,7 +4,7 @@
   const $=(s,root=document)=>root.querySelector(s);
   const visible=el=>!!(el&&el.getClientRects().length);
   const editor=()=>[...document.querySelectorAll('[contenteditable="true"]')].find(el=>visible(el)&&el.getBoundingClientRect().height>100);
-  const routeIsEditor=()=>/#\/collections\/posts\/(new|[^/?]+)\/?(?:\?|$)/.test(location.hash)||/#\/collections\/posts\/new/.test(location.hash);
+  const routeIsEditor=()=>/#\/collections\/posts\/(?:entries\/)?(?:new|[^/?]+)(?:\/[^/?]+)?(?:\?|$)/.test(location.hash)||/#\/collections\/posts\/new/.test(location.hash);
   const cmsButtons=()=>[...document.querySelectorAll('button,[role="button"]')].filter(visible);
   function clickCms(pattern){const b=cmsButtons().find(el=>pattern.test((el.innerText||el.getAttribute('aria-label')||el.title||'').trim()));if(b)b.click();return !!b}
   function make(tag,cls,html=''){const el=document.createElement(tag);el.className=cls;el.innerHTML=html;return el}
