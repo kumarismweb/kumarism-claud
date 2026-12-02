@@ -3,15 +3,14 @@
   const isPostRoute=()=>{const route=decodeURIComponent(location.hash||'');return /#\/collections\/posts\/(?:entries\/)?(?:new|[^/?]+)(?:\/[^/?]+)?(?:\?|$)/.test(route)};
   const hasPostEditor=()=>isPostRoute()&&!!document.querySelector('#nc-root')&&
     [...document.querySelectorAll('#nc-root [contenteditable="true"],#nc-root [data-lexical-editor="true"]')].some(visible);
-  let active=false,observer,relocateFields=()=>{};
+  let active=false,observer;
   const cmsButtons=()=>[...document.querySelectorAll('button,[role="button"]')].filter(visible);
   const clickCms=re=>{const b=cmsButtons().find(e=>re.test((e.innerText||e.getAttribute('aria-label')||e.title||'').trim()));b?.click();return !!b};
   const titleField=()=>[...document.querySelectorAll('input')].find(e=>visible(e)&&/title|タイトル/i.test([e.name,e.placeholder,e.getAttribute('aria-label')].join(' ')));
   const title=()=>titleField()?.value||'タイトルなし';
   function remove(){['.km-editor-adminbar','.km-editor-header','.km-editor-inspector','.km-editor-metadrawer'].forEach(s=>$(s)?.remove());document.body.classList.remove('km-editor-active');active=false}
   function mount(){
-    const editable=[...document.querySelectorAll('[contenteditable=true]')].find(e=>visible(e)&&e.getBoundingClientRect().height>100);
-    if(!isEditor()){if(active)remove();return} if(active)return;active=true;document.body.classList.add('km-editor-active');
+    if(!hasPostEditor()){if(active)remove();return} if(active)return;active=true;document.body.classList.add('km-editor-active');
     const top=document.createElement('header');top.className='km-editor-adminbar';top.innerHTML='<a href="/" aria-label="サイト表示">◉ Kumarism</a><a href="/">くまりずむ ↗</a><button data-action="search">⌕ 検索 Ctrl+K</button><a href="/admin/#/collections/posts">コメント <b>0</b></a><a href="/admin/#/collections/posts/new">＋ 新規</a><a href="/admin/#/collections/settings">SANGO / プラグイン</a><span class="km-spacer"></span><span>こんにちは、管理者 さん　<b class="km-avatar">K</b></span>';
     const bar=document.createElement('nav');bar.className='km-editor-header';bar.innerHTML='<button title="投稿一覧へ" data-action="back">‹</button><button class="km-editor-add" title="ブロック追加" data-action="add">＋</button><button title="元に戻す" data-action="undo">↶</button><button title="やり直す" data-action="redo">↷</button><button title="アウトライン" data-action="outline">☷</button><span class="km-editor-titlepill" data-titlepill>タイトルなし・投稿</span><span style="flex:1"></span><button data-action="save">下書き保存</button><button data-action="open-site" title="公開サイトの記事を別タブで開く">記事を開く ↗</button><button class="km-editor-toggle is-active" title="設定パネル" data-action="inspector">☷</button><button class="km-editor-publish" data-action="publish">公開</button><button title="その他" data-action="more">⋮</button>';
     const panel=document.createElement('aside');panel.className='km-editor-inspector';panel.innerHTML='<div class="km-editor-inspector__tabs"><strong>投稿設定</strong><button class="km-editor-inspector__close" data-action="close">×</button></div><div class="km-editor-inspector__body"><p class="km-editor-inspector__unsupported">投稿設定をサイドバーへ移す公式APIはCMSにありません。DOMを強制移動するとCMSの再描画や保存が壊れる可能性があるため、設定欄はここへ偽表示せず、CMS標準欄を利用してください。</p></div>';
@@ -24,5 +23,5 @@
     document.addEventListener('input',refresh,true);
     document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.querySelector('input[type=search]')?.focus()}});
   }
-  observer=new MutationObserver(()=>{if(isEditor()){mount();relocateFields()}else if(active)remove()});observer.observe(document.body,{childList:true,subtree:true});window.addEventListener('hashchange',()=>setTimeout(mount,250));setTimeout(mount,800);setTimeout(mount,1800);
+  observer=new MutationObserver(()=>{if(hasPostEditor())mount();else if(active)remove()});observer.observe(document.body,{childList:true,subtree:true});window.addEventListener('hashchange',()=>setTimeout(mount,250));setTimeout(mount,800);setTimeout(mount,1800);
 })();
