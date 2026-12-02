@@ -113,3 +113,8 @@ body.km-editor-active .lexical-root [data-lexical-text=true]{font-family:inherit
 body.km-editor-active .lexical-root p{margin:1.15em 0!important}
 body.km-editor-active .lexical-root h1,body.km-editor-active .lexical-root h2,body.km-editor-active .lexical-root h3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif!important;line-height:1.45!important}
 body.km-editor-active .km-editor-metadrawer{max-height:42vh;overflow:auto}
+
+/* Temporarily remove all Sveltia split-preview UI; editing only. */
+body.km-editor-active iframe.preview{display:none!important}
+body.km-editor-active button[aria-label*="preview" i],body.km-editor-active button[title*="preview" i],body.km-editor-active button[aria-label*="プレビュー"],body.km-editor-active button[title*="プレビュー"]{display:none!important}
+body.km-editor-active [class*="preview-pane"],body.km-editor-active [class*="PreviewPane"]{display:none!important}
