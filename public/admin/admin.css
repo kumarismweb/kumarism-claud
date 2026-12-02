@@ -191,3 +191,42 @@ body.km-editor-active .km-sidebar-native-field {
   background: #fff !important;
   color: #000 !important;
 }
+
+/* Apply the requested monochrome palette only while the authenticated post editor is mounted. */
+body.km-editor-active,
+body.km-editor-active #nc-root,
+body.km-editor-active #nc-root *,
+body.km-editor-active .km-editor-adminbar,
+body.km-editor-active .km-editor-header,
+body.km-editor-active .km-editor-inspector,
+body.km-editor-active .km-editor-metadrawer {
+  color-scheme: light !important;
+  background-color: #fff !important;
+  color: #000 !important;
+}
+body.km-editor-active .km-editor-adminbar {
+  border-bottom: 1px solid #ddd !important;
+}
+body.km-editor-active .km-editor-header,
+body.km-editor-active .km-editor-inspector,
+body.km-editor-active .km-editor-metadrawer {
+  border-color: #ddd !important;
+}
+body.km-editor-active #nc-root input,
+body.km-editor-active #nc-root textarea,
+body.km-editor-active #nc-root select,
+body.km-editor-active #nc-root button,
+body.km-editor-active #nc-root [role="combobox"],
+body.km-editor-active #nc-root [role="listbox"] {
+  background: #fff !important;
+  color: #000 !important;
+  border-color: #bbb !important;
+}
+body.km-editor-active .km-editor-inspector__unsupported {
+  margin: 0;
+  padding: 10px;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #000;
+  line-height: 1.7;
+}
