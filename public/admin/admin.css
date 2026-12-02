@@ -104,3 +104,12 @@ body.km-editor-active [contenteditable=true]{background:#fff!important;color:#1d
 body.km-editor-active .km-editor-inspector:not([hidden])~.km-editor-metadrawer{right:300px}
 .km-editor-inspector__summary p{margin:10px 0}.km-editor-inspector__summary small{color:#646970}
 @media(max-width:760px){.km-editor-header{gap:3px;padding:0 5px}.km-editor-header .km-editor-titlepill{display:none}.km-editor-inspector{width:min(300px,90vw)}}
+
+/* Sveltia CMS uses Lexical for rich text; the editor is .lexical-root, not a generic contenteditable. */
+body.km-editor-active #nc-root{padding-top:88px!important;padding-bottom:52px!important;box-sizing:border-box}
+body.km-editor-active .lexical-root{box-sizing:border-box!important;min-height:420px!important;width:min(860px,100%)!important;margin:24px auto!important;padding:28px clamp(18px,5vw,64px)!important;background:#fff!important;color:#1d2327!important;border:1px solid #e0e0e0!important;border-radius:2px!important;font-family:Georgia,"Noto Serif JP",serif!important;font-size:18px!important;line-height:1.9!important}
+body.km-editor-active .lexical-root:focus-within{outline:1px solid #2271b1!important;outline-offset:0!important}
+body.km-editor-active .lexical-root [data-lexical-text=true]{font-family:inherit!important}
+body.km-editor-active .lexical-root p{margin:1.15em 0!important}
+body.km-editor-active .lexical-root h1,body.km-editor-active .lexical-root h2,body.km-editor-active .lexical-root h3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif!important;line-height:1.45!important}
+body.km-editor-active .km-editor-metadrawer{max-height:42vh;overflow:auto}
