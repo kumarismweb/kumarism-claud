@@ -21,7 +21,7 @@
       bar.children[2].addEventListener('click',()=>{const p=document.createElement('p');p.innerHTML='<br>';root.append(p);selectBlock(p);notify();});
     }
     if(!panel){panel=document.createElement('aside');panel.className='km-block-navigator';panel.hidden=true;panel.innerHTML='<div class="km-block-navigator__head"><span>ブロック一覧</span><span>ドラッグで順序変更</span></div><div class="km-block-navigator__items"></div>';document.body.append(panel);items=panel.querySelector('.km-block-navigator__items');}
-    root.addEventListener('click',e=>{const block=e.target.closest(':scope > *');if(block)selectBlock(block)},true);
+    root.addEventListener('click',e=>{let block=e.target;while(block&&block.parentElement!==root)block=block.parentElement;if(block&&block.parentElement===root)selectBlock(block)},true);
     root.addEventListener('input',render);new MutationObserver(render).observe(root,{childList:true,subtree:true,characterData:true});render();
   }
   const observer=new MutationObserver(()=>{if(!root||!root.isConnected){root=null;panel=null;items=null;}if(!root&&findEditor())setup();});observer.observe(document.body,{childList:true,subtree:true});
