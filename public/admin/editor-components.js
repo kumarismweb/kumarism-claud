@@ -103,8 +103,8 @@ CMS.registerEditorComponent({
     }
   ],
 
-  // Caption is optional; tolerate whitespace/newlines in the saved HTML.
-  pattern: /^\\s*<figure\\s+class="article-image article-image--(?<align>left|center|right)"\\s+data-width="(?<width>50|75|100)"\\s*>\\s*<img\\s+src="(?<src>[^"]*)"\\s+alt="(?<alt>[^"]*)"\\s*\\/?>\\s*(?:<figcaption>(?<caption>[\\s\\S]*?)<\\/figcaption>\\s*)?<\\/figure>\\s*$/m,
+  // Optional caption, including whitespace in stored HTML.
+  pattern: /^\s*<figure\s+class="article-image article-image--(?<align>left|center|right)"\s+data-width="(?<width>50|75|100)"\s*>\s*<img\s+src="(?<src>[^"]*)"\s+alt="(?<alt>[^"]*)"\s*\/?>\s*(?:<figcaption>(?<caption>[\s\S]*?)<\/figcaption>\s*)?<\/figure>\s*$/m,
 
   fromBlock: (match) => ({
     align: match.groups.align,
@@ -224,7 +224,7 @@ CMS.registerEditorComponent({
       hint: '1行につき1行分のデータを入力し、列は | で区切ります。例：熊本 | 九州'
     }
   ],
-  pattern: /^\\s*(?<table>\\|[^\\n]+\\|\\s*\\n\\|[\\s:|-]+\\|\\s*(?:\\n\\|[^\\n]+\\|\\s*)*)\\s*$/m,
+  pattern: /^\s*(?<table>\|[^\n]+\|\s*\n\|[\s:|-]+\|\s*(?:\n\|[^\n]+\|\s*)*)\s*$/m,
   fromBlock: (match) => {
     const lines = match.groups.table.split(/\\r?\\n/).filter(Boolean);
     const headers = splitTableCells(lines[0]).join(' | ');
