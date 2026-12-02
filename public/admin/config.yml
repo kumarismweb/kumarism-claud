@@ -18,6 +18,11 @@ publish_mode: editorial_workflow
 
 site_url: https://kumarism.kumarism2016.workers.dev
 
+# CMSのプレビュー機能と右側の分割ペインを無効化
+editor:
+  preview: false
+  second_pane: false
+
 collections:
   - name: posts
     label: 記事
@@ -30,7 +35,6 @@ collections:
     slug: "{{slug}}"
     summary: "{{title}} — {{category}}"
     thumbnail: thumbnail
-    preview_path: "/articles/{{slug}}/"
     sortable_fields:
       - publishedAt
       - title
