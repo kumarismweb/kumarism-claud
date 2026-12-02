@@ -103,8 +103,8 @@ CMS.registerEditorComponent({
     }
   ],
 
-  // Caption is optional; tolerate whitespace/newlines in the saved HTML.
-  pattern: /^\\s*<figure\\s+class="article-image article-image--(?<align>left|center|right)"\\s+data-width="(?<width>50|75|100)"\\s*>\\s*<img\\s+src="(?<src>[^"]*)"\\s+alt="(?<alt>[^"]*)"\\s*\\/?>\\s*(?:<figcaption>(?<caption>[\\s\\S]*?)<\\/figcaption>\\s*)?<\\/figure>\\s*$/m,
+  // Optional caption, including whitespace in stored HTML.
+  pattern: /^\s*<figure\s+class="article-image article-image--(?<align>left|center|right)"\s+data-width="(?<width>50|75|100)"\s*>\s*<img\s+src="(?<src>[^"]*)"\s+alt="(?<alt>[^"]*)"\s*\/?>\s*(?:<figcaption>(?<caption>[\s\S]*?)<\/figcaption>\s*)?<\/figure>\s*$/m,
 
   fromBlock: (match) => ({
     align: match.groups.align,
@@ -126,29 +126,50 @@ CMS.registerEditorComponent({
     return `<figure class="article-image article-image--${align}" data-width="${width}"><img src="${escapeHTML(data.src)}" alt="${escapeHTML(data.alt)}"><figcaption>${escapeHTML(data.caption)}</figcaption></figure>`;
   },
 
+  htmlSelector: 'figure.article-image',
+  fromBlockHTML: (element) => ({
+    align: element.classList.contains('article-image--left') ? 'left' : element.classList.contains('article-image--right') ? 'right' : 'center',
+    width: element.dataset.width || '100',
+    src: element.querySelector('img')?.getAttribute('src') || '',
+    alt: element.querySelector('img')?.getAttribute('alt') || '',
+    caption: element.querySelector('figcaption')?.textContent || ''
+  }),
+  toBlockHTML: (data = {}) => {
+    const figure = document.createElement('figure');
+    const img = document.createElement('img');
+    const align = ['left', 'center', 'right'].includes(data.align) ? data.align : 'center';
+    const width = ['50', '75', '100'].includes(String(data.width)) ? String(data.width) : '100';
+    figure.className = `article-image article-image--${align}`;
+    figure.dataset.width = width;
+    img.setAttribute('src', data.src || '');
+    img.setAttribute('alt', data.alt || '');
+    figure.appendChild(img);
+    if (data.caption) {
+      const caption = document.createElement('figcaption');
+      caption.textContent = data.caption;
+      figure.appendChild(caption);
+    }
+    return figure;
+  },
   toPreview: (data) => createImageFigure(data)
 });
 
 // CMS table block: creates an editable Markdown table at the cursor position.
 function splitTableCells(line) {
-  return line.trim().replace(/^\\|/, '').replace(/\\|$/, '').split('|')
-    .map((cell) => cell.trim().replace(/\\\\\\|/g, '|'));
+  return String(line || '').trim().replace(/^[|]/, '').replace(/[|]$/, '').split('|')
+    .map((cell) => cell.trim().replaceAll('\\|', '|'));
 }
 
-function markdownTableFromData(data) {
+function markdownTableFromData(data = {}) {
   const headers = String(data.headers || '').split('|').map((cell) => cell.trim()).filter(Boolean);
   if (!headers.length) headers.push('項目', '内容');
-
-  const rows = String(data.rows || '').split(/\\r?\\n/)
-    .map((line) => line.trim())
-    .filter(Boolean)
+  const rows = String(data.rows || '').split(/\r?\n/)
+    .map((line) => line.trim()).filter(Boolean)
     .map((line) => line.split('|').map((cell) => cell.trim()));
-
-  const escapeCell = (cell) => String(cell ?? '').replace(/\\|/g, '\\\\|').replace(/\\r?\\n/g, ' ');
+  const escapeCell = (cell) => String(cell ?? '').replace(/[|]/g, '\\|').replace(/\r?\n/g, ' ');
   const formatRow = (cells) => '| ' + headers.map((_, index) => escapeCell(cells[index] || '')).join(' | ') + ' |';
   const separator = '| ' + headers.map(() => '---').join(' | ') + ' |';
-
-  return [formatRow(headers), separator, ...rows.map(formatRow)].join('\\n');
+  return [formatRow(headers), separator, ...rows.map(formatRow)].join('\n');
 }
 
 function createTablePreview(markdown) {
@@ -156,7 +177,7 @@ function createTablePreview(markdown) {
   wrapper.style.cssText = 'max-width:100%;overflow-x:auto;padding:12px;border:1px solid #d5deea;border-radius:10px;background:#fff;';
   const table = document.createElement('table');
   table.style.cssText = 'width:100%;border-collapse:collapse;font-size:14px;line-height:1.6;';
-  const lines = String(markdown || '').split(/\\r?\\n/).filter(Boolean);
+  const lines = String(markdown || '').split(/\r?\n/).filter(Boolean);
   const header = splitTableCells(lines[0] || '');
   const bodyLines = lines.slice(2);
 
@@ -203,13 +224,146 @@ CMS.registerEditorComponent({
       hint: '1行につき1行分のデータを入力し、列は | で区切ります。例：熊本 | 九州'
     }
   ],
-  pattern: /^\\s*(?<table>\\|[^\\n]+\\|\\s*\\n\\|[\\s:|-]+\\|\\s*(?:\\n\\|[^\\n]+\\|\\s*)*)\\s*$/m,
+  pattern: /^\s*(?<table>\|[^\n]+\|\s*\n\|[\s:|-]+\|\s*(?:\n\|[^\n]+\|\s*)*)\s*$/m,
   fromBlock: (match) => {
-    const lines = match.groups.table.split(/\\r?\\n/).filter(Boolean);
+    const lines = match.groups.table.split(/\r?\n/).filter(Boolean);
     const headers = splitTableCells(lines[0]).join(' | ');
-    const rows = lines.slice(2).map((line) => splitTableCells(line).join(' | ')).join('\\n');
+    const rows = lines.slice(2).map((line) => splitTableCells(line).join(' | ')).join('\n');
     return { headers, rows };
   },
   toBlock: (data) => markdownTableFromData(data),
+  htmlSelector: 'table.article-table',
+  fromBlockHTML: (element) => ({
+    headers: [...element.querySelectorAll('thead th')].map((cell) => cell.textContent || '').join(' | '),
+    rows: [...element.querySelectorAll('tbody tr')].map((row) => [...row.cells].map((cell) => cell.textContent || '').join(' | ')).join('\n')
+  }),
+  toBlockHTML: (data = {}) => {
+    const source = markdownTableFromData(data).split(/\r?\n/);
+    const table = document.createElement('table');
+    table.className = 'article-table';
+    const makeRow = (line, tag) => {
+      const row = document.createElement('tr');
+      splitTableCells(line).forEach((value) => {
+        const cell = document.createElement(tag);
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+      return row;
+    };
+    const thead = document.createElement('thead');
+    thead.appendChild(makeRow(source[0], 'th'));
+    table.appendChild(thead);
+    const tbody = document.createElement('tbody');
+    source.slice(2).forEach((line) => tbody.appendChild(makeRow(line, 'td')));
+    table.appendChild(tbody);
+    return table;
+  },
   toPreview: (data) => createTablePreview(markdownTableFromData(data))
+});
+
+
+// Gutenberg風の「補足・注意」ブロック。Markdown内に安全なHTMLとして保存します。
+function createCallout(data = {}) {
+  const type = ['info', 'tip', 'warning'].includes(data.type) ? data.type : 'info';
+  const aside = document.createElement('aside');
+  aside.className = `article-callout article-callout--${type}`;
+  aside.style.cssText = 'margin:1.5em 0;padding:1em 1.2em;border-left:4px solid #4388c5;border-radius:8px;background:#eef6fc;line-height:1.8;';
+  const title = document.createElement('strong');
+  title.textContent = data.title || ({ info: '補足', tip: 'ポイント', warning: '注意' }[type]);
+  title.style.cssText = 'display:block;margin-bottom:.4em;color:#245b8f;';
+  const body = document.createElement('p');
+  body.textContent = data.text || '';
+  body.style.cssText = 'margin:0;white-space:pre-wrap;';
+  if (type === 'warning') {
+    aside.style.borderLeftColor = '#d58b35';
+    aside.style.background = '#fff7ed';
+    title.style.color = '#9a5416';
+  } else if (type === 'tip') {
+    aside.style.borderLeftColor = '#359b78';
+    aside.style.background = '#effaf5';
+    title.style.color = '#247457';
+  }
+  aside.append(title, body);
+  return aside;
+}
+
+CMS.registerEditorComponent({
+  id: 'article-callout',
+  label: '補足・注意ブロック',
+  icon: 'info',
+  fields: [
+    { name: 'type', label: '種類', widget: 'select', options: [
+      { label: '補足', value: 'info' }, { label: 'ポイント', value: 'tip' }, { label: '注意', value: 'warning' }
+    ], default: 'info' },
+    { name: 'title', label: '見出し', widget: 'string', required: false },
+    { name: 'text', label: '本文', widget: 'text' }
+  ],
+  pattern: /^<aside class="article-callout article-callout--(?<type>info|tip|warning)"><strong>(?<title>[\s\S]*?)<\/strong><p>(?<text>[\s\S]*?)<\/p><\/aside>$/m,
+  fromBlock: (match) => ({
+    type: match.groups.type,
+    title: match.groups.title,
+    text: match.groups.text.replace(/<br\s*\/?>/gi, '\n')
+  }),
+  toBlock: (data = {}) => {
+    const type = ['info', 'tip', 'warning'].includes(data.type) ? data.type : 'info';
+    const esc = (v) => escapeHTML(v).replace(/\r?\n/g, '<br>');
+    const title = data.title || ({ info: '補足', tip: 'ポイント', warning: '注意' }[type]);
+    return `<aside class="article-callout article-callout--${type}"><strong>${esc(title)}</strong><p>${esc(data.text || '')}</p></aside>`;
+  },
+  htmlSelector: 'aside.article-callout',
+  fromBlockHTML: (element) => ({
+    type: [...element.classList].find((name) => name.startsWith('article-callout--'))?.replace('article-callout--', '') || 'info',
+    title: element.querySelector('strong')?.textContent || '',
+    text: element.querySelector('p')?.textContent || ''
+  }),
+  toBlockHTML: (data = {}) => createCallout(data),
+  toPreview: (data) => createCallout(data)
+});
+
+// CTAリンクを、本文中の独立したブロックとして挿入。
+CMS.registerEditorComponent({
+  id: 'article-button',
+  label: 'リンクボタン',
+  icon: 'link',
+  fields: [
+    { name: 'label', label: 'ボタンの文言', widget: 'string' },
+    { name: 'url', label: 'リンク先URL', widget: 'string' },
+    { name: 'newTab', label: '新しいタブで開く', widget: 'boolean', default: false }
+  ],
+  pattern: /^<p class="article-button-wrap"><a class="article-button" href="(?<url>[^"]*)"(?<target> target="_blank" rel="noopener noreferrer")?>(?<label>[\s\S]*?)<\/a><\/p>$/m,
+  fromBlock: (match) => ({ url: decodeHTML(match.groups.url), label: decodeHTML(match.groups.label), newTab: Boolean(match.groups.target) }),
+  toBlock: (data = {}) => {
+    const url = escapeHTML(data.url || '#');
+    const label = escapeHTML(data.label || '詳しく見る');
+    const target = data.newTab ? ' target="_blank" rel="noopener noreferrer"' : '';
+    return `<p class="article-button-wrap"><a class="article-button" href="${url}"${target}>${label}</a></p>`;
+  },
+  htmlSelector: 'p.article-button-wrap',
+  fromBlockHTML: (element) => {
+    const link = element.querySelector('a.article-button');
+    return { label: link?.textContent || '', url: link?.getAttribute('href') || '', newTab: link?.getAttribute('target') === '_blank' };
+  },
+  toBlockHTML: (data = {}) => {
+    const p = document.createElement('p');
+    p.className = 'article-button-wrap';
+    const a = document.createElement('a');
+    a.className = 'article-button';
+    a.setAttribute('href', data.url || '#');
+    a.textContent = data.label || '詳しく見る';
+    if (data.newTab) {
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener noreferrer');
+    }
+    p.appendChild(a);
+    return p;
+  },
+  toPreview: (data = {}) => {
+    const p = document.createElement('p');
+    p.style.cssText = 'margin:1.2em 0;';
+    const a = document.createElement('span');
+    a.textContent = data.label || '詳しく見る';
+    a.style.cssText = 'display:inline-block;padding:.7em 1.5em;border-radius:999px;background:#3288b8;color:white;font-weight:700;';
+    p.appendChild(a);
+    return p;
+  }
 });

@@ -67,3 +67,16 @@
 .prose h2{padding:.35em .65em;border-left:4px solid var(--brand);border-radius:var(--radius-sm);background:var(--brand-pale)}
 .prose h3{color:var(--brand-dark)}
 @media(max-width:520px){.category-pill{padding:8px 13px}}
+
+
+/* CMSのブロックエディターから挿入する独自ブロック */
+.article-content .article-callout{margin:1.6em 0;padding:1.1em 1.3em;border-left:4px solid var(--brand);border-radius:0 var(--radius-md) var(--radius-md) 0;background:var(--brand-pale);line-height:1.8}
+.article-content .article-callout strong{display:block;margin-bottom:.35em;color:var(--brand-dark)}
+.article-content .article-callout p{margin:0}
+.article-content .article-callout--tip{border-left-color:#399879;background:#effaf5}
+.article-content .article-callout--tip strong{color:#247457}
+.article-content .article-callout--warning{border-left-color:#d58b35;background:#fff7ed}
+.article-content .article-callout--warning strong{color:#9a5416}
+.article-content .article-button-wrap{text-align:center;margin:1.7em 0}
+.article-content .article-button{display:inline-block;padding:.75em 1.6em;border:1px solid var(--brand);border-radius:999px;background:var(--brand);color:#fff!important;font-weight:700;text-decoration:none;box-shadow:0 3px 0 rgba(36,111,155,.18);transition:transform .15s,background .15s}
+.article-content .article-button:hover{background:var(--brand-dark);transform:translateY(-1px)}
