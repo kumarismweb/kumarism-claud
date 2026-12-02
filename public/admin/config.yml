@@ -88,6 +88,8 @@ collections:
           - image
           - article-image
           - article-table
+          - article-callout
+          - article-button
 
   - name: categories
     label: カテゴリー管理
