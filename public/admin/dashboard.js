@@ -42,6 +42,6 @@
   shell.querySelector('#km-wp-help').addEventListener('click',()=>window.open('https://github.com/kumarismweb/kumarism','_blank','noopener'));
   let dragged=null;shell.querySelectorAll('.km-wp-widget').forEach(card=>{card.addEventListener('dragstart',()=>{dragged=card});card.addEventListener('dragover',e=>{e.preventDefault();if(dragged&&dragged!==card)card.style.outline='2px dashed #2271b1'});card.addEventListener('dragleave',()=>card.style.outline='');card.addEventListener('drop',e=>{e.preventDefault();card.style.outline='';if(!dragged||dragged===card)return;const col=card.parentElement;col.insertBefore(dragged,card);dragged=null})});
   // CMS画面へ遷移した場合は独自ダッシュボードを閉じる。戻る操作で再表示。
-  const sync=()=>{const inCms=location.hash.startsWith('#/');shell.classList.toggle('km-wp-hidden',inCms)};window.addEventListener('hashchange',sync);sync();
+  const sync=()=>{const hash=location.hash;const inCms=hash.startsWith('#/')&&hash!=='#/'&&hash!=='#/dashboard';shell.classList.toggle('km-wp-hidden',inCms)};window.addEventListener('hashchange',sync);sync();
   shell.querySelectorAll('a[href="/admin/"]').forEach(a=>a.addEventListener('click',()=>{shell.classList.remove('km-wp-hidden')}));
 })();
