@@ -226,9 +226,9 @@ CMS.registerEditorComponent({
   ],
   pattern: /^\s*(?<table>\|[^\n]+\|\s*\n\|[\s:|-]+\|\s*(?:\n\|[^\n]+\|\s*)*)\s*$/m,
   fromBlock: (match) => {
-    const lines = match.groups.table.split(/\\r?\\n/).filter(Boolean);
+    const lines = match.groups.table.split(/\r?\n/).filter(Boolean);
     const headers = splitTableCells(lines[0]).join(' | ');
-    const rows = lines.slice(2).map((line) => splitTableCells(line).join(' | ')).join('\\n');
+    const rows = lines.slice(2).map((line) => splitTableCells(line).join(' | ')).join('\n');
     return { headers, rows };
   },
   toBlock: (data) => markdownTableFromData(data),
