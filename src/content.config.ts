@@ -16,7 +16,7 @@ const posts = defineCollection({
     author: z.string(),
     thumbnail: z.string().optional().default(''),
     draft: z.boolean().default(false),
-    publishAt: z.coerce.date().optional()
+    publishAt: z.preprocess((value) => value === '' || value === null ? undefined : value, z.coerce.date().optional())
   })
 });
 
