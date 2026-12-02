@@ -156,8 +156,8 @@ CMS.registerEditorComponent({
 
 // CMS table block: creates an editable Markdown table at the cursor position.
 function splitTableCells(line) {
-  return String(line || '').trim().replace(/^\\|/, '').replace(/\\|$/, '').split('|')
-    .map((cell) => cell.trim().replace(/\\\\\\|/g, '|'));
+  return String(line || '').trim().replace(/^[|]/, '').replace(/[|]$/, '').split('|')
+    .map((cell) => cell.trim().replaceAll('\\|', '|'));
 }
 
 function markdownTableFromData(data = {}) {
@@ -166,7 +166,7 @@ function markdownTableFromData(data = {}) {
   const rows = String(data.rows || '').split(/\r?\n/)
     .map((line) => line.trim()).filter(Boolean)
     .map((line) => line.split('|').map((cell) => cell.trim()));
-  const escapeCell = (cell) => String(cell ?? '').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
+  const escapeCell = (cell) => String(cell ?? '').replace(/[|]/g, '\\|').replace(/\r?\n/g, ' ');
   const formatRow = (cells) => '| ' + headers.map((_, index) => escapeCell(cells[index] || '')).join(' | ') + ' |';
   const separator = '| ' + headers.map(() => '---').join(' | ') + ' |';
   return [formatRow(headers), separator, ...rows.map(formatRow)].join('\n');
