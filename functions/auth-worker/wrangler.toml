@@ -1,0 +1,5 @@
+name = "kumarism-cms-auth"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+routes = [{ pattern = "auth.kumarism.jp/*", zone_name = "kumarism.jp" }]
