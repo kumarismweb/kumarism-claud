@@ -69,15 +69,6 @@ collections:
         format: YYYY-MM-DDTHH:mm:ss+09:00
         hint: 表示する公開日・時刻（日本時間）
 
-      - label: 公開予約日時（日本時間）
-        name: publishAt
-        widget: datetime
-        date_format: YYYY-MM-DD
-        time_format: HH:mm
-        format: YYYY-MM-DDTHH:mm:ss+09:00
-        required: false
-        hint: 指定日時までは公開一覧・記事ページ・RSSに出ません。空欄なら通常公開です。
-
       - label: 著者
         name: author
         widget: string
