@@ -213,3 +213,84 @@ CMS.registerEditorComponent({
   toBlock: (data) => markdownTableFromData(data),
   toPreview: (data) => createTablePreview(markdownTableFromData(data))
 });
+
+
+// Gutenberg風の「補足・注意」ブロック。Markdown内に安全なHTMLとして保存します。
+function createCallout(data = {}) {
+  const type = ['info', 'tip', 'warning'].includes(data.type) ? data.type : 'info';
+  const aside = document.createElement('aside');
+  aside.className = `article-callout article-callout--${type}`;
+  aside.style.cssText = 'margin:1.5em 0;padding:1em 1.2em;border-left:4px solid #4388c5;border-radius:8px;background:#eef6fc;line-height:1.8;';
+  const title = document.createElement('strong');
+  title.textContent = data.title || ({ info: '補足', tip: 'ポイント', warning: '注意' }[type]);
+  title.style.cssText = 'display:block;margin-bottom:.4em;color:#245b8f;';
+  const body = document.createElement('p');
+  body.textContent = data.text || '';
+  body.style.cssText = 'margin:0;white-space:pre-wrap;';
+  if (type === 'warning') {
+    aside.style.borderLeftColor = '#d58b35';
+    aside.style.background = '#fff7ed';
+    title.style.color = '#9a5416';
+  } else if (type === 'tip') {
+    aside.style.borderLeftColor = '#359b78';
+    aside.style.background = '#effaf5';
+    title.style.color = '#247457';
+  }
+  aside.append(title, body);
+  return aside;
+}
+
+CMS.registerEditorComponent({
+  id: 'article-callout',
+  label: '補足・注意ブロック',
+  icon: 'info',
+  fields: [
+    { name: 'type', label: '種類', widget: 'select', options: [
+      { label: '補足', value: 'info' }, { label: 'ポイント', value: 'tip' }, { label: '注意', value: 'warning' }
+    ], default: 'info' },
+    { name: 'title', label: '見出し', widget: 'string', required: false },
+    { name: 'text', label: '本文', widget: 'text' }
+  ],
+  pattern: /^<aside class="article-callout article-callout--(?<type>info|tip|warning)"><strong>(?<title>[\\s\\S]*?)<\\/strong><p>(?<text>[\\s\\S]*?)<\\/p><\\/aside>$/m,
+  fromBlock: (match) => ({
+    type: match.groups.type,
+    title: match.groups.title,
+    text: match.groups.text.replace(/<br\\s*\\/?>/gi, '\\n')
+  }),
+  toBlock: (data = {}) => {
+    const type = ['info', 'tip', 'warning'].includes(data.type) ? data.type : 'info';
+    const esc = (v) => escapeHTML(v).replace(/\\r?\\n/g, '<br>');
+    const title = data.title || ({ info: '補足', tip: 'ポイント', warning: '注意' }[type]);
+    return `<aside class="article-callout article-callout--${type}"><strong>${esc(title)}</strong><p>${esc(data.text || '')}</p></aside>`;
+  },
+  toPreview: (data) => createCallout(data)
+});
+
+// CTAリンクを、本文中の独立したブロックとして挿入。
+CMS.registerEditorComponent({
+  id: 'article-button',
+  label: 'リンクボタン',
+  icon: 'link',
+  fields: [
+    { name: 'label', label: 'ボタンの文言', widget: 'string' },
+    { name: 'url', label: 'リンク先URL', widget: 'string' },
+    { name: 'newTab', label: '新しいタブで開く', widget: 'boolean', default: false }
+  ],
+  pattern: /^<p class="article-button-wrap"><a class="article-button" href="(?<url>[^"]*)"(?<target> target="_blank" rel="noopener noreferrer")?>(?<label>[\\s\\S]*?)<\\/a><\\/p>$/m,
+  fromBlock: (match) => ({ url: decodeHTML(match.groups.url), label: decodeHTML(match.groups.label), newTab: Boolean(match.groups.target) }),
+  toBlock: (data = {}) => {
+    const url = escapeHTML(data.url || '#');
+    const label = escapeHTML(data.label || '詳しく見る');
+    const target = data.newTab ? ' target="_blank" rel="noopener noreferrer"' : '';
+    return `<p class="article-button-wrap"><a class="article-button" href="${url}"${target}>${label}</a></p>`;
+  },
+  toPreview: (data = {}) => {
+    const p = document.createElement('p');
+    p.style.cssText = 'margin:1.2em 0;';
+    const a = document.createElement('span');
+    a.textContent = data.label || '詳しく見る';
+    a.style.cssText = 'display:inline-block;padding:.7em 1.5em;border-radius:999px;background:#3288b8;color:white;font-weight:700;';
+    p.appendChild(a);
+    return p;
+  }
+});
