@@ -1,8 +1,0 @@
-<!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Kumarism 記事エディター</title><link rel="stylesheet" href="/admin/standalone-editor.css"></head>
-<body><header class="top"><a href="/admin/">Kumarism CMS</a><strong>記事エディター</strong><span id="auth-state">未ログイン</span><button id="login">GitHubでログイン</button><button id="logout" hidden>ログアウト</button></header>
-<div class="layout"><aside class="list"><div class="listhead"><strong>記事</strong><button id="new">＋ 新規</button></div><input id="filter" placeholder="記事を検索"><div id="posts">ログインしてください</div></aside>
-<main><div class="toolbar"><button data-md="**|**">太字</button><button data-md="## ">見出し</button><button data-md="- ">リスト</button><button data-md="> ">引用</button><button id="preview">プレビュー</button><button id="save" class="primary" disabled>GitHubに保存</button></div>
-<div class="editorgrid"><section class="fields"><label>タイトル<input id="title"></label><label>URLスラッグ<input id="slug"></label><label>概要<textarea id="description" rows="3"></textarea></label><label>カテゴリー<input id="category"></label><label>公開日<input id="publishedAt" type="datetime-local"></label><label>著者<input id="author"></label><label>アイキャッチ画像パス<input id="thumbnail" placeholder="/images/example.webp"></label><label class="check"><input id="draft" type="checkbox"> 下書き</label></section>
-<section class="body"><label>本文（Markdown）</label><textarea id="content" spellcheck="false" placeholder="記事本文をMarkdownで編集"></textarea><div id="previewpane" hidden></div></section></div><footer id="status">GitHubログイン後、記事を選択してください。</footer></main></div>
-<script src="/admin/standalone-editor.js"></script></body></html>
