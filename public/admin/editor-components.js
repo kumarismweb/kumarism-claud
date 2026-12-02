@@ -156,24 +156,20 @@ CMS.registerEditorComponent({
 
 // CMS table block: creates an editable Markdown table at the cursor position.
 function splitTableCells(line) {
-  return line.trim().replace(/^\\|/, '').replace(/\\|$/, '').split('|')
+  return String(line || '').trim().replace(/^\\|/, '').replace(/\\|$/, '').split('|')
     .map((cell) => cell.trim().replace(/\\\\\\|/g, '|'));
 }
 
-function markdownTableFromData(data) {
+function markdownTableFromData(data = {}) {
   const headers = String(data.headers || '').split('|').map((cell) => cell.trim()).filter(Boolean);
   if (!headers.length) headers.push('項目', '内容');
-
-  const rows = String(data.rows || '').split(/\\r?\\n/)
-    .map((line) => line.trim())
-    .filter(Boolean)
+  const rows = String(data.rows || '').split(/\r?\n/)
+    .map((line) => line.trim()).filter(Boolean)
     .map((line) => line.split('|').map((cell) => cell.trim()));
-
-  const escapeCell = (cell) => String(cell ?? '').replace(/\\|/g, '\\\\|').replace(/\\r?\\n/g, ' ');
+  const escapeCell = (cell) => String(cell ?? '').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
   const formatRow = (cells) => '| ' + headers.map((_, index) => escapeCell(cells[index] || '')).join(' | ') + ' |';
   const separator = '| ' + headers.map(() => '---').join(' | ') + ' |';
-
-  return [formatRow(headers), separator, ...rows.map(formatRow)].join('\\n');
+  return [formatRow(headers), separator, ...rows.map(formatRow)].join('\n');
 }
 
 function createTablePreview(markdown) {
@@ -181,7 +177,7 @@ function createTablePreview(markdown) {
   wrapper.style.cssText = 'max-width:100%;overflow-x:auto;padding:12px;border:1px solid #d5deea;border-radius:10px;background:#fff;';
   const table = document.createElement('table');
   table.style.cssText = 'width:100%;border-collapse:collapse;font-size:14px;line-height:1.6;';
-  const lines = String(markdown || '').split(/\\r?\\n/).filter(Boolean);
+  const lines = String(markdown || '').split(/\r?\n/).filter(Boolean);
   const header = splitTableCells(lines[0] || '');
   const bodyLines = lines.slice(2);
 
