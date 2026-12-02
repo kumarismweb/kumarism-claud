@@ -19,7 +19,9 @@
     const head=make('div','km-editor-header',`<button type="button" title="一覧へ戻る" data-km-action="back">‹</button><button type="button" class="km-editor-add" title="ブロックを追加" data-km-action="add">＋</button><button type="button" title="元に戻す" data-km-action="undo">↶</button><button type="button" title="やり直し" data-km-action="redo">↷</button><button type="button" title="アウトライン" data-km-action="outline">☷</button><span class="km-editor-titlepill" data-km-title>タイトルなし・投稿</span><span style="flex:1"></span><button type="button" data-km-action="save">下書き保存</button><button type="button" title="プレビュー" data-km-action="preview">↗</button><button type="button" title="設定パネル" class="km-editor-toggle is-active" data-km-action="inspector">☷</button><button type="button" class="km-editor-publish" data-km-action="publish">公開</button><button type="button" title="その他" data-km-action="more">⋮</button>`);
     const inspector=make('aside','km-editor-inspector',`<div class="km-editor-inspector__tabs"><button class="active" data-tab="post">投稿</button><button data-tab="block">ブロック</button><button class="km-editor-inspector__close" data-km-action="close">×</button></div><div class="km-editor-inspector__body" data-inspector-body></div>`);
     const drawer=make('section','km-editor-metadrawer',`<div class="km-editor-metadrawer__head" role="button" tabindex="0" data-km-action="meta"><span class="km-editor-metadrawer__handle">⠿</span><strong>メタボックス</strong><span style="margin-left:auto">⌃</span></div><div class="km-editor-metadrawer__body" data-meta-body></div>`);
-    document.body.append(top,side,head,inspector,drawer);
+    const preview=make('section','km-editor-preview',`<div class="km-editor-previewbar"><strong>プレビュー</strong><span>編集画面と切り替えて表示します</span><button type="button" data-km-action="return-edit">編集に戻る</button></div><iframe title="記事プレビュー" loading="lazy"></iframe></section>`);
+    const previewFrame=$('iframe',preview);
+    document.body.append(top,side,head,inspector,drawer,preview);
     function refreshInspector(tab='post'){
       const body=$('[data-inspector-body]',inspector);body.replaceChildren();
       if(tab==='post'){
@@ -36,12 +38,22 @@
       if(action==='undo')document.execCommand('undo');if(action==='redo')document.execCommand('redo');
       if(action==='outline'){$('.km-block-toolbar button:nth-child(1)')?.click()}
       if(action==='save'){if(!clickCms(/save|保存|draft/i))alert('CMS側の保存ボタンを確認できません。編集内容はまだ保存されていません。')}
-      if(action==='preview')clickCms(/preview|プレビュー/i);
+      if(action==='preview'){
+        const cmsPreview=cmsButtons().find(el=>/preview|プレビュー/i.test((el.innerText||el.getAttribute('aria-label')||el.title||'').trim()));
+        const link=cmsPreview?.closest('a')||cmsPreview?.parentElement?.querySelector('a[href]');
+        let url=link?.href||cmsPreview?.dataset?.href||cmsPreview?.getAttribute('data-url');
+        if(!url||url.startsWith('javascript:'))url=location.origin+'/';
+        previewFrame.src=url;
+        preview.classList.add('is-open');document.body.classList.add('km-preview-mode');
+        btn.textContent='編集に戻る';btn.dataset.kmAction='return-edit';
+      }
+      if(action==='return-edit'){preview.classList.remove('is-open');document.body.classList.remove('km-preview-mode');btn.textContent='↗';btn.title='プレビュー';btn.dataset.kmAction='preview';}
       if(action==='publish')clickCms(/publish|公開|submit/i);
       if(action==='inspector'){inspector.hidden=!inspector.hidden;btn.classList.toggle('is-active',!inspector.hidden)}
       if(action==='more')clickCms(/more|その他|options/i);
       if(action==='search'){const input=document.querySelector('input[type=search]');input?.focus()}
     });
+    preview.addEventListener('click',e=>{if(e.target.closest('[data-km-action="return-edit"]')){preview.classList.remove('is-open');document.body.classList.remove('km-preview-mode');const p=head.querySelector('[data-km-action="return-edit"]');if(p){p.textContent='↗';p.title='プレビュー';p.dataset.kmAction='preview'}}});
     inspector.addEventListener('click',e=>{const btn=e.target.closest('button[data-tab],button[data-km-action]');if(!btn)return;if(btn.dataset.tab){inspector.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===btn));refreshInspector(btn.dataset.tab)}if(btn.dataset.kmAction==='close'){inspector.hidden=true;head.querySelector('[data-km-action=inspector]').classList.remove('is-active')}if(btn.dataset.kmAction==='featured')clickCms(/featured|アイキャッチ|image/i);if(btn.dataset.kmAction==='excerpt')clickCms(/excerpt|抜粋/i)});
     drawer.addEventListener('click',e=>{if(e.target.closest('[data-km-action=meta]'))drawer.classList.toggle('open')});
     drawer.querySelector('[data-km-action=meta]').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();drawer.classList.toggle('open')}});
