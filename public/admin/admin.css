@@ -135,3 +135,59 @@ body.km-editor-active .km-sidebar-native-field select{width:100%;max-width:100%;
 body.km-editor-active .km-sidebar-native-field label{display:block;margin-bottom:6px;color:#000!important}
 body.km-editor-active #nc-root .lexical-root{margin-right:360px!important;margin-left:max(24px,calc((100vw - 1120px)/2))!important}
 @media(max-width:760px){body.km-editor-active .km-editor-inspector{width:min(340px,90vw)!important}body.km-editor-active #nc-root .lexical-root{margin:18px auto!important}}
+
+/* Force Sveltia's rendered editor surfaces into light mode (the CMS owns nested surfaces). */
+:root,
+html:has(body.km-editor-active) {
+  color-scheme: light !important;
+  background: #fff !important;
+}
+body.km-editor-active,
+body.km-editor-active #nc-root,
+body.km-editor-active #nc-root main,
+body.km-editor-active #nc-root [role="main"],
+body.km-editor-active #nc-root [class*="App"],
+body.km-editor-active #nc-root [class*="app"],
+body.km-editor-active #nc-root [class*="Page"],
+body.km-editor-active #nc-root [class*="page"],
+body.km-editor-active #nc-root [class*="Layout"],
+body.km-editor-active #nc-root [class*="layout"],
+body.km-editor-active #nc-root [class*="Panel"],
+body.km-editor-active #nc-root [class*="panel"],
+body.km-editor-active #nc-root [class*="Sidebar"],
+body.km-editor-active #nc-root [class*="sidebar"],
+body.km-editor-active #nc-root [class*="Widget"],
+body.km-editor-active #nc-root [class*="widget"] {
+  color-scheme: light !important;
+  background-color: #fff !important;
+  color: #000 !important;
+}
+body.km-editor-active #nc-root * {
+  color: #000 !important;
+}
+body.km-editor-active #nc-root input,
+body.km-editor-active #nc-root textarea,
+body.km-editor-active #nc-root select,
+body.km-editor-active #nc-root button,
+body.km-editor-active #nc-root [role="combobox"],
+body.km-editor-active #nc-root [role="listbox"] {
+  background: #fff !important;
+  color: #000 !important;
+}
+body.km-editor-active .km-editor-inspector,
+body.km-editor-active .km-editor-inspector__tabs,
+body.km-editor-active .km-editor-inspector__body,
+body.km-editor-active .km-editor-inspector__native-fields {
+  background: #fff !important;
+  color: #000 !important;
+}
+body.km-editor-active .km-editor-inspector__native-fields:empty::after {
+  content: "投稿設定を読み込み中…";
+  display: block;
+  color: #000;
+  padding: 12px 0;
+}
+body.km-editor-active .km-sidebar-native-field {
+  background: #fff !important;
+  color: #000 !important;
+}

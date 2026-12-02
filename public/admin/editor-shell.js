@@ -1,7 +1,7 @@
 (() => {
   const $=(s,r=document)=>r.querySelector(s), visible=e=>!!(e&&e.getClientRects().length);
   const isEditor=()=>{const route=decodeURIComponent(location.hash||'');return /#\/collections\/posts\/(?:entries\/)?(?:new|[^/?]+)(?:\/[^/?]+)?(?:\?|$)/.test(route)};
-  let active=false,observer;
+  let active=false,observer,relocateFields=()=>{};
   const cmsButtons=()=>[...document.querySelectorAll('button,[role="button"]')].filter(visible);
   const clickCms=re=>{const b=cmsButtons().find(e=>re.test((e.innerText||e.getAttribute('aria-label')||e.title||'').trim()));b?.click();return !!b};
   const titleField=()=>[...document.querySelectorAll('input')].find(e=>visible(e)&&/title|タイトル/i.test([e.name,e.placeholder,e.getAttribute('aria-label')].join(' ')));
@@ -18,23 +18,22 @@
     const nativeFields=panel.querySelector('.km-editor-inspector__native-fields');
     const moveNativeFields=()=>{
       const wanted=/スラッグ|slug|概要|description|公開日時|公開日|公開予約|カテゴリー|カテゴリ|アイキャッチ画像/i;
+      const fieldControls='input,textarea,select,[role="combobox"],[role="listbox"],button,[contenteditable="true"]';
       [...document.querySelectorAll('#nc-root label, #nc-root [role="label"]')].filter(visible).forEach(label=>{
-        if(!wanted.test(label.textContent||''))return;
-        let node=label;
-        for(let depth=0;depth<5&&node.parentElement;depth++){
-          const parent=node.parentElement;
-          if(parent.matches('form,main,#nc-root')||parent===nativeFields)break;
-          if(/field|widget|control|input/i.test(parent.className?.toString()||'')||parent.querySelector('input,textarea,select,[role="combobox"],button,[contenteditable=true]')){
-            node=parent;break;
-          }
-          node=parent;
+        if(!wanted.test((label.innerText||label.textContent||'').trim())||nativeFields.contains(label))return;
+        let field=null,candidate=label;
+        for(let depth=0;depth<9&&candidate.parentElement;depth++){
+          const parent=candidate.parentElement;
+          if(parent.matches('#nc-root,main,form')||nativeFields.contains(parent))break;
+          const labels=parent.querySelectorAll('label,[role="label"]'),controls=parent.querySelectorAll(fieldControls);
+          if(labels.length===1&&controls.length>0){field=parent;if(/field|widget|control|input/i.test(String(parent.className||''))||depth>=2)break;}
+          candidate=parent;
         }
-        if(node&&node!==nativeFields&&!nativeFields.contains(node)){
-          node.classList.add('km-sidebar-native-field');
-          nativeFields.append(node);
-        }
+        if(!field||field===nativeFields||nativeFields.contains(field))return;
+        field.classList.add('km-sidebar-native-field');nativeFields.appendChild(field);
       });
     };
+    relocateFields=moveNativeFields;
     const refresh=()=>{bar.querySelector('[data-titlepill]').textContent=title()+'・投稿';moveNativeFields();};
     refresh();panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.action==='close'){panel.hidden=true;bar.querySelector('[data-action=inspector]').classList.remove('is-active')}if(b.dataset.action==='featured')clickCms(/featured|アイキャッチ|image/i);if(b.dataset.action==='excerpt')clickCms(/excerpt|抜粋/i)});
     bar.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;switch(b.dataset.action){case'back':location.hash='#/collections/posts';break;case'add':clickCms(/add block|ブロックを追加|追加/i);break;case'undo':document.execCommand('undo');break;case'redo':document.execCommand('redo');break;case'outline':clickCms(/list view|アウトライン|文書概要/i);break;case'save':clickCms(/save draft|下書き保存|保存/i);break;case'open-site':{const f=[...document.querySelectorAll('input')].find(e=>visible(e)&&/slug|スラッグ/i.test([e.name,e.id,e.placeholder,e.getAttribute('aria-label')].join(' ')));const slug=f?.value.trim();if(slug)window.open('https://kumarism.jp/articles/'+encodeURIComponent(slug)+'/', '_blank','noopener');else alert('先にURLスラッグを入力してください');break}case'inspector':panel.hidden=!panel.hidden;b.classList.toggle('is-active',!panel.hidden);break;case'publish':clickCms(/publish|公開|submit/i);break;case'more':clickCms(/more|その他|options/i);break;case'search':document.querySelector('input[type=search]')?.focus();break}});
@@ -43,5 +42,5 @@
     document.addEventListener('input',refresh,true);
     document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.querySelector('input[type=search]')?.focus()}});
   }
-  observer=new MutationObserver(()=>{if(isEditor())mount();else if(active)remove()});observer.observe(document.body,{childList:true,subtree:true});window.addEventListener('hashchange',()=>setTimeout(mount,250));setTimeout(mount,800);setTimeout(mount,1800);
+  observer=new MutationObserver(()=>{if(isEditor()){mount();relocateFields()}else if(active)remove()});observer.observe(document.body,{childList:true,subtree:true});window.addEventListener('hashchange',()=>setTimeout(mount,250));setTimeout(mount,800);setTimeout(mount,1800);
 })();
