@@ -235,10 +235,10 @@ CMS.registerEditorComponent({
   htmlSelector: 'table.article-table',
   fromBlockHTML: (element) => ({
     headers: [...element.querySelectorAll('thead th')].map((cell) => cell.textContent || '').join(' | '),
-    rows: [...element.querySelectorAll('tbody tr')].map((row) => [...row.cells].map((cell) => cell.textContent || '').join(' | ')).join('\\n')
+    rows: [...element.querySelectorAll('tbody tr')].map((row) => [...row.cells].map((cell) => cell.textContent || '').join(' | ')).join('\n')
   }),
   toBlockHTML: (data = {}) => {
-    const source = markdownTableFromData(data).split(/\\r?\\n/);
+    const source = markdownTableFromData(data).split(/\r?\n/);
     const table = document.createElement('table');
     table.className = 'article-table';
     const makeRow = (line, tag) => {
