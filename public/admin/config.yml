@@ -62,8 +62,9 @@ collections:
         name: publishedAt
         widget: datetime
         date_format: YYYY-MM-DD
-        time_format: false
-        format: YYYY-MM-DD
+        time_format: HH:mm
+        format: YYYY-MM-DDTHH:mm:ss+09:00
+        hint: 表示する公開日・時刻（日本時間）
 
       - label: 公開予約日時（日本時間）
         name: publishAt
