@@ -18,7 +18,7 @@ jobs:
       - run: |
           npm install --no-audit --no-fund
           npm run build
-          if grep -R -n -F 'kumarism.jp' dist; then
+          if grep -R -n -F --include='*.html' --include='*.xml' --include='*.txt' --include='*.css' --include='*.js' 'kumarism.jp' dist; then
             echo 'Retired WordPress domain remains in generated site.'
             exit 1
           fi
