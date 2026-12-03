@@ -116,3 +116,10 @@
 .article-content table.article-table th,.article-content table.article-table td{border:1px solid var(--line);padding:10px 13px;text-align:left}
 .article-content table.article-table th{background:var(--brand-pale);color:var(--brand-dark)}
 @media(max-width:600px){.article-content .article-columns{grid-template-columns:1fr}.article-content table.article-table{display:block}}
+
+/* Tables inserted by the CMS: intrinsic column widths follow cell content */
+.article-content table.article-table{display:table;width:max-content;max-width:100%;table-layout:auto;border-collapse:collapse;margin:1.5em 0}
+.article-content table.article-table th,.article-content table.article-table td{min-width:2.5em;max-width:32em;padding:10px 13px;border:1px solid var(--line);text-align:left;white-space:normal;overflow-wrap:anywhere;vertical-align:top}
+.article-content table.article-table th{background:var(--brand-pale);color:var(--brand-dark)}
+.article-content table.article-table.article-table--no-header th,.article-content table.article-table.article-table--no-header td{background:transparent;color:inherit;font-weight:400}
+@media(max-width:600px){.article-content table.article-table{display:table;width:max-content;max-width:100%}}
