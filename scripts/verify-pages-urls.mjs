@@ -35,7 +35,7 @@ const attrPattern = /(href|src|action|poster)=["']([/][^"']*)["']/g;
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
   for (const match of html.matchAll(attrPattern)) {
-    const url = match[1];
+    const url = match[2];
     if (!url.startsWith('//') && !url.startsWith(base)) {
       failures.push(`${path.relative(root, file)}: ${url}`);
     }
