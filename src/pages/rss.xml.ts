@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
 
-const site = new URL(import.meta.env.BASE_URL, import.meta.env.SITE).toString().replace(/\\/$/, '');
+const site = new URL(import.meta.env.BASE_URL, import.meta.env.SITE).toString().slice(0, -1);
 const escapeXml = (value: string) => value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
 
 export const GET: APIRoute = async () => {
