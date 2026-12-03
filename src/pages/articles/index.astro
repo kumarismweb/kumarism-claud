@@ -1,7 +1,7 @@
 ---
 import { sitePath, absoluteSiteUrl } from '../../lib/paths';
 import { getCollection } from 'astro:content';
-const posts=(await getCollection('posts',({data})=>data.draft!==true)).sort((a,b)=>b.data.publishedAt.getTime()-a.data.publishedAt.getTime());
+const posts=(await getCollection('posts',({data})=>data.draft!==true && data.publishedAt <= new Date())).sort((a,b)=>b.data.publishedAt.getTime()-a.data.publishedAt.getTime());
 ---
 <!doctype html><html lang="ja"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content="Kumarismの熊本観光・グルメ・旅の記事一覧。"/><link rel="canonical" href={absoluteSiteUrl("articles/")}/><link rel="stylesheet" href={sitePath("styles/site.css")}/><link rel="icon" href={sitePath("favicon.svg")} type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="Kumarism RSS" href={sitePath("rss.xml")}/><title>記事一覧 | Kumarism くまりずむ</title></head><body>
 <header class="site-header"><div class="header-inner"><a class="site-brand" href={sitePath("")}><span class="brand-word">Kumarism</span><span class="brand-tagline">For us<br/>For Kumamoto</span></a><nav class="site-nav" aria-label="メインナビ"><a href={sitePath("")}>ホーム</a><a href={sitePath("articles/")} aria-current="page">記事を読む</a><a href={sitePath("categories/")}>カテゴリー</a><a href={sitePath("about/")}>私たちについて</a></nav></div></header>
