@@ -18,9 +18,6 @@ function prefixRootRelativeMarkdownUrls() {
   };
 }
 
-// WordPress self-embeds are hidden iframes pointing back to the retired
-// WordPress domain. The article already contains the visible link immediately
-// before each embed, so remove only those obsolete iframe elements.
 function stripLegacyWordPressEmbeds() {
   return (tree) => {
     const visit = (node) => {
@@ -28,6 +25,21 @@ function stripLegacyWordPressEmbeds() {
         node.value = node.value.replace(
           /<iframe\b(?=[^>]*\bsrc=["']https?:\/\/(?:www\.)?kumarism\.jp\/)[^>]*>[\s\S]*?<\/iframe>/gi,
           ''
+        );
+        node.value = node.value.replace(
+          /(\bhref=["'])https?:\/\/(?:www\.)?kumarism\.jp\/([^"'?#]*)(?:[?#][^"']*)?(["'])/gi,
+          (_match, prefix, rawPath, suffix) => {
+            const path = rawPath.replace(/\/+$/, '');
+            if (!path) return prefix + '/kumarism/' + suffix;
+            if (path.startsWith('wp-content/uploads/')) {
+              return prefix + '/kumarism/images/wordpress/' + path.slice('wp-content/uploads/'.length) + suffix;
+            }
+            if (path.startsWith('category/')) {
+              return prefix + '/kumarism/categories/' + path.slice('category/'.length) + '/' + suffix;
+            }
+            const slug = path.split('/').pop();
+            return prefix + '/kumarism/articles/' + slug + '/' + suffix;
+          }
         );
       }
       for (const child of node.children || []) visit(child);
