@@ -2,7 +2,7 @@
 title: "人吉で黒豚ランチはいかが!?　「黒豚キッチン KUMAKURO」"
 slug: "24hitoyoshi3"
 description: "人吉に到着したのがお昼どきだったので、着いてすぐに腹ごしらえにランチを探しに行きました！ 観光案内所で頂いたご飯屋さん一覧を参考にしながら選んだお店は、「黒豚キッチンKUMAKURO人吉店」。人吉駅から歩いて12分ほどの ..."
-category: "人吉・水俣・葦北・球磨"
+category: "人吉市"
 publishedAt: "2025-03-09"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2025/03/0c53e220632cd80db15631e29a9b3dd5-800x451.jpg"

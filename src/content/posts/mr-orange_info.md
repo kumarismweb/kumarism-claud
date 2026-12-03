@@ -2,7 +2,7 @@
 title: "［Mr.Orange］【必見フルーツ好きのあなた】まだ出会ったことのない珍しいフルーツが見つかります"
 slug: "mr-orange_info"
 description: "概要 今回は、水俣の地で20年間オレンジをはじめとするフルーツを作っている【Mr.Orange】さんを取材させてもらいました。 代表の永井香織さんは、会社を設立するきっかけや農業を続けるうえで苦労したことなど、農業を詳し ..."
-category: "人吉・水俣・葦北・球磨"
+category: "水俣市"
 publishedAt: "2018-05-28"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2018/05/IMG_9358.jpg"

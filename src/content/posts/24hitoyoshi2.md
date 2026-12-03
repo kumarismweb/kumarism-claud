@@ -2,7 +2,7 @@
 title: "人吉の新名所！季節限定のパフェに大満足!?~Ao.HOSTEL&CAFE LOUNGE~"
 slug: "24hitoyoshi2"
 description: "球磨川下りの乗船場やカフェなどを備えた複合施設「HASSENBA」から歩くことおよそ10分。人吉市街地にある「Ao.HOSTEL&CAFE LOUNGE」さんを訪れました。 ホステルのラウンジを兼ねた居心地の良い ..."
-category: "人吉・水俣・葦北・球磨"
+category: "人吉市"
 publishedAt: "2025-03-08"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2025/03/f43cf81a440127d5deab91adcc897a09-800x451.jpg"

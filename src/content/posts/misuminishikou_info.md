@@ -2,7 +2,7 @@
 title: "[三角西港] 熊本で欧州観光？気軽に欧州気分を楽しめる宇城市の港！"
 slug: "misuminishikou_info"
 description: "三角西港は、欧州気分を味わうことができる建物や、綺麗な景色を見ることができる最高の場所です！ 今回はここ三角西港で、男二人旅をしてきました^ ^ 浦島屋 まず目に飛び込んできたのは、この大きな館です。 これは「浦島屋」と ..."
-category: "宇土・宇城・益城"
+category: "宇城市"
 publishedAt: "2018-06-21"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2018/06/a7ee93c3dee9c8f2f152560058a8a3db.jpg"

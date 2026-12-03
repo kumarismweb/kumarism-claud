@@ -2,7 +2,7 @@
 title: "[みずたまカフェ] 山奥に超お洒落カフェ！？東京から山都町へ移住して始めたカフェで得たものとは？"
 slug: "mizutamacafe_info"
 description: "■目次 1. 概要 2. みずたまカフェ 3. なぜ山奥にカフェを？ 4. ロンド美術館と共に建てたカフェ 5. なぜ「みずたまカフェ」？ 6. 料理のこだわりは？ 7. まとめ 概要 大学生の社会科見学シリーズ★！ カ ..."
-category: "宇土・宇城・益城"
+category: "山都町"
 publishedAt: "2018-04-08"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2018/04/d3965c9aa81e69a99f4d0d9490d22dd6.jpg"

@@ -213,3 +213,25 @@
  .home-about>p{font-size:12px}
  .home-about>a{grid-column:1;justify-self:start}
 }
+
+/* Regional category directory */
+.region-page{padding-bottom:76px}
+.region-summary{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin:26px 0 30px;padding:15px 20px;background:#f2f8fb;border:1px solid #dfedf4;border-radius:10px;color:#587386;font-size:12px}
+.region-summary strong{color:#286b91;font-size:14px}
+.region-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.region-card{min-width:0;padding:23px 24px 17px;background:#fff;border:1px solid #e0ebf1;border-radius:13px;box-shadow:0 5px 18px rgba(38,83,108,.045)}
+.region-card-head{display:flex;gap:14px;align-items:flex-start;padding-bottom:17px;border-bottom:1px solid #e7eff4}
+.region-number{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:#eaf4f9;color:#3288b8;font-family:Georgia,serif;font-size:12px}
+.region-area-label{display:block;color:#6b9bb6;font-size:9px;font-weight:800;letter-spacing:.16em}
+.region-card h2{margin:3px 0 3px;color:#2d5067;font-size:19px;line-height:1.5}
+.region-card-head p{margin:0;color:#8497a3;font-size:11px}
+.region-category-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+.region-category{display:grid;grid-template-columns:minmax(0,1fr) auto 12px;gap:5px;align-items:center;min-width:0;padding:12px 0;border-bottom:1px solid #edf2f5;color:#38596d;font-size:12px}
+.region-category:hover{color:#267ba9}
+.region-category>span:first-child{min-width:0;overflow-wrap:anywhere}
+.region-category-count{white-space:nowrap;color:#91a2ac;font-size:10px}
+.region-category-arrow{color:#3288b8;text-align:right}
+.region-card-broad{margin-top:20px}
+.region-footnote{margin:22px 0 0;color:#8a9ba5;font-size:11px;line-height:1.8}
+@media(max-width:760px){.region-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.region-page{padding-bottom:52px}.region-card{padding:19px 17px 13px}.region-card h2{font-size:17px}.region-category-list{column-gap:12px}.region-category{grid-template-columns:minmax(0,1fr) auto;gap:4px;font-size:11px}.region-category-arrow{display:none}.region-summary{gap:8px 14px;padding:13px 15px}}

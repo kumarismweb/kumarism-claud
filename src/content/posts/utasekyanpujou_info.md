@@ -2,7 +2,7 @@
 title: "[歌瀬キャンプ場]お客さんとの距離がとても近い！独自のやり方でリピーター賑わうキャンプ場★"
 slug: "utasekyanpujou_info"
 description: "大学生の社会科見学シリーズ★ 今回は、歌瀬キャンプ場の管理人で代表取締役の、興梠公治さんにお話を伺いました。 熊本県上益城郡山都町にある歌瀬キャンプ場さん 管理棟の前にある大きなさざれ石がお出迎えしてくれます。 施設紹介 ..."
-category: "宇土・宇城・益城"
+category: "山都町"
 publishedAt: "2018-06-20"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2018/06/utasecamp04.jpg"

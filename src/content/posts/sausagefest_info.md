@@ -2,7 +2,7 @@
 title: "[SAUSAGE FEST] 美里町にあるおしゃれでスタイリッシュなレストランで絶品ソーセージを！"
 slug: "sausagefest_info"
 description: "美里町の日本一の石段の前にある、絶品ソーセージが味わえる[SAUSAGE FEST] さんについてご紹介！"
-category: "宇土・宇城・益城"
+category: "美里町"
 publishedAt: "2020-04-15"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2020/03/SAUSAGE-FEST15.jpg"

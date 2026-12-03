@@ -2,7 +2,7 @@
 title: "[タオ珈琲] 絶品アップルパイ！レトロな山鹿にあるおしゃれカフェ♪"
 slug: "taocoffee_info"
 description: "概要 山鹿のレトロな街並みを歩いていくと、八千代座の近くにひときわオシャレなカフェがあります。 お昼はもちろんですが、夜まで営業されています。 お昼も夜も楽しめる、こだわりの珈琲とパイが美味しい【タオ珈琲】さんを取材して ..."
-category: "玉名・荒尾・山鹿"
+category: "山鹿市"
 publishedAt: "2018-04-07"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2018/03/Re-IMGP5920.jpg"

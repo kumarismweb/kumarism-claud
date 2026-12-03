@@ -2,7 +2,7 @@
 title: "【球磨中央高校生が発見】私の地元 人吉のこれが言いたい！特集"
 slug: "hitoyoshi_koregaiitai_info"
 description: "今回は、球磨中央高校生が発見してきた、地元・人吉の魅力を、みなさんにお届けします。 こちらの特集記事では、高校生にとって「身近なもの」に注目して書いてくれた記事を集めています！ この他の記事は、こちらからご覧ください。  ..."
-category: "人吉・水俣・葦北・球磨"
+category: "人吉市"
 publishedAt: "2019-01-21"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2018/12/66622bede708d9c4485f71d7c5225e86.jpg"

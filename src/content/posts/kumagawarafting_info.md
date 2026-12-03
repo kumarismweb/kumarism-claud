@@ -2,7 +2,7 @@
 title: "[球磨川ラフティング]熊本でアウトドアスポーツを楽しむならココ！"
 slug: "kumagawarafting_info"
 description: "こんにちは！今回は熊本で楽しめるアクティビティの一つ球磨川ラフティングについて紹介したいと思います😆 取材には普段から仲良しのKumarismメンバーと３人で行って来ました！ ラフティングとは？ みなさんはラフティングを ..."
-category: "人吉・水俣・葦北・球磨"
+category: "球磨地域"
 publishedAt: "2018-11-20"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2018/11/od5617886b690cdd9867b0d77a786c0f1_4620693218511947127_181107_0016.jpg"

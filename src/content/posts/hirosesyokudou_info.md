@@ -2,7 +2,7 @@
 title: "[ひろ瀬食堂]まるでおばあちゃん家のような安心感！たっぷり野菜で元気に"
 slug: "hirosesyokudou_info"
 description: "■目次 1. 概要 2. ランチ情報 3. おすすめポイント 4. 周辺の観光スポット 5. ひろ瀬食堂　まとめ 概要 店名 ひろ瀬食堂 住所 山鹿市山鹿１番地 電話番号 0968-43-1854 営業時間 9:30~2 ..."
-category: "玉名・荒尾・山鹿"
+category: "山鹿市"
 publishedAt: "2017-03-29"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2017/03/ひろ瀬食堂8-1.jpg"

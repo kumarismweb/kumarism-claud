@@ -2,7 +2,7 @@
 title: "【盆栽カフェ 樹心園】盆栽に囲まれた落ち着きのある空間でいただく絶品カフェごはん！"
 slug: "kigokoroen"
 description: "こんにちは！今回は長洲町にある「盆栽カフェ 樹心園」さんをご紹介します！ お客さんを出迎える大きな盆栽 「盆栽カフェ樹心園」さんは、国道501号線沿い、車で熊本市街地から約1時間、九州新幹線・新玉名駅から約30分のところ ..."
-category: "玉名・荒尾・山鹿"
+category: "長洲町"
 publishedAt: "2026-11-20"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2026/11/image3-3-800x640.jpeg"

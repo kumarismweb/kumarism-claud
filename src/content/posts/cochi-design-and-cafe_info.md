@@ -2,7 +2,7 @@
 title: "[cochi design and cafe] こだわりいっぱいの癒しの空間, 何度も行きたい山鹿の古民家カフェ♪"
 slug: "cochi-design-and-cafe_info"
 description: "概要 Cochi とは漢字で「東風」と書き、氷を溶かし、梅の花を咲かせる春風のこと 寒い寒い冬が終わり、あたたかい春を感じる時、とても幸せを感じます。 そんなお店をつくりたい…それがcochi design and ca ..."
-category: "玉名・荒尾・山鹿"
+category: "山鹿市"
 publishedAt: "2018-01-30"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2018/01/c910015178b1dfdbbfe606368bc88cf5.jpg"

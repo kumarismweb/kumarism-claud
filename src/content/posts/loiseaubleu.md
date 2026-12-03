@@ -2,7 +2,7 @@
 title: "【ロワゾーブルー】玉名の人気洋菓子店で、こだわりのスイーツを満喫！"
 slug: "loiseaubleu"
 description: "「ロワゾーブルー」さんは、ケーキやパフェ、焼き菓子などを扱っている洋菓子店です。玉名駅から徒歩約5分の場所にあり、熊本市中心部からは車で約1時間です。 1年を通して提供される洋菓子は、なんと200種類近くあり、そのうち約 ..."
-category: "玉名・荒尾・山鹿"
+category: "玉名市"
 publishedAt: "2026-12-01"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2026/11/IMG_5635-800x600.jpg"

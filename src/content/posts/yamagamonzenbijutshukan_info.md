@@ -2,7 +2,7 @@
 title: "[やまが門前美術館]山鹿の伝統工芸まゆ人形を楽しめるレトロな茶房ギャラリー"
 slug: "yamagamonzenbijutshukan_info"
 description: "概要 民芸茶房 やまが門前美術館は山鹿市九日町にある茶房ギャラリーです。 八千代座と名湯さくら湯のほとんど中間に位置し、主にまゆ人形の展示販売をしています。喫茶コーナーも併設しており、炭火煎りの珈琲などの飲みもの、おそば ..."
-category: "玉名・荒尾・山鹿"
+category: "山鹿市"
 publishedAt: "2017-06-10"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2017/04/やまが門前美術館_edited.jpg"

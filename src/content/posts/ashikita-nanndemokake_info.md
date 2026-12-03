@@ -2,7 +2,7 @@
 title: "[芦北高校林業科]使い方は無限大！自然そのものを生かしたなんでもかけれるインテリア「なんでもかけ」！"
 slug: "ashikita-nanndemokake_info"
 description: "概要 芦北高校の林業科では、毎年各学年の生徒が文化祭で販売するために、木を使った製品を製作することになっています。1年生はハンガーラックを作ることになっているのですが、その名も「なんでもかけ」 名前の通り、なんでも掛ける ..."
-category: "人吉・水俣・葦北・球磨"
+category: "芦北町"
 publishedAt: "2018-02-08"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2018/01/S__24477726.jpg"

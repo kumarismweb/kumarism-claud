@@ -2,7 +2,7 @@
 title: "[みなまるキッチン] 水俣・芦北の和紅茶でほっこりとしたティータイムを！"
 slug: "minamaru_kitchen_info"
 description: "■目次 1. 概要 2. カフェメニュー 3. ディナー情報 4. おすすめポイント 5. 周辺の観光スポット 6. まとめ 7. 公式サイト 概要 みなまるキッチンさんは水俣市大園町の水俣中央商店街にあるカフェ兼ワーキ ..."
-category: "人吉・水俣・葦北・球磨"
+category: "水俣市"
 publishedAt: "2018-01-21"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2017/12/f7acfec886eec95546a6f9d4b54f693a.jpg"

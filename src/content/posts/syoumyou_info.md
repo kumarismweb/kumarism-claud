@@ -2,7 +2,7 @@
 title: "[釜めし 證明] 元気な女将さんが作る山鹿の釜飯は誰とでも食べに来たくなる！"
 slug: "syoumyou_info"
 description: "概要 釜めし證明(しょうみょう)は山鹿市の八千代座のすぐ隣りにある釜飯専門店です。メニューはシンプルで、4つの釜飯のメニューだけしかありません。 釜飯ということで、白米にこだわっていて、山鹿産の特別栽培米を使用しています ..."
-category: "玉名・荒尾・山鹿"
+category: "山鹿市"
 publishedAt: "2017-04-01"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2017/03/P1060081_edited.jpg"

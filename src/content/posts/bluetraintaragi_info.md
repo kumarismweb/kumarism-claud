@@ -2,7 +2,7 @@
 title: "[ブルートレインたらぎ] 寝台列車をリユースした宿泊施設に泊まってみた！"
 slug: "bluetraintaragi_info"
 description: "こんにちは！今回は球磨郡多良木町にある宿泊施設「ブルートレインたらぎ」さんをご紹介します。 ■目次 1. ブルートレインたらぎとは？ 2. 泊まってみよう！ 3. 朝食・夕食について 4. 温泉・アメニティについて 5. ..."
-category: "人吉・水俣・葦北・球磨"
+category: "多良木町"
 publishedAt: "2019-02-28"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2019/02/c67de0779986398571b4d829c976a8d6.jpg"

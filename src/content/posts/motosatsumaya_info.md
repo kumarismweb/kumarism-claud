@@ -2,7 +2,7 @@
 title: "[本さつまや] 山都町でしか食べることのできない郷土料理を！"
 slug: "motosatsumaya_info"
 description: "今回は、山都町で郷土料理を提供している、「本さつまや」さんの責任者である岸本竜彦さんにお話を伺いました。 岸本さんの料理人としての人生は、高校３年生のアルバイト経験から始まりました。現在では、本さつまやさんの７代目の責任 ..."
-category: "宇土・宇城・益城"
+category: "山都町"
 publishedAt: "2018-06-23"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2018/06/4055330e484d912f6741de956b0454e6.jpg"

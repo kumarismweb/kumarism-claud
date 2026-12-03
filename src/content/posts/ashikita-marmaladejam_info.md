@@ -2,7 +2,7 @@
 title: "【芦北高校農業科】まるで恋！？甘くて苦い、芦北産あまなつを使った「マーマレードジャム」"
 slug: "ashikita-marmaladejam_info"
 description: "概要 芦北高校農業科の高校生が制作した、マーマレードジャムをご紹介します！！ 商品について 芦北産のあまなつを贅沢に使った果実感たっぷりのマーマレードジャム。爽やかなあまなつの香りが口いっぱいに広がります。 おすすめポイ ..."
-category: "人吉・水俣・葦北・球磨"
+category: "芦北町"
 publishedAt: "2018-02-08"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2018/01/41bff5d0a34ebed81f19c8ad3e112ec1.jpg"

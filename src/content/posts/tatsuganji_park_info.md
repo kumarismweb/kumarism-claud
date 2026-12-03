@@ -2,7 +2,7 @@
 title: "玉名市 足湯のある「立願寺公園」は隠れた名スポット？"
 slug: "tatsuganji_park_info"
 description: "概要 玉名駅から車で７分のところに立願寺公園があります。この立願寺公園には広場だけでなく、「しらさぎの湯」という足湯があります。名称についてはその昔、傷を負った白鷺が湯煙立ち上る温泉で傷を治して飛び立ったという疋野長者伝 ..."
-category: "玉名・荒尾・山鹿"
+category: "玉名市"
 publishedAt: "2017-02-01"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2017/02/C6F34EEC-9F22-4510-A382-ED2ED610384F_compressed.jpg"

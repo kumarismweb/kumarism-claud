@@ -2,7 +2,7 @@
 title: "[農村レストラン やまえのまんま] 村人が集う山江のほっこりレストラン♡"
 slug: "yamaenomannma_info"
 description: "概要 みなさんこんにちは。 今日ご紹介するのは、先日私たちが参加してきた山江村フットパスの際お世話になった、 時代(とき)の駅むらやくばの中にある農村レストランやまえのまんまさんです☆ ※山江村フットパスについ ..."
-category: "人吉・水俣・葦北・球磨"
+category: "山江村"
 publishedAt: "2018-05-01"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2018/04/011461fdb095b037fe2414c6f7ced05f.jpg"

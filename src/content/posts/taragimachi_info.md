@@ -2,7 +2,7 @@
 title: "[多良木町散策] 多良木の歴史と人の温かさに触れた旅"
 slug: "taragimachi_info"
 description: "多良木町への行き方や、現地で触れた多良木町の魅力をご紹介します。 ■目次 1. 多良木町へのアクセス 2. 多良木町のおすすめスポット 3. ひな祭りイベント 4. 周辺のおすすめスポット 5. まとめ 多良木町へのアク ..."
-category: "人吉・水俣・葦北・球磨"
+category: "多良木町"
 publishedAt: "2019-02-28"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2019/02/c3dd1fd515df5c93953accd3038e6758.jpg"
