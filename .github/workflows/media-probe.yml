@@ -1,0 +1,24 @@
+name: WordPress media connectivity probe
+on:
+  push:
+    branches: [media-probe-test]
+    paths:
+      - migration/media-probe-urls.txt
+      - .github/workflows/media-probe.yml
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test public media URLs
+        shell: bash
+        run: |
+          set +e
+          while IFS= read -r url; do
+            [ -z "$url" ] && continue
+            echo "URL: $url"
+            curl -L -sS --max-time 30 -o /tmp/media-probe.bin -w 'HTTP=%{http_code} TYPE=%{content_type} SIZE=%{size_download}\n' "$url"
+            file /tmp/media-probe.bin
+          done < migration/media-probe-urls.txt
