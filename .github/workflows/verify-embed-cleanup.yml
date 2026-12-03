@@ -1,0 +1,24 @@
+name: Verify WordPress embed cleanup
+on:
+  push:
+    branches: [remove-legacy-wordpress-embeds]
+    paths:
+      - astro.config.mjs
+      - .github/workflows/verify-embed-cleanup.yml
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-audit --no-fund
+          npm run build
+          if grep -R -n -F 'kumarism.jp' dist; then
+            echo 'Retired WordPress domain remains in generated site.'
+            exit 1
+          fi
