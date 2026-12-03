@@ -37,7 +37,7 @@ jobs:
           const before = process.env.BEFORE_SHA;
           const after = process.env.AFTER_SHA;
           const raw = execFileSync('git', ['-c','core.quotepath=false','diff','--name-status','-z',before,after,'--','src/content/posts'], {encoding:'utf8'});
-          const fields = raw.split('\\0').filter(Boolean);
+          const fields = raw.split('\0').filter(Boolean);
           const rows = [];
           for (let i=0; i<fields.length;) {
             const status=fields[i++];
@@ -53,15 +53,14 @@ jobs:
           };
           let notify=false;
           for(const row of rows){
-            const [status,...parts]=row.split('\t'); const file=parts.join('\t');
-            if(status==='D'){
-              const old=execFileSync('git',['show',before+':'+file],{encoding:'utf8'});
+            if(row.status==='D'){
+              const old=execFileSync('git',['show',before+':'+row.path],{encoding:'utf8'});
               if(isPublicNow(old))notify=true;
             } else {
-              const current=fs.readFileSync(file,'utf8');
+              const current=fs.readFileSync(row.path,'utf8');
               if(isPublicNow(current))notify=true;
-              if(status.startsWith('R')){
-                const old=execFileSync('git',['show',before+':'+file],{encoding:'utf8'});
+              if(row.status.startsWith('R')){
+                const old=execFileSync('git',['show',before+':'+row.oldPath],{encoding:'utf8'});
                 if(isPublicNow(old))notify=true;
               }
             }
