@@ -2,7 +2,7 @@
 title: "[THE スナフキンズ] 玉名の大自然の中にたたずむゲストハウス！あたたかい人と時間に出会える場所。"
 slug: "thesnufkinz_info"
 description: "ムーミン谷のスナフキンは言いました。 「長い旅行に必要なのは大きな鞄じゃなく、口ずさめる１つの歌さ。」 そんなスナフキンのような旅人が集う宿になればと、 僕たちはここをTHE スナフキンズと名付けました。 スナフキン集合 ..."
-category: "玉名・荒尾・山鹿"
+category: "和水町"
 publishedAt: "2019-03-05"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2019/02/ec317b99357c48f88980f7b4704195b7.jpg"

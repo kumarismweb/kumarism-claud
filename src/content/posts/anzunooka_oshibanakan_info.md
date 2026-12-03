@@ -2,7 +2,7 @@
 title: "[あんずの丘 押し花館] 世界にひとつだけの贈り物に！ 押し花雑貨の手作り体験♪"
 slug: "anzunooka_oshibanakan_info"
 description: "■目次 1. 概要 2. 商品情報 3. おすすめポイント 4. 周辺の観光スポット 5. まとめ 6. 公式サイト 概要 あんずの丘 押し花館さん(菊鹿フラワーバンク)は、山鹿市菊鹿町のあんずの丘内にある施設です。 押 ..."
-category: "玉名・荒尾・山鹿"
+category: "山鹿市"
 publishedAt: "2017-12-12"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2017/09/efcf2227ccb3ac20583bc94500e8352f.jpg"

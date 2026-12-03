@@ -2,7 +2,7 @@
 title: "[グルメ倶楽部] 絶品！こだわりの特製オムライスを食べるならここがおすすめ！"
 slug: "gurumeclub_info"
 description: "概要 グルメ倶楽部は山鹿市九日町にある洋食レストランです。 築30年のレトロな外装が特徴的で、八千代座のすぐ近くに位置します。 オムライスは特に絶品で、八千代座に来られたお客さまが多く訪れるレストランです。 店名 グルメ ..."
-category: "玉名・荒尾・山鹿"
+category: "山鹿市"
 publishedAt: "2017-09-18"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2017/04/グルメ倶楽部_edited.jpg"

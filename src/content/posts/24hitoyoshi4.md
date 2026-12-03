@@ -2,7 +2,7 @@
 title: "人吉といえば球磨川くだり！迫力満点の自然のアトラクションを満喫♪"
 slug: "24hitoyoshi4"
 description: "お昼ご飯を食べた後は、球磨川くだりに初挑戦！まずは、川くだりの出発ポイントである「HASSENBA（発船場）」まで向かいます！ 想像以上に近代的な建物に驚きながらも、待合室でライフジャケットの説明を受けながら出発を待ちま ..."
-category: "人吉・水俣・葦北・球磨"
+category: "人吉市"
 publishedAt: "2025-03-10"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2025/03/19914cd04a9ab23cc5e7b873969c416e-edited-800x800.jpg"

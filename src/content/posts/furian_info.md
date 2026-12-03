@@ -2,7 +2,7 @@
 title: "[ふりあん] シュークリームの日は1個65円!?山鹿の人に愛されて36年(2017年時点)"
 slug: "furian_info"
 description: "概要 ふりあんは山鹿市山鹿の温泉プラザ近くにあるケーキ屋です。 どのケーキもおすすめとなっていますが、特にシュークリームやシブーストがお勧めです。 2017年時点で36年目を迎えたそうです。店主の立山さんは様々な地域のお ..."
-category: "玉名・荒尾・山鹿"
+category: "山鹿市"
 publishedAt: "2017-04-01"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2017/10/3eb87c53e7e60dd53ae26440986ee97d.jpg"

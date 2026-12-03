@@ -2,7 +2,7 @@
 title: "[山江フットパス]歩いて見つける、山江村とのステキな出会い"
 slug: "yamaefootpath_info"
 description: "今回は、熊本県球磨郡山江村で行われている、 「山江フットパス」の魅力をお届けします。 コース案内と共に、写真スポットや絶景ポイントも たっぷりとご紹介します！！！ フットパスとは・・・ フットパスとは、イギリスを発祥とす ..."
-category: "人吉・水俣・葦北・球磨"
+category: "山江村"
 publishedAt: "2018-07-04"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2018/07/20180703_180703_0017.jpg"

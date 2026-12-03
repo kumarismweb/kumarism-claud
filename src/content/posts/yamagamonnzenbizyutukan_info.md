@@ -2,7 +2,7 @@
 title: "[やまが門前美術館] 世界にひとつだけ！職人さん手作りのふんわりとした繭人形"
 slug: "yamagamonnzenbizyutukan_info"
 description: "■目次 1. 概要 2. 商品情報 3. おすすめポイント 4. 周辺の観光スポット 5. やまが門前美術館　まとめ 概要 まゆで作られた人形が並ぶ素敵なお店にはいりました。お店の外の雰囲気もとても素敵で、中に入るとお店 ..."
-category: "玉名・荒尾・山鹿"
+category: "山鹿市"
 publishedAt: "2017-03-28"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2017/02/山鹿灯籠浪漫・百華百彩-56_edited.jpg"

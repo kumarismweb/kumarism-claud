@@ -2,7 +2,7 @@
 title: "【芦北高校農業科】大きな果肉のつぶつぶ食感がクセになる！自然な甘酸っぱさが美味しい「いちごジャム」"
 slug: "ashikita-strawberryjam_info"
 description: "概要 芦北高校農業科の高校生が制作した、いちごジャムをご紹介します！！ 商品について JAあしきたで作られたイチゴと芦北高校で育てているイチゴをブレンドして、芦北高校の3年生がいちごジャムを手作りしました。糖度は58とち ..."
-category: "人吉・水俣・葦北・球磨"
+category: "芦北町"
 publishedAt: "2018-02-08"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2018/01/S__24477727.jpg"

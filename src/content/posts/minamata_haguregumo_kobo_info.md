@@ -2,7 +2,7 @@
 title: "[水俣浮浪雲工房] 自然豊かな工房で伝統的な和紙づくりや草木染め体験！"
 slug: "minamata_haguregumo_kobo_info"
 description: "■目次 1. 概要 2. 伝統工芸体験・商品情報 3. おすすめポイント 4. 周辺の観光スポット 5. まとめ 6. 公式サイト 概要 水俣浮浪雲(はぐれぐも)工房さんは、水俣市袋にある手漉き和紙と手織布の工房です。  ..."
-category: "人吉・水俣・葦北・球磨"
+category: "水俣市"
 publishedAt: "2018-01-18"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2017/12/80301660d725be776c529d6d4b45f5b2.jpg"

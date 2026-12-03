@@ -2,7 +2,7 @@
 title: "[通潤酒造] Twitterフォロワー数が国内酒造１多い通潤酒造の社長の話を聴いてみた★"
 slug: "tyuzyunsyuzou_info"
 description: "概要 大学生の社会科見学シリーズ★！国内酒造１Twitterフォロワー数が多い「通潤酒造」の山下社長のもとへ 今回、お話を伺ったのは通潤酒蔵の山下社長。大学時代、経済学を専攻されて、卒業後は銀行員として東京でお仕事をされ ..."
-category: "宇土・宇城・益城"
+category: "山都町"
 publishedAt: "2018-04-20"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2018/04/tuzyunsyuzou15.jpg"

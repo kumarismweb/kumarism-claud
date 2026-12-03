@@ -2,7 +2,7 @@
 title: "”ナゴミめぐりタクシーガイド”で和水の魅力を発掘☆"
 slug: "nagomi-taxi-guide_info"
 description: "みなさん、NHKの大河ドラマ「いだてん」見てますか〜？ 日本人初のオリンピック選手になった、金栗四三さんをモデルにした大河ドラマです。 実は、この金栗四三さん熊本県和水町出身の人なんです！ そこで！今回金栗さんゆかりの地 ..."
-category: "玉名・荒尾・山鹿"
+category: "和水町"
 publishedAt: "2019-03-16"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2019/02/Re-190223_0020.jpg"

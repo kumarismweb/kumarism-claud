@@ -2,7 +2,7 @@
 title: "[山鹿和栗洋菓子店 An]山鹿ならではのスイーツを食べるならここが最適！"
 slug: "yamagawaguriyougashiten_an_info"
 description: "概要 山鹿和栗洋菓子店An(杏)は、山鹿市菊鹿町の「あんずの丘」内にある洋菓子店です。 山鹿産の和栗やあんずを使用したシュークリームやパイなど、山鹿市菊鹿町の食の魅力が詰まったスイーツの販売をしています。店内にはイートイ ..."
-category: "玉名・荒尾・山鹿"
+category: "山鹿市"
 publishedAt: "2017-06-09"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2017/04/An_edited.jpg"

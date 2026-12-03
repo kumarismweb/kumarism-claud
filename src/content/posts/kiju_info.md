@@ -2,7 +2,7 @@
 title: "[粥菜レストラン 季寿] 母の日におすすめ！熊本上益城にある「お粥」の創作レストラン"
 slug: "kiju_info"
 description: "母の日、敬老の日や誕生日など、いつもお世話になっている家族へ何かお食事のプレゼントをしたい！ そんな時におすすめのお店が、粥菜レストラン 季寿（きじゅ）さん。 身体にやさしい餡掛け粥と四季折々の季節のお野菜を中心とした創 ..."
-category: "宇土・宇城・益城"
+category: "益城町"
 publishedAt: "2018-05-13"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2018/05/kizyu03.jpg"

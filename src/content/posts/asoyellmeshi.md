@@ -2,7 +2,7 @@
 title: "[#ASOエール飯] 熊本の”美味しい”を守るために私たちができること"
 slug: "asoyellmeshi"
 description: "Kumarismは熊本県内の多くの飲食店を取材してきました。今回の新型コロナウイルスの影響を受け、多くの産業が大きな影響を受けています。中でも飲食業界は深刻な状況下にあります。 お店によっては営業を休止したり、営業時間を ..."
-category: "その他"
+category: "阿蘇地域"
 publishedAt: "2020-04-14"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2020/04/a1aa152990bf9be834117c86d1a35cfc-800x572.jpg"

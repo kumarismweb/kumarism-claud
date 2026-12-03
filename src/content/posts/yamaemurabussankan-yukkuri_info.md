@@ -2,7 +2,7 @@
 title: "[山江村物産館ゆっくり] 山江村でお土産を買うならココ！"
 slug: "yamaemurabussankan-yukkuri_info"
 description: "今回は、山江村にある物産館「山江村物産館ゆっくり」をご紹介します！ 物産館には、山江村の特産品である栗を使った商品がたくさん売ってありました☆ また、地元の人も来店するそうで、地元の人向けにお土産以外の商品もありました。 ..."
-category: "人吉・水俣・葦北・球磨"
+category: "山江村"
 publishedAt: "2018-05-26"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2018/04/64b90b450265bd573b6430548c72eb5c.jpg"

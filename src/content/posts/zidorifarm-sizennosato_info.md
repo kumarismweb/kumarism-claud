@@ -2,7 +2,7 @@
 title: "[地鶏ファーム 自然の里] 四季折々の自然の中でいただく新鮮な地鶏と巨大卵焼き！！"
 slug: "zidorifarm-sizennosato_info"
 description: "以前は農業を営んでいたご夫婦が自分たちの土地で何か始められないかと20年前に創業されたこのお店。 春夏秋冬移り変わっていく自然の中で、おいしい地鶏を多くの人に食べてほしいという思いで「地鶏ファーム 自然の里」という名前に ..."
-category: "人吉・水俣・葦北・球磨"
+category: "球磨地域"
 publishedAt: "2018-05-02"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2018/04/jidorifarm04.jpg"

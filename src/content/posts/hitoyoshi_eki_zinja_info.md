@@ -2,7 +2,7 @@
 title: "【球磨中央高校生が発見】私の地元 人吉の駅・神社特集"
 slug: "hitoyoshi_eki_zinja_info"
 description: "今回は、球磨中央高校生が発見してきた、地元・人吉の魅力を、みなさんにお届けします。 こちらの特集記事では、球磨中央高校生にとって「魅力的な駅・神社」に注目して書いてくれた記事を集めています！ この他の記事は、こちらからご ..."
-category: "人吉・水俣・葦北・球磨"
+category: "人吉市"
 publishedAt: "2019-01-21"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2018/12/8fb8e73a63c9695d8313626316912145.jpg"

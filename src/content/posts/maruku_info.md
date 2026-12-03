@@ -2,7 +2,7 @@
 title: "[MARUKU] 山都町にIT企業！？ITの力で地方創生！"
 slug: "maruku_info"
 description: "大学生の社会科見学シリーズ★！ こんにちは！カメラマンのつばさです！   今回は山都町の「MARUKU」さんに伺いました。 今回お話を伺ったのは、MARUKUさんの取締役、クリエイティブディレクターである有川さ ..."
-category: "宇土・宇城・益城"
+category: "山都町"
 publishedAt: "2018-06-26"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2018/04/MARUKU02-20180425.jpg"

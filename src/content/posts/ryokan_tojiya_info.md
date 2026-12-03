@@ -2,7 +2,7 @@
 title: "[旅宿TOJIYA] 木のにおいが心地よい温泉付きゲストハウス"
 slug: "ryokan_tojiya_info"
 description: "■目次 1. 概要 2. 料金について 3. 夕食について 4. 朝食について 5. 温泉について 6. おすすめポイント 7. 周辺の観光スポット 8. まとめ 9. 公式サイト 概要 湯の鶴温泉街の一角にある「旅宿T ..."
-category: "人吉・水俣・葦北・球磨"
+category: "水俣市"
 publishedAt: "2018-01-19"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2017/12/0725a569d2d1755ac57f8aaba3593798.jpg"

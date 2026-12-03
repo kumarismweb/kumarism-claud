@@ -2,7 +2,7 @@
 title: "[西益屋] 山鹿灯籠の形をしたモナカが人気でオススメだけど、もう食べました？"
 slug: "nishimasuya_info"
 description: "概要 温泉プラザの近くにある西益屋は山鹿のお土産の定番の一つ、山鹿灯籠もなかを製造・販売しています。製造といっても手作りです。お店で無添加のもなかを手作りしています。そのため、もなかを大量生産しているわけではないため、こ ..."
-category: "玉名・荒尾・山鹿"
+category: "山鹿市"
 publishedAt: "2017-04-02"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2017/03/P1060027_edited.jpg"

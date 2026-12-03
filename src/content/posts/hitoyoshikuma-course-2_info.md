@@ -2,7 +2,7 @@
 title: "【球磨中央高校生オリジナル】いつまでたっても子ども心を忘れないの旅"
 slug: "hitoyoshikuma-course-2_info"
 description: "球磨中央高校地域未来探求科の２年生とKumarismの学生が4つの班に分かれ、球磨中央高校生オリジナルの「人吉・球磨観光コース」を作りました！ （Kumarismの移動大学「くまもとみらいずむ」についてはこちら） いつま ..."
-category: "人吉・水俣・葦北・球磨"
+category: "人吉・球磨地域"
 publishedAt: "2020-02-03"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2020/01/2-eyecatch-800x600.jpg"

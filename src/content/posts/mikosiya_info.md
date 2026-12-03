@@ -2,7 +2,7 @@
 title: "[海越屋] 山鹿の竹あかり商品、工芸品は和レトロ好きにはたまらない品々"
 slug: "mikosiya_info"
 description: "概要 海越屋は山鹿市の豊前街道沿いにある工芸品店です。2017年1月、新たに店舗を移しました。 竹あかりのお店として、竹あかりの商品や山鹿灯篭まつりの商品を主に扱っています。 商品は店主さんや他の作家さんのハンドメイドで ..."
-category: "玉名・荒尾・山鹿"
+category: "山鹿市"
 publishedAt: "2017-07-08"
 author: "Kumarism"
 thumbnail: "/images/wordpress/2017/04/海越屋_edited.jpg"
