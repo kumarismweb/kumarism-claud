@@ -251,7 +251,7 @@ def main():
 
         thumb_url = p.get("thumbnail_url", "")
         thumb_res = image_results.get(thumb_url) if thumb_url else None
-        thumb_path = ("/" + thumb_res["path"].replace("images/wordpress/", "images/wordpress/")) if thumb_res and thumb_res.get("ok") else ""
+        thumb_path = thumb_res["path"] if thumb_res and thumb_res.get("ok") else ""
         # Use a local path in frontmatter; layout's sitePath adds the GitHub Pages base.
         if thumb_path:
             thumb_path = thumb_path
