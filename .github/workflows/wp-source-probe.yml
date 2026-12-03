@@ -1,0 +1,26 @@
+name: WordPress migration source probe
+on:
+  workflow_dispatch:
+  push:
+    branches: [wordpress-migration]
+    paths:
+      - .github/workflows/wp-source-probe.yml
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe WordPress REST API and sitemap
+        shell: bash
+        run: |
+          set +e
+          for url in \
+            'https://kumarism.jp/wp-json/wp/v2/posts?per_page=1&_fields=id,slug,link,date,title,content,featured_media,categories,tags' \
+            'https://kumarism.jp/wp-sitemap-posts-post-1.xml' \
+            'https://kumarism.jp/sitemap.xml'; do
+            echo "URL=$url"
+            curl -L -sS --max-time 30 -o /tmp/probe -w 'HTTP=%{http_code} TYPE=%{content_type} SIZE=%{size_download}\n' "$url"
+            head -c 300 /tmp/probe
+            echo
+          done
