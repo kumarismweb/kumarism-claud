@@ -69,44 +69,53 @@ const { Content } = await render(post);
       (() => {
         const content = document.querySelector('.article-content');
         if (!content) return;
-        const headings = [...content.querySelectorAll('h2, h3')];
-        const slugify = (value) => value.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'section';
-        const used = new Set();
-        headings.forEach((heading, index) => {
-          if (!heading.id) {
+        let lastSignature = '';
+        const build = () => {
+          const headings = [...content.querySelectorAll('h2, h3')];
+          const used = new Set();
+          const slugify = value => value.trim().toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'section';
+          headings.forEach(heading => {
             const base = slugify(heading.textContent || 'section');
-            let id = base, suffix = 2;
-            while (used.has(id) || document.getElementById(id)) id = base + '-' + suffix++;
+            let id = heading.id || base;
+            let suffix = 2;
+            while (used.has(id)) id = base + '-' + suffix++;
             heading.id = id;
-          }
-          used.add(heading.id);
-        });
-        content.querySelectorAll('[data-auto-toc="true"]').forEach((toc) => {
-          const list = document.createElement('ol');
-          let lastH2 = null;
-          headings.forEach((heading) => {
-            const item = document.createElement('li');
-            const link = document.createElement('a');
-            link.href = '#' + heading.id;
-            link.textContent = heading.textContent || '';
-            item.append(link);
-            if (heading.tagName === 'H3' && lastH2) {
-              let nested = lastH2.querySelector(':scope > ol');
-              if (!nested) { nested = document.createElement('ol'); lastH2.append(nested); }
-              nested.append(item);
-            } else {
-              list.append(item);
-              if (heading.tagName === 'H2') lastH2 = item;
+            used.add(id);
+          });
+          const signature = headings.map(h => h.tagName + ':' + h.id + ':' + h.textContent).join('|');
+          if (signature === lastSignature) return;
+          lastSignature = signature;
+          content.querySelectorAll('.article-toc, [data-auto-toc="true"]').forEach(toc => {
+            toc.querySelectorAll(':scope > ol, :scope > p').forEach(node => node.remove());
+            const list = document.createElement('ol');
+            let parent = null;
+            headings.forEach(heading => {
+              const item = document.createElement('li');
+              const link = document.createElement('a');
+              link.href = '#' + heading.id;
+              link.textContent = heading.textContent || '';
+              item.append(link);
+              if (heading.tagName === 'H3' && parent) {
+                let nested = parent.querySelector(':scope > ol');
+                if (!nested) { nested = document.createElement('ol'); parent.append(nested); }
+                nested.append(item);
+              } else {
+                list.append(item);
+                if (heading.tagName === 'H2') parent = item;
+              }
+            });
+            if (headings.length) toc.append(list);
+            else {
+              const note = document.createElement('p');
+              note.textContent = '目次に表示できる見出しがありません。';
+              toc.append(note);
             }
           });
-          toc.querySelector('ol')?.remove();
-          if (headings.length) toc.append(list);
-          else {
-            const note = document.createElement('p');
-            note.textContent = '目次に表示できる見出しがありません。';
-            toc.append(note);
-          }
-        });
+        };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build, { once: true });
+        else build();
+        const observer = new MutationObserver(() => build());
+        observer.observe(content, { childList: true, subtree: true, characterData: true });
       })();
     </script>
 
