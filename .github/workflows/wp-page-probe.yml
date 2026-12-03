@@ -1,0 +1,32 @@
+name: WordPress sitemap and page probe
+on:
+  workflow_dispatch:
+  push:
+    branches: [wordpress-migration]
+    paths:
+      - .github/workflows/wp-page-probe.yml
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe sitemap and a public article page
+        shell: bash
+        run: |
+          set -e
+          curl -L -sS --max-time 30 https://kumarism.jp/sitemap.xml -o /tmp/sitemap.xml
+          echo '--- SITEMAP ---'
+          cat /tmp/sitemap.xml
+          echo
+          echo '--- ARTICLE PAGE ---'
+          curl -L -sS --max-time 30 'https://kumarism.jp/loiseaubleu/' -o /tmp/article.html -w 'HTTP=%{http_code} TYPE=%{content_type} SIZE=%{size_download}\n'
+          python - <<'PY'
+          from bs4 import BeautifulSoup
+          s=BeautifulSoup(open('/tmp/article.html',encoding='utf-8',errors='replace').read(),'html.parser')
+          print('TITLE:',s.title.get_text(' ',strip=True) if s.title else '')
+          for sel in ['article','.entry-content','.post-content','main']:
+            el=s.select_one(sel)
+            if el:
+              print('CONTENT_SELECTOR:',sel,'TEXT_LEN:',len(el.get_text(' ',strip=True)),'IMG_COUNT:',len(el.select('img')))
+          PY
