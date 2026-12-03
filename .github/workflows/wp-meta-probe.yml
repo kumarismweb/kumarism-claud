@@ -1,0 +1,26 @@
+name: WordPress article metadata probe
+on:
+  push:
+    branches: [wordpress-migration]
+    paths:
+      - .github/workflows/wp-meta-probe.yml
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq python3-bs4 >/dev/null
+          curl -L -sS --max-time 30 'https://kumarism.jp/loiseaubleu/' -o /tmp/article.html
+          python - <<'PY'
+          from bs4 import BeautifulSoup
+          s=BeautifulSoup(open('/tmp/article.html',encoding='utf-8',errors='replace').read(),'html.parser')
+          for sel in ['h1','.entry-title','.entry-content','time','[rel=author]','.author','.cat-name','.entry-meta','.post-meta']:
+            els=s.select(sel)
+            print('\nSELECTOR',sel,'COUNT',len(els))
+            for e in els[:5]:
+              print(str(e)[:800])
+          print('\nMETA',[(x.get('property') or x.get('name'),x.get('content')) for x in s.select('meta[property],meta[name]') if x.get('property') in ['og:title','og:description','og:image','article:published_time'] or x.get('name') in ['description','author']])
+          print('\nENTRY TOP',str(s.select_one('.entry-content'))[:2500])
+          PY
