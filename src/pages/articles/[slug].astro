@@ -5,7 +5,7 @@ import { getCollection, render } from 'astro:content';
 export async function getStaticPaths() {
   const posts = await getCollection(
     'posts',
-    ({ data }) => data.draft !== true
+    ({ data }) => data.draft !== true && data.publishedAt <= new Date()
   );
 
   return posts.map((post) => ({
