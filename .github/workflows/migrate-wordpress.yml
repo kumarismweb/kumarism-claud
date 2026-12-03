@@ -1,0 +1,41 @@
+name: Migrate WordPress articles and media
+on:
+  push:
+    branches: [wordpress-migration]
+    paths:
+      - .github/workflows/migrate-wordpress.yml
+permissions:
+  contents: write
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out migration branch
+        uses: actions/checkout@v4
+        with:
+          ref: wordpress-migration
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install migration dependencies
+        run: python -m pip install --disable-pip-version-check requests beautifulsoup4
+      - name: Fetch articles and available images from WordPress
+        run: python scripts/migrate-wordpress-site.py
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build Astro site
+        run: |
+          npm install
+          npm run build
+      - name: Commit migrated content and media
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/posts public/images/wordpress migration-report.json
+          git diff --cached --quiet && echo "No migration changes to commit" && exit 0
+          git commit -m "Migrate published WordPress articles and available media"
+          git push origin HEAD:wordpress-migration
