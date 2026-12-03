@@ -1,0 +1,39 @@
+name: WordPress content structure probe
+on:
+  push:
+    branches: [wordpress-migration]
+    paths:
+      - .github/workflows/wp-content-probe.yml
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect WordPress post sitemap and article markup
+        run: |
+          set -e
+          sudo apt-get update -qq && sudo apt-get install -y -qq python3-bs4 >/dev/null
+          curl -L -sS --max-time 30 https://kumarism.jp/post-sitemap.xml -o /tmp/posts.xml
+          echo '--- POST SITEMAP SIZE / URL COUNT ---'
+          wc -c /tmp/posts.xml
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          r=ET.parse('/tmp/posts.xml').getroot()
+          ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          urls=[e.text for e in r.findall('.//s:loc',ns)]
+          print('URL_COUNT',len(urls))
+          print('FIRST_URLS',urls[:5])
+          PY
+          curl -L -sS --max-time 30 'https://kumarism.jp/loiseaubleu/' -o /tmp/article.html -w 'HTTP=%{http_code} SIZE=%{size_download}\n'
+          python - <<'PY'
+          from bs4 import BeautifulSoup
+          s=BeautifulSoup(open('/tmp/article.html',encoding='utf-8',errors='replace').read(),'html.parser')
+          print('TITLE',s.title.get_text(' ',strip=True) if s.title else '')
+          for sel in ['article','.entry-content','.post-content','.entry','.main-content','main']:
+            es=s.select(sel)
+            if es:
+              el=max(es,key=lambda x:len(x.get_text(' ',strip=True)))
+              print('SELECTOR',sel,'COUNT',len(es),'TEXT',len(el.get_text(' ',strip=True)),'IMAGES',len(el.select('img')))
+          print('IMG_SAMPLE',[(x.get('src'),x.get('data-src')) for x in s.select('img')[:8]])
+          PY
