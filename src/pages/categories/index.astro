@@ -18,17 +18,17 @@ const categories = [...new Set(
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width" /><meta name="theme-color" content="#3288b8" />
   <title>カテゴリー一覧 | Kumarism</title>
-  <meta name="description" content="熊本の観光・グルメ・旅の記事をカテゴリーから探せます。" /><link rel="canonical" href="https://kumarismweb.github.io/kumarism/categories/" /><link rel="stylesheet" href="/kumarism/styles/site.css" /><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="Kumarism RSS" href="/rss.xml"/>
+  <meta name="description" content="熊本の観光・グルメ・旅の記事をカテゴリーから探せます。" /><link rel="canonical" href={absoluteSiteUrl("categories/")} /><link rel="stylesheet" href={sitePath("styles/site.css")} /><link rel="icon" href={sitePath("favicon.svg")} type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="Kumarism RSS" href={sitePath("rss.xml")}/>
 </head>
 <body>
-  <header class="site-header"><div class="header-inner"><a class="site-brand" href="/"><span class="brand-word">Kumarism</span><span class="brand-tagline">For us<br/>For Kumamoto</span></a><nav class="site-nav" aria-label="メインナビ"><a href="/">ホーム</a><a href="/articles/">記事を読む</a><a href="/categories/" aria-current="page">カテゴリー</a><a href="/about/">私たちについて</a></nav></div></header>
+  <header class="site-header"><div class="header-inner"><a class="site-brand" href={sitePath("")}><span class="brand-word">Kumarism</span><span class="brand-tagline">For us<br/>For Kumamoto</span></a><nav class="site-nav" aria-label="メインナビ"><a href={sitePath("")}>ホーム</a><a href={sitePath("articles/")}>記事を読む</a><a href={sitePath("categories/")} aria-current="page">カテゴリー</a><a href={sitePath("about/")}>私たちについて</a></nav></div></header>
 
   <main class="page-shell section-block"><span class="page-kicker">Explore</span>
     <h1 class="page-title">カテゴリー一覧</h1><p class="page-intro">気になるテーマから、熊本の魅力を見つけてください。</p>
 
     <div class="category-cloud">
       {categories.map((category) => (
-        <a class="category-pill" href={`/categories/${encodeURIComponent(category)}/`}>
+        <a class="category-pill" href={sitePath(`categories/${encodeURIComponent(category)}/`)}>
           {category}
           <span>
             {posts.filter((post) => post.data.category === category).length} 記事
@@ -38,7 +38,7 @@ const categories = [...new Set(
     </div>
   </main>
 
-  <footer class="site-footer"><div class="footer-inner"><div class="footer-top"><a class="footer-brand" href="/">Kumarism</a><nav class="footer-nav"><a href="/articles/">記事一覧</a><a href="/about/">私たちについて</a></nav></div><p class="footer-motto">For us For Kumamoto</p><div class="footer-bottom">© {new Date().getFullYear()} Kumarism くまりずむ</div></div></footer>
+  <footer class="site-footer"><div class="footer-inner"><div class="footer-top"><a class="footer-brand" href={sitePath("")}>Kumarism</a><nav class="footer-nav"><a href={sitePath("articles/")}>記事一覧</a><a href={sitePath("about/")}>私たちについて</a></nav></div><p class="footer-motto">For us For Kumamoto</p><div class="footer-bottom">© {new Date().getFullYear()} Kumarism くまりずむ</div></div></footer>
 </body>
 </html>
 
