@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /admin/
+Disallow: /kumarism/editor/
 
-Sitemap: https://kumarism.jp/sitemap.xml
+Sitemap: https://kumarismweb.github.io/kumarism/sitemap.xml
