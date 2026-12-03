@@ -2,12 +2,114 @@
 import { sitePath, absoluteSiteUrl } from '../lib/paths';
 import { getCollection } from 'astro:content';
 const posts=(await getCollection('posts',({data})=>data.draft!==true && data.publishedAt <= new Date())).sort((a,b)=>b.data.publishedAt.getTime()-a.data.publishedAt.getTime());
-const latest=posts.slice(0,6);const categories=[...new Set(posts.map(p=>p.data.category))].slice(0,12);
+const latest=posts.slice(0,6);
+const categories=[...new Set(posts.map(p=>p.data.category))].sort();
 ---
-<!doctype html><html lang="ja"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content="For us For Kumamoto — 熊本の大学生が、現地で見つけた観光・グルメ・旅の魅力をお届けします。Kumarism（くまりずむ）。"/><meta name="theme-color" content="#3288b8"/><link rel="canonical" href={absoluteSiteUrl("")}/><link rel="stylesheet" href={sitePath("styles/site.css")}/><link rel="icon" href={sitePath("favicon.svg")} type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="Kumarism RSS" href={sitePath("rss.xml")}/><title>Kumarism くまりずむ | For us For Kumamoto</title></head><body>
-<header class="site-header"><div class="header-inner"><a class="site-brand" href={sitePath("")} aria-label="Kumarism ホーム"><span class="brand-word">Kumarism</span><span class="brand-tagline">For us<br/>For Kumamoto</span></a><nav class="site-nav" aria-label="メインナビゲーション"><a href={sitePath("")}>ホーム</a><a href={sitePath("articles/")}>記事を読む</a><a href={sitePath("categories/")}>カテゴリー</a><a href={sitePath("about/")}>私たちについて</a><form class="nav-search" action={sitePath("articles/")} role="search"><input name="q" type="search" placeholder="記事を検索" aria-label="記事を検索"/><button type="submit">検索</button></form></nav></div></header>
-<section class="legacy-hero"><div class="hero-ornament" aria-hidden="true"></div><div class="hero-inner"><div class="hero-copy"><p class="hero-kicker">For us For Kumamoto</p><h1 class="hero-title">熊本の大学生が、現地の観光情報をお届け！</h1><p class="hero-note">食べる、旅する、出会う。熊本のまだ知らない魅力を、学生目線で発信します。</p></div></div></section>
-<main class="page-shell"><section class="section-block"><div class="section-head"><div><span class="page-kicker">Latest stories</span><h2>新着記事</h2></div><a class="section-link" href={sitePath("articles/")}>記事をもっと見る →</a></div>{latest.length?<div class="story-grid">{latest.map(post=><article class="story-card"><a href={sitePath(`articles/${encodeURIComponent(post.data.slug)}/`)}><span class="story-image">{post.data.thumbnail?<img src={sitePath(post.data.thumbnail)} alt={post.data.title} loading="lazy"/>:<span class="story-placeholder" aria-hidden="true">Kumarism</span>}</span><div class="story-meta"><span class="story-category">{post.data.category}</span><time datetime={post.data.publishedAt.toISOString()}>{post.data.publishedAt.toLocaleDateString('ja-JP')}</time></div><h3 class="story-title">{post.data.title}</h3><p class="story-description">{post.data.description}</p></a></article>)}</div>:<p class="empty-state">記事を準備中です。公開までお楽しみに。</p>}</section>
-{categories.length>0&&<section class="section-block" style="padding-top:0"><div class="section-head"><div><span class="page-kicker">Explore</span><h2>カテゴリーから探す</h2></div><a class="section-link" href={sitePath("categories/")}>一覧 →</a></div><div class="category-cloud">{categories.map(category=><a class="category-pill" href={sitePath(`categories/${encodeURIComponent(category)}/`)}>{category}</a>)}</div></section>}
-<section class="section-block" style="padding-top:0"><div class="section-head"><div><span class="page-kicker">Our story</span><h2>For us For Kumamoto</h2></div></div><p class="page-intro">Kumarismは、熊本の魅力を学生自身の目線で伝えるメディアです。取材を通して出会った人や場所の魅力を、私たちの言葉で届けます。</p><a class="section-link" href={sitePath("about/")}>Kumarismについて →</a></section></main>
-<footer class="site-footer"><div class="footer-inner"><div class="footer-top"><a class="footer-brand" href={sitePath("")}>Kumarism</a><nav class="footer-nav" aria-label="フッターナビ"><a href={sitePath("articles/")}>記事一覧</a><a href={sitePath("categories/")}>カテゴリー</a><a href={sitePath("about/")}>私たちについて</a><a href={sitePath("editor/")}>CMS</a></nav></div><p class="footer-motto">For us For Kumamoto — 熊本の魅力を、私たちの目線で。</p><div class="footer-bottom">© {new Date().getFullYear()} Kumarism くまりずむ</div></div></footer></body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="For us For Kumamoto。熊本の大学生が、現地で見つけた観光・グルメ・旅の魅力をお届けします。Kumarism（くまりずむ）。" />
+  <meta name="theme-color" content="#3288b8" />
+  <link rel="canonical" href={absoluteSiteUrl("")} />
+  <link rel="stylesheet" href={sitePath("styles/site.css")} />
+  <link rel="icon" href={sitePath("favicon.svg")} type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title="Kumarism RSS" href={sitePath("rss.xml")} />
+  <title>Kumarism くまりずむ | For us For Kumamoto</title>
+</head>
+<body class="home-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href={sitePath("")} aria-label="Kumarism ホーム">
+        <span class="brand-word">Kumarism</span>
+        <span class="brand-tagline">For us<br />For Kumamoto</span>
+      </a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href={sitePath("")} aria-current="page">ホーム</a>
+        <a href={sitePath("articles/")}>記事を読む</a>
+        <a href={sitePath("categories/")}>エリアから探す</a>
+        <a href={sitePath("about/")}>私たちについて</a>
+        <form class="nav-search" action={sitePath("articles/")} role="search">
+          <input name="q" type="search" placeholder="記事を検索" aria-label="記事を検索" />
+          <button type="submit" aria-label="検索">検索</button>
+        </form>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="home-hero" aria-label="Kumarismについて">
+      <img class="home-hero-image" src="https://kumarism.jp/wp-content/uploads/2026/07/IMG_0085-1.jpeg" alt="阿蘇の山々を背景に並ぶKumarismのメンバー" fetchpriority="high" />
+      <div class="home-hero-shade"></div>
+      <div class="home-hero-inner">
+        <p class="home-hero-eyebrow">KUMARISM — KUMAMOTO STUDENT MEDIA</p>
+        <h1>For us,<br />For Kumamoto.</h1>
+        <p class="home-hero-lead">熊本の大学生が、現地の魅力を自分たちの目線でお届け。</p>
+        <p class="home-hero-sub">食べる。旅する。人と出会う。<br class="mobile-break" />まだ知らない熊本に会いに行こう。</p>
+        <a class="home-hero-button" href={sitePath("articles/")}>熊本の魅力を見つける <span aria-hidden="true">→</span></a>
+      </div>
+      <span class="home-hero-caption">LOCAL STORIES, MADE IN KUMAMOTO</span>
+    </section>
+
+    <section class="home-shortcuts" aria-label="コンテンツ">
+      <a href={sitePath("articles/")}><span class="shortcut-en">READ</span><strong>新着記事を読む</strong><span class="shortcut-arrow">→</span></a>
+      <a href={sitePath("categories/")}><span class="shortcut-en">DISCOVER</span><strong>エリアから探す</strong><span class="shortcut-arrow">→</span></a>
+      <a href={sitePath("about/")}><span class="shortcut-en">ABOUT US</span><strong>Kumarismについて</strong><span class="shortcut-arrow">→</span></a>
+    </section>
+
+    <div class="home-content">
+      <section class="section-block home-latest">
+        <div class="section-head">
+          <div><span class="page-kicker">Latest stories</span><h2>新着記事</h2><p class="section-description">熊本の「今」を、学生の目線で。</p></div>
+          <a class="section-link" href={sitePath("articles/")}>すべての記事を見る <span aria-hidden="true">→</span></a>
+        </div>
+        {latest.length ? (
+          <div class="story-grid">
+            {latest.map((post, index) => (
+              <article class:list={["story-card", index === 0 ? "story-card-featured" : ""]}>
+                <a href={sitePath(`articles/${encodeURIComponent(post.data.slug)}/`)}>
+                  <span class="story-image">
+                    {post.data.thumbnail ? <img src={sitePath(post.data.thumbnail)} alt={post.data.title} loading="lazy" /> : <span class="story-placeholder" aria-hidden="true">Kumarism</span>}
+                  </span>
+                  <div class="story-meta"><span class="story-category">{post.data.category}</span><time datetime={post.data.publishedAt.toISOString()}>{post.data.publishedAt.toLocaleDateString('ja-JP')}</time></div>
+                  <h3 class="story-title">{post.data.title}</h3>
+                  <p class="story-description">{post.data.description}</p>
+                </a>
+              </article>
+            ))}
+          </div>
+        ) : <p class="empty-state">記事を準備中です。公開までお楽しみに。</p>}
+      </section>
+
+      <section class="home-area-section">
+        <div class="area-intro">
+          <span class="page-kicker">Explore Kumamoto</span>
+          <h2>エリアから、<br />熊本を旅しよう。</h2>
+          <p>気になる地域から、グルメや観光スポットの記事を探せます。</p>
+          <a class="section-link" href={sitePath("categories/")}>エリア一覧を見る →</a>
+        </div>
+        <div class="home-area-list">
+          {categories.slice(0, 12).map((category, index) => (
+            <a href={sitePath(`categories/${encodeURIComponent(category)}/`)}><span>{String(index + 1).padStart(2, '0')}</span><strong>{category}</strong><span class="area-arrow">↗</span></a>
+          ))}
+        </div>
+      </section>
+
+      <section class="home-about">
+        <div><span class="page-kicker">For us For Kumamoto</span><h2>熊本の魅力を、<br />私たちの目線で。</h2></div>
+        <p>Kumarismは、熊本の大学生が県内のお店や観光地を訪ね、地域の人との出会いや現地で感じた魅力を発信するメディアです。取材する私たち自身も楽しみながら、熊本の「行ってみたい」を増やしていきます。</p>
+        <a href={sitePath("about/")}>私たちについて <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top"><a class="footer-brand" href={sitePath("")}>Kumarism</a><nav class="footer-nav" aria-label="フッターナビ"><a href={sitePath("articles/")}>記事一覧</a><a href={sitePath("categories/")}>エリア一覧</a><a href={sitePath("about/")}>私たちについて</a><a href={sitePath("editor/")}>CMS</a></nav></div>
+      <p class="footer-motto">For us For Kumamoto — 熊本の魅力を、私たちの目線で。</p>
+      <div class="footer-bottom">© {new Date().getFullYear()} Kumarism くまりずむ</div>
+    </div>
+  </footer>
+</body>
+</html>
