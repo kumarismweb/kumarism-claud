@@ -1,0 +1,12 @@
+---
+title: "[あそ☆ビバ]遊べるだけじゃない！観光情報も満載の大自然公園☆"
+slug: "asobiba_info"
+description: "■目次 1. 概要 2. おすすめポイント 3. 周辺の観光スポット 4. あそ☆ビバ　まとめ 概要 内牧駅近くにある「あそ☆ビバ」祝日などはファミリー層で賑わう大自然に囲まれた公園です。しっかりと管理が行き届いているた ..."
+category: "阿蘇市"
+publishedAt: "2017-04-02"
+author: "Kumarism"
+thumbnail: "/images/wordpress/2017/03/内牧_あそ☆ヒ゛ハ゛_IMGP0642.jpg"
+draft: false
+---
+
+<p style="padding: 10px; border: solid 1px #DFDFDF; background-color: #f5f5f5;">■目次<br/> <a href="#i1">1. 概要</a><br/> <a href="#i2">2. おすすめポイント</a><br/> <a href="#i3">3. 周辺の観光スポット</a><br/> <a href="#i4">4. あそ&star;ビバ　まとめ</a></p><h2 id="i-0">概要</h2><p>内牧駅近くにある「あそ&star;ビバ」祝日などはファミリー層で賑わう大自然に囲まれた公園です。しっかりと管理が行き届いているため、施設も綺麗で子どもが楽しめる遊び場だけでなく、リラックスできる場所もあります。</p><table><tbody><tr><td align="center">名称</td><td align="center">阿蘇内牧ファミリーパーク「あそ&star;ビバ」</td></tr><tr><td align="center">住所</td><td align="center">阿蘇市内牧261-1</td></tr><tr><td align="center">電話番号</td><td align="center">0967-32-5011（管理会社）</td></tr><tr><td align="center">開演時間</td><td align="center">9:00~17:00</td></tr><tr><td align="center">休園日</td><td align="center">第２・４火曜日（祝祭日の場合は翌日）<br/> 12月29日〜1月3日</td></tr><tr><td align="center">駐車場</td><td align="center">普通車44台、大型車2台<br/> 身障者用4台、駐輪場58台</td></tr><tr><td align="center">HP</td><td align="center"><a href="https://kumamotopark.wakuwakumap.com/parkASB.html" rel="noopener" target="_blank">熊本ワクワク公園マップ　あそ&star;ビバ</a></td></tr><tr><td align="center">その他</td><td align="center">公園内に多目的トイレあり</td></tr></tbody></table><p><img alt="あそ&star;ビバ" class="alignnone size-full wp-image-1090" decoding="async" height="460" src="/kumarism/images/wordpress/2017/03/内牧_あそ&star;ヒ゛ハ゛_IMGP0679.jpg" width="690"/></p><h2 id="i-1">おすすめポイント</h2><p>園内はとても広くピクニックにもおすすめです。</p><p><img alt="" class="alignnone size-full wp-image-1094" decoding="async" height="460" src="/kumarism/images/wordpress/2017/03/内牧_あそ&star;ヒ゛ハ゛_IMGP0658.jpg" width="690"/></p><p>遊具は中学生以下などルールがきちんと定められているので小さいお子さんも安全に楽しむことができます。また、観光情報がまとめてあるボードが大きく掲示されているので、内牧へ行ったさいにはここで行きたいところを探すこともできます。</p><p><img alt="" class="alignnone size-full wp-image-1091" decoding="async" height="460" src="/kumarism/images/wordpress/2017/03/内牧_あそ&star;ヒ゛ハ゛_IMGP0673.jpg" width="690"/></p><h2 id="i-2">周辺の観光スポット</h2><p>ちろりん村<br/> 松谷文華堂<br/> おしま屋<br/> Bath<br/> 井野書店</p><h2 id="i-3">あそ&star;ビバ　まとめ</h2><p>「あそ&star;ビバ」は園内の管理が行き届いているため、お子さんと一緒に安全に楽しめます。阿蘇の大自然に囲まれているため、晴天の日はただそこにいるだけでも、とてもリフレッシュできます。遊具だけでなく、観光スポットがまとめてあるボードがあるので内牧に行ったらぜひ最初に訪れて欲しい場所です＾＾</p>

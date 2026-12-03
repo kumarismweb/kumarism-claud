@@ -1,0 +1,12 @@
+---
+title: "[一心太助] ロック好きの店主がお出迎え！八代市本町アーケードにあるシーフードショップ★こだわりの鮭は地元のお客様に大人気！！"
+slug: "isshintaisuke_info"
+description: "概要 熊本県八代市本町アーケード内にある「一心太助」さんは、今年で創業３年目を迎えたシーフードショップです。１５年間ずっと田舎で生活していた店主が、ふと何か新しいことを始めたいと思い立ってできたお店だそうです。青い暖簾を ..."
+category: "八代市"
+publishedAt: "2018-02-13"
+author: "Kumarism"
+thumbnail: "/images/wordpress/2017/11/95a2be20b5a3b18a80b93099b5fcd601.jpg"
+draft: false
+---
+
+<h1 id="i-0">概要</h1><p>熊本県八代市本町アーケード内にある「一心太助」さんは、今年で創業３年目を迎えたシーフードショップです。１５年間ずっと田舎で生活していた店主が、ふと何か新しいことを始めたいと思い立ってできたお店だそうです。青い暖簾をくぐると、ロックが大好きな店主が笑顔で出迎えてくれます。こちらのお店では、主に様々な地域でとれた魚の加工品の販売をされています。</p><div class="wp-caption alignnone" id="attachment_7821" style="width: 700px"><img alt="店内" aria-describedby="caption-attachment-7821" class="wp-image-7821 size-full" decoding="async" height="460" src="/kumarism/images/wordpress/2017/11/5897e00dee2e5567e27b15df4ca64dce.jpg" width="690"/><p class="wp-caption-text" id="caption-attachment-7821">店内にはたくさんの魚介が！さりげなく店主の趣味であるピアノも置いてあります。</p></div><h1 id="i-1">おすすめ商品</h1><p>店主のおすすめは、お客さんにも人気がある鮭です。この鮭はfivestarというブランドのサーモントラウトだそうです。価格は一切270円です。創業当時と比べて仕入れるのに苦労されるそうですが、それでも自分が一番美味しいと感じるものをお客様にも食べてもらいたいという強い気持ちから、今でもそのこだわりを守り続けていらっしゃいます。</p><div class="wp-caption alignnone" id="attachment_7823" style="width: 700px"><img alt="冷凍庫の鮭" aria-describedby="caption-attachment-7823" class="wp-image-7823 size-full" decoding="async" height="460" src="/kumarism/images/wordpress/2017/11/2256a9e68f6ba59db26996275ccbff47.jpg" width="690"/><p class="wp-caption-text" id="caption-attachment-7823">鮭は奥の冷凍庫にしまってるあるので希望の方は店主にお声掛けください！</p></div><p>この鮭は冷凍で売られているので、自宅で解凍してフライパンやグリルで簡単に調理することができます。もちろんどの料理でも美味しいですが、まずは最も素材の味を感じられる焼き鮭がオススメです。私はフライパンで焼いてみましたが、焼いている間に滲み出てきたたくさんの脂が嗅覚を刺激します&hellip;！</p><div class="wp-caption alignnone" id="attachment_7820" style="width: 700px"><img alt="焼き鮭" aria-describedby="caption-attachment-7820" class="wp-image-7820 size-full" decoding="async" height="460" src="/kumarism/images/wordpress/2017/11/3933515de7cec5e1703e1ec5f640ba66.jpg" width="690"/><p class="wp-caption-text" id="caption-attachment-7820">脂がたっぷり乗ったとろとろの鮭です！</p></div><p>そして、箸を入れてみて、身の柔らかさと溢れ出る脂に衝撃を受けます。何も味付けしていないにも関わらず、口に入れた瞬間、鮭の旨味が口いっぱいに広がります！他店と比べると少々高価であるにも関わらず、リピーターの方がいるのも頷けます。<br/> また、北海道産の「時しらず」という鮭もオススメです。こちらは時期限定で、価格はサーモントラウトと同じ270円なので是非お試しください！</p><h1 id="i-2">まとめ</h1><p>地元の方に愛されている「一心太助」さん。この店の名前は、江戸時代に流行したとある映画の主人公が太助だったことに由来しています。主人公が魚屋であったこと、またその生きる姿が魅力的であったことから、「一心太助」という店名になったそうです。そして、地元八代を盛り上げるために、様々なイベントに積極的に参加しているそうです。地元のお客様に愛されている海の幸、皆さんもぜひ一度お試しください。</p>

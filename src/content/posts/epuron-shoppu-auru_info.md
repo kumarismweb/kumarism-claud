@@ -1,0 +1,12 @@
+---
+title: "[エプロンショップ アウル] 昔から女将さんたちを影で支えてきた、縁の下の力持ち！"
+slug: "epuron-shoppu-auru_info"
+description: "概要 杖立温泉バス停から徒歩2分、フクロウの看板が目印のこちらのお店は、創業20年。当初は主に杖立温泉街の女将さんたちのために一点物のエプロンの販売や仕立て、お直しを専門にされていたそうです。現在は、エプロンだけでなくお ..."
+category: "小国・南小国・産山"
+publishedAt: "2017-04-23"
+author: "Kumarism"
+thumbnail: "/images/wordpress/2017/04/アウル2.jpg"
+draft: false
+---
+
+<h2 id="i-0">概要</h2><p>杖立温泉バス停から徒歩2分、<strong>フクロウの看板が目印の</strong>こちらのお店は、創業20年。当初は主に杖立温泉街の女将さんたちのために一点物のエプロンの販売や仕立て、お直しを専門にされていたそうです。現在は、エプロンだけでなくお土産にピッタリのお菓子や可愛らしい雑貨商品も販売されているので、どなたでもぷらっと立ち寄れます。</p><p>杖立プリンも売ってありますので、こちらでしか食べることのできない<strong>杏仁プリン</strong>をぜひお召し上がりください。</p><table><tbody><tr><td align="center">店名</td><td align="center">エプロンショップ アウル</td></tr><tr><td align="center">住所</td><td align="center">熊本県阿蘇郡小国町下城4173-1</td></tr><tr><td align="center">電話番号</td><td align="center">0967-48-0260</td></tr><tr><td align="center">営業時間</td><td align="center">10時-17時</td></tr><tr><td align="center">休業日</td><td align="center">不定休</td></tr><tr><td align="center">その他</td><td align="center">&nbsp;杖立プリンあります</td></tr></tbody></table><h2 id="i-1">商品情報</h2><p>多数のエプロンに加え、和物の雑貨商品、小国のお菓子が販売されています。もちろんお店の名前の通り、フクロウの可愛らしい置物などもあります。</p><p>こちらでは、とろっとろの杏仁プリンをいただくことができます。「杖立プリンあります！」の看板をお店に発見してお早めにお求めください。</p><div class="wp-caption alignnone" id="attachment_2383" style="width: 700px"><img alt="お店に並ぶ商品" aria-describedby="caption-attachment-2383" class="size-full wp-image-2383" decoding="async" height="460" src="/kumarism/images/wordpress/2017/04/アウル1.jpg" width="690"/><p class="wp-caption-text" id="caption-attachment-2383">お店に並ぶ商品</p></div><h2 id="i-2">おすすめポイント</h2><ul><li><strong>杖立プリンを販売中！とろっとろの杏仁プリンはいかが？</strong><br/> 元小国の町長をしていた奥さんが作っている杏仁プリン(250円)を販売しています。風味豊かで、とってもまろやかな味わい。とろっとろの杏仁プリンは、早く行かなきゃ売り切れちゃいますよ！※お持ち帰りもできます。</li></ul><ul><li><strong>オーナーおすすめ&star;おぐにジャージーかりんとう(380円)</strong><br/> カリッ！ポリッ！と食感のいい昔から愛されているロングセラー商品。保存が効くのでお土産にもおすすめです。</li></ul><ul><li><strong>まるで実家に帰って母と話しているような空間がここにはあります。</strong><br/> 「お客さんの少ないときは、ついお茶を出してたくなっちゃうのよね～」と、笑顔で話すオーナーさんは、とっても優しくてお話上手な方です。お茶を飲みながら、お話しているとなんだか実家に帰っているような気分になります。あえて、人の多いシーズン（5月の鯉のぼり祭りの時期）を避けて、オーナーさんとお話しに行ってみるのもいいですね！</li></ul><h2 id="i-3">周辺の観光スポット</h2><ul><li><a href="/kumarism/articles/phall_info/">[Pホール] 杖立温泉街にあるカフェでまったり。手作り雑貨に囲まれたみんなの憩いの場&sung;</a></li><li><a href="/kumarism/articles/huruyakoubou_info/">[ふるや工房] 杖立温泉街を彩る竹細工&starf;口コミで話題となった「竹炭石鹸」はお土産にもおすすめ！</a></li></ul><h2 id="i-4">まとめ</h2><p>昔懐かしいこちらのお店では、お土産にピッタリのお菓子や雑貨商品、杏仁プリン、優しいオーナーが待っています。<strong>杖立温泉街の憩いの場</strong>的なこちらのお店に、ぜひお立ち寄りください。</p><p>とろっとろの杏仁プリンは数に限りがありますので、お早めにお求めください。</p>
