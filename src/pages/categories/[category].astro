@@ -35,19 +35,19 @@ const { category, posts } = Astro.props;
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width" /><meta name="theme-color" content="#3288b8" />
   <title>{category} | Kumarism</title>
-  <meta name="description" content={`${category}の記事。熊本の魅力をKumarismが紹介します。`} /><link rel="stylesheet" href="/kumarism/styles/site.css" /><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="Kumarism RSS" href="/rss.xml"/>
+  <meta name="description" content={`${category}の記事。熊本の魅力をKumarismが紹介します。`} /><link rel="stylesheet" href={sitePath("styles/site.css")} /><link rel="icon" href={sitePath("favicon.svg")} type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="Kumarism RSS" href={sitePath("rss.xml")}/>
 </head>
 <body>
-  <header class="site-header"><div class="header-inner"><a class="site-brand" href="/"><span class="brand-word">Kumarism</span><span class="brand-tagline">For us<br/>For Kumamoto</span></a><nav class="site-nav" aria-label="メインナビ"><a href="/">ホーム</a><a href="/articles/">記事を読む</a><a href="/categories/">カテゴリー</a><a href="/about/">私たちについて</a></nav></div></header>
+  <header class="site-header"><div class="header-inner"><a class="site-brand" href={sitePath("")}><span class="brand-word">Kumarism</span><span class="brand-tagline">For us<br/>For Kumamoto</span></a><nav class="site-nav" aria-label="メインナビ"><a href={sitePath("")}>ホーム</a><a href={sitePath("articles/")}>記事を読む</a><a href={sitePath("categories/")}>カテゴリー</a><a href={sitePath("about/")}>私たちについて</a></nav></div></header>
 
   <main class="page-shell section-block">
-    <p><a href="/categories/">カテゴリー一覧へ戻る</a></p>
+    <p><a href={sitePath("categories/")}>カテゴリー一覧へ戻る</a></p>
     <span class="page-kicker">Category</span><h1 class="page-title">{category}</h1><p class="page-intro">{posts.length} 件の記事</p><div class="listing-grid">
 
     {posts.map((post) => (
       <article class="story-card">
-        {post.data.thumbnail && <a class="story-image" href={`/articles/${post.data.slug}/`}><img src={post.data.thumbnail} alt={post.data.title} loading="lazy"/></a>}<div class="story-meta"><span class="story-category">{post.data.category}</span><time>{post.data.publishedAt.toLocaleDateString("ja-JP")}</time></div><h2 class="story-title">
-          <a href={`/articles/${post.data.slug}/`}>
+        {post.data.thumbnail && <a class="story-image" href={sitePath(`articles/${encodeURIComponent(post.data.slug)}/`)}><img src={sitePath(post.data.thumbnail)} alt={post.data.title} loading="lazy"/></a>}<div class="story-meta"><span class="story-category">{post.data.category}</span><time>{post.data.publishedAt.toLocaleDateString("ja-JP")}</time></div><h2 class="story-title">
+          <a href={sitePath(`articles/${encodeURIComponent(post.data.slug)}/`)}>
             {post.data.title}
           </a>
         </h2>
@@ -57,7 +57,7 @@ const { category, posts } = Astro.props;
         </small>
       </article>
     ))}
-  </div></main><footer class="site-footer"><div class="footer-inner"><div class="footer-top"><a class="footer-brand" href="/">Kumarism</a><nav class="footer-nav"><a href="/articles/">記事一覧</a><a href="/categories/">カテゴリー</a><a href="/about/">私たちについて</a></nav></div><p class="footer-motto">For us For Kumamoto</p><div class="footer-bottom">© {new Date().getFullYear()} Kumarism くまりずむ</div></div></footer>
+  </div></main><footer class="site-footer"><div class="footer-inner"><div class="footer-top"><a class="footer-brand" href={sitePath("")}>Kumarism</a><nav class="footer-nav"><a href={sitePath("articles/")}>記事一覧</a><a href={sitePath("categories/")}>カテゴリー</a><a href={sitePath("about/")}>私たちについて</a></nav></div><p class="footer-motto">For us For Kumamoto</p><div class="footer-bottom">© {new Date().getFullYear()} Kumarism くまりずむ</div></div></footer>
 </body>
 </html>
 
