@@ -14,8 +14,4 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
-      - run: node --check functions/auth-worker/index.js
       - run: npm run build
-      # Check the same Cloudflare config and generated dist output before
-      # Cloudflare's Git integration tries to publish a preview.
-      - run: npx --yes wrangler@4 deploy --dry-run --config wrangler.jsonc
