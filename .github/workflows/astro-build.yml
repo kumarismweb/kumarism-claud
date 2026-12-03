@@ -55,7 +55,7 @@ jobs:
             return f.draft!==true && Number.isFinite(date) && date<=Date.now();
           };
           let notify=false;
-          const siteChanges=execFileSync('git',['diff','--name-only','-z',before,after,'--','src/pages','public/styles/site.css'],{encoding:'utf8'}).split('\\0').filter(Boolean);
+          const siteChanges=execFileSync('git',['diff','--name-only','-z',before,after,'--','src/pages','public/styles/site.css'],{encoding:'utf8'}).split('\0').filter(Boolean);
           if(siteChanges.length)notify=true;
           for(const row of rows){
             if(row.status==='D'){
