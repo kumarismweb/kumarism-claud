@@ -1,0 +1,48 @@
+---
+import { sitePath, absoluteSiteUrl } from '../lib/paths';
+---
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#3288b8" />
+  <meta name="description" content="Kumarismのメンバーが取り組む、くまにち すぱいすの連載「熊大生のイマドキヒマドキ」を紹介します。" />
+  <link rel="canonical" href={absoluteSiteUrl("imadoki/")} />
+  <link rel="stylesheet" href={sitePath("styles/site.css")} />
+  <link rel="icon" href={sitePath("favicon.svg")} type="image/svg+xml" />
+  <title>熊大生のイマドキヒマドキ | Kumarism くまりずむ</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href={sitePath("")}><span class="brand-word">Kumarism</span><span class="brand-tagline">For us<br />For Kumamoto</span></a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href={sitePath("")}>ホーム</a><a href={sitePath("articles/")}>記事を読む</a><a href={sitePath("categories/")}>エリアから探す</a><a href={sitePath("about/")}>私たちについて</a><a href={sitePath("imadoki/")} aria-current="page">連載・活動</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page-shell imadoki-page">
+    <section class="imadoki-hero">
+      <span class="page-kicker">Media &amp; Series</span>
+      <p class="imadoki-partner">くまにち すぱいす × Kumarism</p>
+      <h1 class="page-title">熊大生の<br class="imadoki-mobile-break" />イマドキヒマドキ</h1>
+      <p class="imadoki-lead">熊本で過ごす日々の発見や、好きなこと、ちょっと出かけたくなる体験を。メンバーのリアルな視点からお届けする連載です。</p>
+      <a class="imadoki-button" href="https://spice.kumanichi.com/category/serialization/imadoki/" target="_blank" rel="noopener noreferrer">連載記事を読む <span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="imadoki-intro section-block">
+      <div><span class="page-kicker">About the series</span><h2>熊日「くまにち すぱいす」で連載中</h2></div>
+      <div class="prose">
+        <p>Kumarismは、熊本日日新聞社のフリーペーパー・Webメディア「くまにち すぱいす」の連載「熊大生のイマドキヒマドキ」にも取り組んでいます。</p>
+        <p>学生生活のこと、趣味や好きなこと、熊本や県外での体験など、テーマはさまざま。メンバーそれぞれの関心や個性を生かしながら、同世代にも、そうでない人にも楽しんでもらえる記事を発信しています。</p>
+        <p>これまでの記事は、すぱいす公式サイトの連載ページからご覧いただけます。</p>
+      </div>
+    </section>
+    <section class="imadoki-link-section">
+      <div><span class="page-kicker">Read more</span><h2>連載バックナンバー</h2><p>最新記事から過去の記事まで、すぱいす公式サイトでチェックできます。</p></div>
+      <a class="imadoki-button" href="https://spice.kumanichi.com/category/serialization/imadoki/" target="_blank" rel="noopener noreferrer">「イマドキヒマドキ」を見る <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><div class="footer-top"><a class="footer-brand" href={sitePath("")}>Kumarism</a><nav class="footer-nav" aria-label="フッターナビ"><a href={sitePath("articles/")}>記事一覧</a><a href={sitePath("categories/")}>エリア一覧</a><a href={sitePath("about/")}>私たちについて</a><a href={sitePath("imadoki/")}>連載・活動</a></nav></div><p class="footer-motto">For us For Kumamoto — 熊本の魅力を、私たちの目線で。</p><div class="footer-bottom">© {new Date().getFullYear()} Kumarism くまりずむ</div></div></footer>
+</body>
+</html>

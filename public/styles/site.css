@@ -252,3 +252,20 @@
 .tag-directory-item strong{white-space:nowrap;color:#91a2ac;font-size:10px;font-weight:500}
 @media(max-width:700px){.tag-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.home-tags-section,.home-video-section{padding:38px 0 44px}.home-video-frame{border-radius:9px}.tag-directory-grid{grid-template-columns:1fr}.tag-directory-item{padding:8px 2px}}
+
+
+/* Kumarism external series feature page */
+.imadoki-page{padding-top:54px;padding-bottom:72px}
+.imadoki-hero{padding:clamp(34px,7vw,76px);border-radius:var(--radius-lg);background:linear-gradient(125deg,#edf7fc,#f8fbfd 62%,#e5f2f9);border:1px solid #d8eaf4}
+.imadoki-partner{margin:20px 0 4px;color:var(--brand-dark);font-weight:700;letter-spacing:.04em}
+.imadoki-hero .page-title{font-size:clamp(34px,6vw,58px);margin:8px 0 18px}
+.imadoki-lead{max-width:660px;color:var(--muted);font-size:clamp(15px,2vw,18px);line-height:2}
+.imadoki-button{display:inline-flex;align-items:center;gap:18px;margin-top:18px;padding:12px 22px;border-radius:999px;background:var(--brand);color:#fff;font-weight:700;font-size:14px;box-shadow:0 3px 0 rgba(36,111,155,.18)}
+.imadoki-button:hover{background:var(--brand-dark);color:#fff}
+.imadoki-intro{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:34px;align-items:start}
+.imadoki-intro h2,.imadoki-link-section h2{font-size:clamp(23px,3vw,30px);line-height:1.5;margin:8px 0}
+.imadoki-link-section{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:30px 34px;border:1px solid var(--line);border-radius:var(--radius-md);background:#f8fcfe}
+.imadoki-link-section p{margin:0;color:var(--muted);font-size:14px}
+.imadoki-link-section .imadoki-button{flex:none;margin:0}
+.imadoki-mobile-break{display:none}
+@media(max-width:650px){.imadoki-page{padding-top:28px}.imadoki-intro{grid-template-columns:1fr;gap:10px}.imadoki-link-section{align-items:flex-start;flex-direction:column;padding:24px}.imadoki-mobile-break{display:block}}
