@@ -5,7 +5,7 @@ const site = new URL(import.meta.env.BASE_URL + '/', import.meta.env.SITE).toStr
 const xml = (value: string) => value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
 
 export const GET: APIRoute = async () => {
-  const posts = await getCollection('posts', ({ data }) => data.draft !== true);
+  const posts = await getCollection('posts', ({ data }) => data.draft !== true && data.publishedAt <= new Date());
   const categories = [...new Set(posts.map(post => post.data.category))];
   const urls = [
     '/', '/articles/', '/categories/', '/about/',
