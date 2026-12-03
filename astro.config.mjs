@@ -22,23 +22,25 @@ function stripLegacyWordPressEmbeds() {
   return (tree) => {
     const visit = (node) => {
       if (node.type === 'html' && typeof node.value === 'string') {
+        // Drop hidden WordPress self-embed iframes; their visible blockquote links remain.
         node.value = node.value.replace(
           /<iframe\b(?=[^>]*\bsrc=["']https?:\/\/(?:www\.)?kumarism\.jp\/)[^>]*>[\s\S]*?<\/iframe>/gi,
           ''
         );
+        // Convert both anchor URLs and plain-text URLs left in old article HTML.
         node.value = node.value.replace(
-          /(\bhref=["'])https?:\/\/(?:www\.)?kumarism\.jp\/([^"'?#]*)(?:[?#][^"']*)?(["'])/gi,
-          (_match, prefix, rawPath, suffix) => {
-            const path = rawPath.replace(/\/+$/, '');
-            if (!path) return prefix + '/kumarism/' + suffix;
+          /https?:\/\/(?:www\.)?kumarism\.jp(?:\/([^\s"'<>]*))?/gi,
+          (_match, rawPath = '') => {
+            const path = rawPath.split(/[?#]/)[0].replace(/\/+$/, '');
+            if (!path) return '/kumarism/';
             if (path.startsWith('wp-content/uploads/')) {
-              return prefix + '/kumarism/images/wordpress/' + path.slice('wp-content/uploads/'.length) + suffix;
+              return '/kumarism/images/wordpress/' + path.slice('wp-content/uploads/'.length);
             }
             if (path.startsWith('category/')) {
-              return prefix + '/kumarism/categories/' + path.slice('category/'.length) + '/' + suffix;
+              return '/kumarism/categories/' + path.slice('category/'.length) + '/';
             }
             const slug = path.split('/').pop();
-            return prefix + '/kumarism/articles/' + slug + '/' + suffix;
+            return '/kumarism/articles/' + slug + '/';
           }
         );
       }
