@@ -34,7 +34,7 @@ const { Content } = await render(post);
     <meta name="description" content={post.data.description} />
     <link
       rel="canonical"
-      href={`https://kumarismweb.github.io/kumarism/articles/${post.data.slug}/`}
+      href={absoluteSiteUrl(`articles/${encodeURIComponent(post.data.slug)}/`)}
     />
   </head>
 
