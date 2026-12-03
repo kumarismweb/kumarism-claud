@@ -4,6 +4,7 @@ on:
     branches: [wordpress-migration]
     paths:
       - .github/workflows/migrate-wordpress.yml
+      - scripts/migrate-wordpress-site.py
 permissions:
   contents: write
 jobs:
