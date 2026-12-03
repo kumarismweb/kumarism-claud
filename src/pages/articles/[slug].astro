@@ -73,7 +73,7 @@ const { Content } = await render(post);
         const build = () => {
           const headings = [...content.querySelectorAll('h2, h3')];
           const used = new Set();
-          const slugify = value => value.trim().toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'section';
+          const slugify = value => value.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'section';
           headings.forEach(heading => {
             const base = slugify(heading.textContent || 'section');
             let id = heading.id || base;
