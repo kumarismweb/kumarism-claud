@@ -30,6 +30,20 @@ function walk(dir) {
 }
 walk(root);
 
+for (const file of ['rss.xml', 'sitemap.xml', 'robots.txt']) {
+  const content = fs.readFileSync(path.join(root, file), 'utf8');
+  if (content.includes('kumarism.jp')) {
+    throw new Error(`Obsolete domain found in ${file}`);
+  }
+}
+const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
+if (!robots.includes('https://kumarismweb.github.io/kumarism/sitemap.xml')) {
+  throw new Error('robots.txt does not point to the GitHub Pages sitemap');
+}
+if (fs.existsSync(path.join(root, 'admin'))) {
+  throw new Error('Obsolete /admin/ CMS route must not be deployed');
+}
+
 const failures = [];
 const attrPattern = /(href|src|action|poster)=["']([/][^"']*)["']/g;
 for (const file of htmlFiles) {
