@@ -1,5 +1,6 @@
 export function sitePath(path = ''): string {
-  const base = import.meta.env.BASE_URL;
+  const configuredBase = import.meta.env.BASE_URL;
+  const base = configuredBase.endsWith('/') ? configuredBase : `${configuredBase}/`;
   if (/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(path)) return path;
   return `${base}${path.replace(/^\/+/, '')}`;
 }
