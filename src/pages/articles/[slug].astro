@@ -70,7 +70,7 @@ const { Content } = await render(post);
         const content = document.querySelector('.article-content');
         if (!content) return;
         const headings = [...content.querySelectorAll('h2, h3')];
-        const slugify = (value) => value.trim().toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'section';
+        const slugify = (value) => value.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'section';
         const used = new Set();
         headings.forEach((heading, index) => {
           if (!heading.id) {
