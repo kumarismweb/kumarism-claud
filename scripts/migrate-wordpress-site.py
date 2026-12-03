@@ -6,6 +6,7 @@ import os
 import re
 import sys
 import time
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import urljoin, urlparse, unquote, quote
 
@@ -26,8 +27,8 @@ def get(url, timeout=25, stream=False):
 def sitemap_urls():
     r = get(BASE + "/post-sitemap.xml", timeout=40)
     r.raise_for_status()
-    soup = BeautifulSoup(r.content, "xml")
-    urls = [x.get_text(strip=True) for x in soup.find_all("loc")]
+    root = ET.fromstring(r.content)
+    urls = [el.text.strip() for el in root.iter() if el.tag.endswith("loc") and el.text]
     return list(dict.fromkeys(u for u in urls if u.startswith(BASE + "/")))
 
 def page_slug(url):
