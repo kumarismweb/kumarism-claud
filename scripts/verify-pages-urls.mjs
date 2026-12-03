@@ -31,7 +31,7 @@ function walk(dir) {
 walk(root);
 
 const failures = [];
-const attrPattern = /\\b(?:href|src|action|poster)=["'](\\/[^"']*)["']/g;
+const attrPattern = /(href|src|action|poster)=["']([/][^"']*)["']/g;
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
   for (const match of html.matchAll(attrPattern)) {
