@@ -64,6 +64,52 @@ const { Content } = await render(post);
 
       <div class="article-bottom"><a class="section-link" href={sitePath(`categories/${encodeURIComponent(post.data.category)}/`)}>{post.data.category}の記事を見る →</a><p><a class="section-link" href={sitePath("articles/")}>記事一覧へ戻る →</a></p></div>
     </article></main><footer class="site-footer"><div class="footer-inner"><div class="footer-top"><a class="footer-brand" href={sitePath("")}>Kumarism</a><nav class="footer-nav"><a href={sitePath("articles/")}>記事一覧</a><a href={sitePath("categories/")}>カテゴリー</a><a href={sitePath("about/")}>私たちについて</a></nav></div><p class="footer-motto">For us For Kumamoto</p><div class="footer-bottom">© {new Date().getFullYear()} Kumarism くまりずむ</div></div></footer>
+
+    <script>
+      (() => {
+        const content = document.querySelector('.article-content');
+        if (!content) return;
+        const headings = [...content.querySelectorAll('h2, h3')];
+        const slugify = (value) => value.trim().toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'section';
+        const used = new Set();
+        headings.forEach((heading, index) => {
+          if (!heading.id) {
+            const base = slugify(heading.textContent || 'section');
+            let id = base, suffix = 2;
+            while (used.has(id) || document.getElementById(id)) id = base + '-' + suffix++;
+            heading.id = id;
+          }
+          used.add(heading.id);
+        });
+        content.querySelectorAll('[data-auto-toc="true"]').forEach((toc) => {
+          const list = document.createElement('ol');
+          let lastH2 = null;
+          headings.forEach((heading) => {
+            const item = document.createElement('li');
+            const link = document.createElement('a');
+            link.href = '#' + heading.id;
+            link.textContent = heading.textContent || '';
+            item.append(link);
+            if (heading.tagName === 'H3' && lastH2) {
+              let nested = lastH2.querySelector(':scope > ol');
+              if (!nested) { nested = document.createElement('ol'); lastH2.append(nested); }
+              nested.append(item);
+            } else {
+              list.append(item);
+              if (heading.tagName === 'H2') lastH2 = item;
+            }
+          });
+          toc.querySelector('ol')?.remove();
+          if (headings.length) toc.append(list);
+          else {
+            const note = document.createElement('p');
+            note.textContent = '目次に表示できる見出しがありません。';
+            toc.append(note);
+          }
+        });
+      })();
+    </script>
+
   </body>
 </html>
 
