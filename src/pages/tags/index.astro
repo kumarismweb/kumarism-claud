@@ -1,0 +1,13 @@
+---
+import { sitePath } from '../../lib/paths';
+import { getCollection } from 'astro:content';
+import { getPostTags } from '../../lib/tags';
+const posts = await getCollection('posts', ({data}) => data.draft !== true && data.publishedAt <= new Date());
+const counts = new Map<string, number>();
+for (const post of posts) for (const tag of getPostTags(post.data.slug)) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+const tags = [...counts.entries()].sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0], 'ja'));
+---
+<!doctype html><html lang="ja"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href={sitePath("styles/site.css")}/><title>タグ一覧 | Kumarism</title><meta name="description" content="Kumarismの記事をタグから探せます。"/></head>
+<body><header class="site-header"><div class="header-inner"><a class="site-brand" href={sitePath("")}><span class="brand-word">Kumarism</span><span class="brand-tagline">For us<br/>For Kumamoto</span></a><nav class="site-nav"><a href={sitePath("")}>ホーム</a><a href={sitePath("articles/")}>記事を読む</a><a href={sitePath("categories/")}>エリアから探す</a></nav></div></header>
+<main class="page-shell section-block tag-directory"><span class="page-kicker">Browse by tag</span><h1 class="page-title">タグ一覧</h1><p class="page-intro">キーワードを選ぶと、関連する記事を一覧できます。</p><div class="tag-directory-grid">{tags.map(([tag,count])=><a class="tag-directory-item" href={sitePath(`tags/${encodeURIComponent(tag)}/`)}><span class="tag-pill">{tag}</span><strong>{count} 記事</strong></a>)}</div></main>
+<footer class="site-footer"><div class="footer-inner"><a class="footer-brand" href={sitePath("")}>Kumarism</a><div class="footer-bottom">© {new Date().getFullYear()} Kumarism くまりずむ</div></div></footer></body></html>
