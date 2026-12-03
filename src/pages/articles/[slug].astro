@@ -1,4 +1,5 @@
 ---
+import { sitePath, absoluteSiteUrl } from '../../lib/paths';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -26,9 +27,9 @@ const { Content } = await render(post);
     <meta property="og:type" content="article" />
     <meta property="og:title" content={`${post.data.title} | Kumarism`} />
     <meta property="og:description" content={post.data.description} />
-    <meta property="og:url" content={`https://kumarismweb.github.io/kumarism/articles/${post.data.slug}/`} />
-    {post.data.thumbnail && <meta property="og:image" content={`https://kumarismweb.github.io/kumarism${post.data.thumbnail}`} />}
-    <link rel="stylesheet" href="/kumarism/styles/site.css" /><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="Kumarism RSS" href="/rss.xml"/>
+    <meta property="og:url" content={absoluteSiteUrl(`articles/${encodeURIComponent(post.data.slug)}/`)} />
+    {post.data.thumbnail && <meta property="og:image" content={absoluteSiteUrl(post.data.thumbnail)} />}
+    <link rel="stylesheet" href={sitePath("styles/site.css")} /><link rel="icon" href={sitePath("favicon.svg")} type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="Kumarism RSS" href={sitePath("rss.xml")}/>
     <title>{post.data.title} | Kumarism</title>
     <meta name="description" content={post.data.description} />
     <link
@@ -38,10 +39,10 @@ const { Content } = await render(post);
   </head>
 
   <body>
-    <header class="site-header"><div class="header-inner"><a class="site-brand" href="/"><span class="brand-word">Kumarism</span><span class="brand-tagline">For us<br/>For Kumamoto</span></a><nav class="site-nav" aria-label="メインナビ"><a href="/">ホーム</a><a href="/articles/">記事を読む</a><a href="/categories/">カテゴリー</a><a href="/about/">私たちについて</a></nav></div></header>
+    <header class="site-header"><div class="header-inner"><a class="site-brand" href={sitePath("")}><span class="brand-word">Kumarism</span><span class="brand-tagline">For us<br/>For Kumamoto</span></a><nav class="site-nav" aria-label="メインナビ"><a href={sitePath("")}>ホーム</a><a href={sitePath("articles/")}>記事を読む</a><a href={sitePath("categories/")}>カテゴリー</a><a href={sitePath("about/")}>私たちについて</a></nav></div></header>
 
     <main class="article-layout">
-      <nav class="breadcrumbs" aria-label="パンくず"><a href="/">ホーム</a> › <a href="/articles/">記事一覧</a> › {post.data.category}</nav>
+      <nav class="breadcrumbs" aria-label="パンくず"><a href={sitePath("")}>ホーム</a> › <a href={sitePath("articles/")}>記事一覧</a> › {post.data.category}</nav>
 
       <article>
         <header class="article-heading"><span class="page-kicker">{post.data.category}</span>
@@ -49,7 +50,7 @@ const { Content } = await render(post);
 
         {post.data.thumbnail && (
           <img
-            src={post.data.thumbnail}
+            src={sitePath(post.data.thumbnail)}
             alt={post.data.title}
             class="article-thumbnail"
           />
@@ -61,8 +62,8 @@ const { Content } = await render(post);
           <Content />
         </div>
 
-      <div class="article-bottom"><a class="section-link" href={`/categories/${encodeURIComponent(post.data.category)}/`}>{post.data.category}の記事を見る →</a><p><a class="section-link" href="/articles/">記事一覧へ戻る →</a></p></div>
-    </article></main><footer class="site-footer"><div class="footer-inner"><div class="footer-top"><a class="footer-brand" href="/">Kumarism</a><nav class="footer-nav"><a href="/articles/">記事一覧</a><a href="/categories/">カテゴリー</a><a href="/about/">私たちについて</a></nav></div><p class="footer-motto">For us For Kumamoto</p><div class="footer-bottom">© {new Date().getFullYear()} Kumarism くまりずむ</div></div></footer>
+      <div class="article-bottom"><a class="section-link" href={sitePath(`categories/${encodeURIComponent(post.data.category)}/`)}>{post.data.category}の記事を見る →</a><p><a class="section-link" href={sitePath("articles/")}>記事一覧へ戻る →</a></p></div>
+    </article></main><footer class="site-footer"><div class="footer-inner"><div class="footer-top"><a class="footer-brand" href={sitePath("")}>Kumarism</a><nav class="footer-nav"><a href={sitePath("articles/")}>記事一覧</a><a href={sitePath("categories/")}>カテゴリー</a><a href={sitePath("about/")}>私たちについて</a></nav></div><p class="footer-motto">For us For Kumamoto</p><div class="footer-bottom">© {new Date().getFullYear()} Kumarism くまりずむ</div></div></footer>
   </body>
 </html>
 
