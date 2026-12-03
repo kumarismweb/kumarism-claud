@@ -1,9 +1,13 @@
 ---
 import { sitePath, absoluteSiteUrl } from '../lib/paths';
 import { getCollection } from 'astro:content';
+import { getPostTags } from '../lib/tags';
 const posts=(await getCollection('posts',({data})=>data.draft!==true && data.publishedAt <= new Date())).sort((a,b)=>b.data.publishedAt.getTime()-a.data.publishedAt.getTime());
 const latest=posts.slice(0,6);
 const categories=[...new Set(posts.map(p=>p.data.category))].sort();
+const tagCounts = new Map<string, number>();
+for (const post of posts) for (const tag of getPostTags(post.data.slug)) tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+const popularTags = [...tagCounts.entries()].sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0], 'ja'));
 ---
 <!doctype html>
 <html lang="ja">
@@ -96,6 +100,14 @@ const categories=[...new Set(posts.map(p=>p.data.category))].sort();
         </div>
       </section>
 
+      <section class="home-tags-section">
+        <div class="section-head"><div><span class="page-kicker">Browse by tag</span><h2>タグから探す</h2><p class="section-description">気になるキーワードから記事を見つけよう。</p></div><a class="section-link" href={sitePath("tags/")}>すべてのタグ →</a></div>
+        <div class="home-tags">{popularTags.map(([tag,count]) => <a class="tag-pill" href={sitePath(`tags/${encodeURIComponent(tag)}/`)}>{tag}<span>{count}</span></a>)}</div>
+      </section>
+      <section class="home-video-section">
+        <div class="section-head"><div><span class="page-kicker">Our activities</span><h2>活動紹介ムービー</h2><p class="section-description">Kumarismの活動の様子をご覧ください。</p></div></div>
+        <div class="home-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/ug2eyktJlWs" title="Kumarism 活動紹介ムービー" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      </section>
       <section class="home-about">
         <div><span class="page-kicker">For us For Kumamoto</span><h2>熊本の魅力を、<br />私たちの目線で。</h2></div>
         <p>Kumarismは、熊本の大学生が県内のお店や観光地を訪ね、地域の人との出会いや現地で感じた魅力を発信するメディアです。取材する私たち自身も楽しみながら、熊本の「行ってみたい」を増やしていきます。</p>

@@ -1,6 +1,7 @@
 ---
 import { sitePath, absoluteSiteUrl } from '../../lib/paths';
 import { getCollection, render } from 'astro:content';
+import { getPostTags } from '../../lib/tags';
 
 export async function getStaticPaths() {
   const posts = await getCollection(
@@ -16,6 +17,7 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const tags = getPostTags(post.data.slug);
 ---
 
 <!doctype html>
@@ -56,7 +58,7 @@ const { Content } = await render(post);
           />
         )}
 
-        <p class="article-byline"><time datetime={post.data.publishedAt.toISOString()}>{post.data.publishedAt.toLocaleDateString("ja-JP")}</time><span>執筆：{post.data.author}</span></p></header>
+        <p class="article-byline"><time datetime={post.data.publishedAt.toISOString()}>{post.data.publishedAt.toLocaleDateString("ja-JP")}</time><span>執筆：{post.data.author}</span></p>{tags.length > 0 && <nav class="article-tags" aria-label="この記事のタグ"><span>タグ：</span>{tags.map(tag => <a class="tag-pill" href={sitePath(`tags/${encodeURIComponent(tag)}/`)}>{tag}</a>)}</nav>}</header>
 
         <div class="content article-content">
           <Content />
