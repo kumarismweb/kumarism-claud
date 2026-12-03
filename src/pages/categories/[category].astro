@@ -1,5 +1,6 @@
 
 ---
+import { sitePath, absoluteSiteUrl } from '../../lib/paths';
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -35,6 +36,7 @@ const { category, posts } = Astro.props;
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width" /><meta name="theme-color" content="#3288b8" />
   <title>{category} | Kumarism</title>
+  <link rel="canonical" href={absoluteSiteUrl(`categories/${encodeURIComponent(category)}/`)} />
   <meta name="description" content={`${category}の記事。熊本の魅力をKumarismが紹介します。`} /><link rel="stylesheet" href={sitePath("styles/site.css")} /><link rel="icon" href={sitePath("favicon.svg")} type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="Kumarism RSS" href={sitePath("rss.xml")}/>
 </head>
 <body>
