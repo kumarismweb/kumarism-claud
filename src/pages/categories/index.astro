@@ -1,12 +1,13 @@
 ---
 import { sitePath, absoluteSiteUrl } from '../../lib/paths';
 import { getCollection } from 'astro:content';
+import { getPostArea } from '../../lib/classification';
 
 const posts = await getCollection(
   'posts',
   ({ data }) => data.draft !== true && data.publishedAt <= new Date()
 );
-const categories = [...new Set(posts.map((post) => post.data.category))].sort((a,b)=>a.localeCompare(b,'ja'));
+const categories = [...new Set(posts.map((post) => getPostArea(post.data)))].sort((a,b)=>a.localeCompare(b,'ja'));
 const categorySet = new Set(categories);
 
 const definitions = [
@@ -28,7 +29,7 @@ const regions = definitions.map((region) => ({
 })).filter((region) => region.categories.length);
 const used = new Set(regions.flatMap((region) => region.categories));
 const broadCategories = categories.filter((category) => !used.has(category));
-const counts = Object.fromEntries(categories.map((category) => [category, posts.filter((post) => post.data.category === category).length]));
+const counts = Object.fromEntries(categories.map((category) => [category, posts.filter((post) => getPostArea(post.data) === category).length]));
 const total = posts.length;
 ---
 
@@ -46,13 +47,13 @@ const total = posts.length;
   <link rel="alternate" type="application/rss+xml" title="Kumarism RSS" href={sitePath("rss.xml")} />
 </head>
 <body>
-  <header class="site-header"><div class="header-inner"><a class="site-brand" href={sitePath("")}><span class="brand-word">Kumarism</span><span class="brand-tagline">For us<br/>For Kumamoto</span></a><nav class="site-nav" aria-label="メインナビ"><a href={sitePath("")}>ホーム</a><a href={sitePath("articles/")}>記事を読む</a><a href={sitePath("categories/")} aria-current="page">エリアから探す</a><a href={sitePath("tags/")}>タグから探す</a><a href={sitePath("about/")}>私たちについて</a><a href={sitePath("imadoki/")}>連載・活動</a></nav></div></header>
+  <header class="site-header"><div class="header-inner"><a class="site-brand" href={sitePath("")}><span class="brand-word">Kumarism</span><span class="brand-tagline">For us<br/>For Kumamoto</span></a><nav class="site-nav" aria-label="メインナビ"><a href={sitePath("")}>ホーム</a><a href={sitePath("articles/")}>記事を読む</a><a href={sitePath("categories/")} aria-current="page">エリアから探す</a><a href={sitePath("genres/")}>ジャンルから探す</a><a href={sitePath("about/")}>私たちについて</a><a href={sitePath("imadoki/")}>連載・活動</a></nav></div></header>
 
   <main class="page-shell section-block region-page">
     <span class="page-kicker">Explore Kumamoto</span>
     <h1 class="page-title">熊本を、エリアから探す。</h1>
     <p class="page-intro">熊本県内を地域ごとに整理しました。気になる市町村を選ぶと、その場所の記事を一覧できます。</p>
-    <div class="region-summary"><strong>熊本県内 {regions.length} 地域</strong><span>{categories.length} エリア・市町村カテゴリー</span><span>{total} 記事</span></div>
+    <div class="region-summary"><strong>熊本県内 {regions.length} 地域</strong><span>{categories.length} エリア・市町村</span><span>{total} 記事</span></div>
 
     <div class="region-grid">
       {regions.map((region, index) => (
@@ -84,6 +85,6 @@ const total = posts.length;
     <p class="region-footnote">地域の区分は熊本県の地域区分を参考に、記事の掲載場所に合わせて整理しています。</p>
   </main>
 
-  <footer class="site-footer"><div class="footer-inner"><div class="footer-top"><a class="footer-brand" href={sitePath("")}>Kumarism</a><nav class="footer-nav"><a href={sitePath("articles/")}>記事一覧</a><a href={sitePath("tags/")}>タグ一覧</a><a href={sitePath("about/")}>私たちについて</a><a href={sitePath("imadoki/")}>連載・活動</a></nav></div><p class="footer-motto">For us For Kumamoto</p><div class="footer-bottom">© {new Date().getFullYear()} Kumarism くまりずむ</div></div></footer>
+  <footer class="site-footer"><div class="footer-inner"><div class="footer-top"><a class="footer-brand" href={sitePath("")}>Kumarism</a><nav class="footer-nav"><a href={sitePath("articles/")}>記事一覧</a><a href={sitePath("genres/")}>ジャンル一覧</a><a href={sitePath("about/")}>私たちについて</a><a href={sitePath("imadoki/")}>連載・活動</a></nav></div><p class="footer-motto">For us For Kumamoto</p><div class="footer-bottom">© {new Date().getFullYear()} Kumarism くまりずむ</div></div></footer>
 </body>
 </html>

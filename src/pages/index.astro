@@ -1,13 +1,15 @@
 ---
 import { sitePath, absoluteSiteUrl } from '../lib/paths';
 import { getCollection } from 'astro:content';
-import { getPostTags } from '../lib/tags';
+import { getPostArea, getPostGenres } from '../lib/classification';
 const posts=(await getCollection('posts',({data})=>data.draft!==true && data.publishedAt <= new Date())).sort((a,b)=>b.data.publishedAt.getTime()-a.data.publishedAt.getTime());
 const latest=posts.slice(0,6);
-const categories=[...new Set(posts.map(p=>p.data.category))].sort();
-const tagCounts = new Map<string, number>();
-for (const post of posts) for (const tag of getPostTags(post.data.slug)) tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
-const popularTags = [...tagCounts.entries()].filter(([,count]) => count >= 3).sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0], 'ja')).slice(0,32);
+const areaCounts = new Map<string, number>();
+for (const post of posts) { const area=getPostArea(post.data); if(area!=='熊本県内全域') areaCounts.set(area,(areaCounts.get(area)||0)+1); }
+const areas = [...areaCounts.entries()].sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0],'ja')).slice(0,12);
+const genreCounts = new Map<string, number>();
+for (const post of posts) for (const genre of getPostGenres({ ...post.data, slug: post.data.slug })) genreCounts.set(genre, (genreCounts.get(genre) ?? 0) + 1);
+const genres = [...genreCounts.entries()].sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0], 'ja'));
 ---
 <!doctype html>
 <html lang="ja">
@@ -33,7 +35,7 @@ const popularTags = [...tagCounts.entries()].filter(([,count]) => count >= 3).so
         <a href={sitePath("")} aria-current="page">ホーム</a>
         <a href={sitePath("articles/")}>記事を読む</a>
         <a href={sitePath("categories/")}>エリアから探す</a>
-        <a href={sitePath("tags/")}>タグから探す</a><a href={sitePath("about/")}>私たちについて</a>
+        <a href={sitePath("genres/")}>ジャンルから探す</a><a href={sitePath("about/")}>私たちについて</a>
         <a href={sitePath("imadoki/")}>連載・活動</a>
         <form class="nav-search" action={sitePath("articles/")} role="search">
           <input name="q" type="search" placeholder="記事を検索" aria-label="記事を検索" />
@@ -60,7 +62,12 @@ const popularTags = [...tagCounts.entries()].filter(([,count]) => count >= 3).so
     <section class="home-shortcuts" aria-label="コンテンツ">
       <a href={sitePath("articles/")}><span class="shortcut-en">READ</span><strong>新着記事を読む</strong><span class="shortcut-arrow">→</span></a>
       <a href={sitePath("categories/")}><span class="shortcut-en">DISCOVER</span><strong>エリアから探す</strong><span class="shortcut-arrow">→</span></a>
-      <a href={sitePath("about/")}><span class="shortcut-en">ABOUT US</span><strong>Kumarismについて</strong><span class="shortcut-arrow">→</span></a>
+      <a href={sitePath("genres/")}><span class="shortcut-en">GENRE</span><strong>ジャンルから探す</strong><span class="shortcut-arrow">→</span></a>
+    </section>
+    <section class="home-discovery">
+      <div><span class="page-kicker">Find your Kumamoto</span><h2>熊本の情報を探す</h2><p>行ってみたい場所や気になることから、熊本の記事を見つけよう。</p></div>
+      <form class="home-discovery-search" action={sitePath("articles/")} role="search"><input name="q" type="search" placeholder="店名・スポット名・キーワード" aria-label="記事を検索"><button type="submit">記事を探す →</button></form>
+      <div class="home-discovery-links"><a href={sitePath("categories/")}>エリアから探す <span>→</span></a><a href={sitePath("genres/")}>ジャンルから探す <span>→</span></a></div>
     </section>
 
     <div class="home-content">
@@ -77,7 +84,7 @@ const popularTags = [...tagCounts.entries()].filter(([,count]) => count >= 3).so
                   <span class="story-image">
                     {post.data.thumbnail ? <img src={sitePath(post.data.thumbnail)} alt={post.data.title} loading="lazy" /> : <span class="story-placeholder" aria-hidden="true">Kumarism</span>}
                   </span>
-                  <div class="story-meta"><span class="story-category">{post.data.category}</span><time datetime={post.data.publishedAt.toISOString()}>{post.data.publishedAt.toLocaleDateString('ja-JP')}</time></div>
+                  <div class="story-meta"><span class="story-category">{getPostArea(post.data)}</span><time datetime={post.data.publishedAt.toISOString()}>{post.data.publishedAt.toLocaleDateString('ja-JP')}</time></div>
                   <h3 class="story-title">{post.data.title}</h3>
                   <p class="story-description">{post.data.description}</p>
                 </a>
@@ -95,15 +102,17 @@ const popularTags = [...tagCounts.entries()].filter(([,count]) => count >= 3).so
           <a class="section-link" href={sitePath("categories/")}>エリア一覧を見る →</a>
         </div>
         <div class="home-area-list">
-          {categories.slice(0, 12).map((category, index) => (
-            <a href={sitePath(`categories/${encodeURIComponent(category)}/`)}><span>{String(index + 1).padStart(2, '0')}</span><strong>{category}</strong><span class="area-arrow">↗</span></a>
+          {areas.map(([category,count], index) => (
+            <a href={sitePath(`categories/${encodeURIComponent(category)}/`)}><span>{String(index + 1).padStart(2, '0')}</span><strong>{category}</strong><span class="area-count">{count}記事</span><span class="area-arrow">↗</span></a>
           ))}
         </div>
       </section>
 
-      <section class="home-tags-section">
-        <div class="section-head"><div><span class="page-kicker">Browse by tag</span><h2>タグから探す</h2><p class="section-description">気になるキーワードから記事を見つけよう。</p></div><a class="section-link" href={sitePath("tags/")}>すべてのタグ →</a></div>
-        <div class="home-tags">{popularTags.map(([tag,count]) => <a class="tag-pill" href={sitePath(`tags/${encodeURIComponent(tag)}/`)}>{tag}<span>{count}</span></a>)}</div>
+      <section class="home-genres-section">
+        <div class="section-head"><div><span class="page-kicker">Browse by genre</span><h2>目的から探す</h2><p class="section-description">食べる、泊まる、体験する。楽しみ方から熊本の記事を見つけよう。</p></div><a class="section-link" href={sitePath("genres/")}>すべてのジャンル →</a></div>
+        <div class="home-genre-grid">
+          {genres.map(([genre,count]) => <a class="home-genre-card" href={sitePath(`genres/${encodeURIComponent(genre)}/`)}><strong>{genre}</strong><span>{count} 件の記事</span><span aria-hidden="true">→</span></a>)}
+        </div>
       </section>
       <section class="home-video-section">
         <div class="section-head"><div><span class="page-kicker">Our activities</span><h2>活動紹介ムービー</h2><p class="section-description">Kumarismの活動の様子をご覧ください。</p></div></div>
@@ -119,7 +128,7 @@ const popularTags = [...tagCounts.entries()].filter(([,count]) => count >= 3).so
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <div class="footer-top"><a class="footer-brand" href={sitePath("")}>Kumarism</a><nav class="footer-nav" aria-label="フッターナビ"><a href={sitePath("articles/")}>記事一覧</a><a href={sitePath("categories/")}>エリア一覧</a><a href={sitePath("about/")}>私たちについて</a><a href={sitePath("imadoki/")}>連載・活動</a></nav></div>
+      <div class="footer-top"><a class="footer-brand" href={sitePath("")}>Kumarism</a><nav class="footer-nav" aria-label="フッターナビ"><a href={sitePath("articles/")}>記事一覧</a><a href={sitePath("categories/")}>エリア一覧</a><a href={sitePath("genres/")}>ジャンル一覧</a><a href={sitePath("about/")}>私たちについて</a><a href={sitePath("imadoki/")}>連載・活動</a></nav></div>
       <p class="footer-motto">For us For Kumamoto — 熊本の魅力を、私たちの目線で。</p>
       <div class="footer-bottom">© {new Date().getFullYear()} Kumarism くまりずむ</div>
     </div>
