@@ -48,15 +48,13 @@ const { category, posts } = Astro.props;
 
     {posts.map((post) => (
       <article class="story-card">
-        {post.data.thumbnail && <a class="story-image" href={sitePath(`articles/${encodeURIComponent(post.data.slug)}/`)}><img src={sitePath(post.data.thumbnail)} alt={post.data.title} loading="lazy"/></a>}<div class="story-meta"><span class="story-category">{post.data.category}</span><time>{post.data.publishedAt.toLocaleDateString("ja-JP")}</time></div><h2 class="story-title">
+        {post.data.thumbnail && <a class="story-image" href={sitePath(`articles/${encodeURIComponent(post.data.slug)}/`)} aria-label={post.data.title}><img src={sitePath(post.data.thumbnail)} alt={post.data.title} loading="lazy"/></a>}<div class="story-meta"><span class="story-category">{post.data.category}</span><time datetime={post.data.publishedAt.toISOString()}>{post.data.publishedAt.toLocaleDateString("ja-JP")}</time></div><h2 class="story-title">
           <a href={sitePath(`articles/${encodeURIComponent(post.data.slug)}/`)}>
             {post.data.title}
           </a>
         </h2>
         <p class="story-description">{post.data.description}</p>
-        <small>
-          {post.data.publishedAt.toLocaleDateString('ja-JP')}
-        </small>
+        <time class="story-date" datetime={post.data.publishedAt.toISOString()}>{post.data.publishedAt.toLocaleDateString('ja-JP')}</time>
       </article>
     ))}
   </div></main><footer class="site-footer"><div class="footer-inner"><div class="footer-top"><a class="footer-brand" href={sitePath("")}>Kumarism</a><nav class="footer-nav"><a href={sitePath("articles/")}>記事一覧</a><a href={sitePath("categories/")}>エリア一覧</a><a href={sitePath("tags/")}>タグ一覧</a><a href={sitePath("about/")}>私たちについて</a><a href={sitePath("imadoki/")}>連載・活動</a></nav></div><p class="footer-motto">For us For Kumamoto</p><div class="footer-bottom">© {new Date().getFullYear()} Kumarism くまりずむ</div></div></footer>
