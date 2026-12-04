@@ -4,7 +4,9 @@ import { getCollection } from 'astro:content';
 import { getPostArea, getPostGenres } from '../lib/classification';
 const posts=(await getCollection('posts',({data})=>data.draft!==true && data.publishedAt <= new Date())).sort((a,b)=>b.data.publishedAt.getTime()-a.data.publishedAt.getTime());
 const latest=posts.slice(0,6);
-const areas=[...new Set(posts.map(p=>getPostArea(p.data)))].filter(area=>area!=='熊本県内全域').sort((a,b)=>a.localeCompare(b,'ja'));
+const areaCounts = new Map<string, number>();
+for (const post of posts) { const area=getPostArea(post.data); if(area!=='熊本県内全域') areaCounts.set(area,(areaCounts.get(area)||0)+1); }
+const areas = [...areaCounts.entries()].sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0],'ja')).slice(0,12);
 const genreCounts = new Map<string, number>();
 for (const post of posts) for (const genre of getPostGenres({ ...post.data, slug: post.data.slug })) genreCounts.set(genre, (genreCounts.get(genre) ?? 0) + 1);
 const genres = [...genreCounts.entries()].sort((a,b)=>b[1]-a[1] || a[0].localeCompare(b[0], 'ja'));
@@ -62,6 +64,11 @@ const genres = [...genreCounts.entries()].sort((a,b)=>b[1]-a[1] || a[0].localeCo
       <a href={sitePath("categories/")}><span class="shortcut-en">DISCOVER</span><strong>エリアから探す</strong><span class="shortcut-arrow">→</span></a>
       <a href={sitePath("genres/")}><span class="shortcut-en">GENRE</span><strong>ジャンルから探す</strong><span class="shortcut-arrow">→</span></a>
     </section>
+    <section class="home-discovery">
+      <div><span class="page-kicker">Find your Kumamoto</span><h2>熊本の情報を探す</h2><p>行ってみたい場所や気になることから、熊本の記事を見つけよう。</p></div>
+      <form class="home-discovery-search" action={sitePath("articles/")} role="search"><input name="q" type="search" placeholder="店名・スポット名・キーワード" aria-label="記事を検索"><button type="submit">記事を探す →</button></form>
+      <div class="home-discovery-links"><a href={sitePath("categories/")}>エリアから探す <span>→</span></a><a href={sitePath("genres/")}>ジャンルから探す <span>→</span></a></div>
+    </section>
 
     <div class="home-content">
       <section class="section-block home-latest">
@@ -95,8 +102,8 @@ const genres = [...genreCounts.entries()].sort((a,b)=>b[1]-a[1] || a[0].localeCo
           <a class="section-link" href={sitePath("categories/")}>エリア一覧を見る →</a>
         </div>
         <div class="home-area-list">
-          {areas.slice(0, 12).map((category, index) => (
-            <a href={sitePath(`categories/${encodeURIComponent(category)}/`)}><span>{String(index + 1).padStart(2, '0')}</span><strong>{category}</strong><span class="area-arrow">↗</span></a>
+          {areas.map(([category,count], index) => (
+            <a href={sitePath(`categories/${encodeURIComponent(category)}/`)}><span>{String(index + 1).padStart(2, '0')}</span><strong>{category}</strong><span class="area-count">{count}記事</span><span class="area-arrow">↗</span></a>
           ))}
         </div>
       </section>
