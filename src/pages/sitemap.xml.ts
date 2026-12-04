@@ -1,6 +1,6 @@
 import { getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
-import { GENRES, getPostArea } from '../lib/classification';
+import { GENRES, getPostArea, getPostGenres } from '../lib/classification';
 
 const site = new URL(import.meta.env.BASE_URL + '/', import.meta.env.SITE).toString().slice(0, -1);
 const xml = (value: string) => value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
@@ -10,7 +10,7 @@ export const GET: APIRoute = async () => {
   const categories = [...new Set(posts.map(post => getPostArea(post.data)))];
   const urls = [
     '/', '/articles/', '/categories/', '/genres/', '/about/',
-    ...GENRES.map(genre => `/genres/${encodeURIComponent(genre)}/`),
+    ...GENRES.filter(genre => posts.some(post => getPostGenres({ ...post.data, slug: post.data.slug }).includes(genre))).map(genre => `/genres/${encodeURIComponent(genre)}/`),
     ...posts.map(post => `/articles/${encodeURIComponent(post.data.slug)}/`),
     ...categories.map(category => `/categories/${encodeURIComponent(category)}/`)
   ];
