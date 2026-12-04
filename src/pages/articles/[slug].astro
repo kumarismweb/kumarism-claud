@@ -1,32 +1,27 @@
 ---
 import { sitePath, absoluteSiteUrl } from '../../lib/paths';
 import { getCollection, render } from 'astro:content';
-import { getPostTags } from '../../lib/tags';
+import { getPostArea, getPostGenres } from '../../lib/classification';
 
 export async function getStaticPaths() {
-  const posts = await getCollection(
-    'posts',
-    ({ data }) => data.draft !== true && data.publishedAt <= new Date()
-  );
-
-  return posts.map((post) => ({
-    params: { slug: post.data.slug },
-    props: { post }
-  }));
+  const posts = await getCollection('posts', ({ data }) => data.draft !== true && data.publishedAt <= new Date());
+  return posts.map((post) => ({ params: { slug: post.data.slug }, props: { post } }));
 }
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-const tags = getPostTags(post.data.slug);
+const area = getPostArea(post.data);
+const genres = getPostGenres({ ...post.data, slug: post.data.slug });
 const allPosts = (await getCollection('posts', ({data}) => data.draft !== true && data.publishedAt <= new Date()))
-  .sort((a,b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
-const relatedPosts = allPosts
-  .filter((item) => item.data.slug !== post.data.slug && (item.data.category === post.data.category || getPostTags(item.data.slug).some(tag => tags.includes(tag))))
-  .slice(0, 4);
-const recentPosts = allPosts.filter(item => item.data.slug !== post.data.slug).slice(0, 5);
-const tagCounts = new Map<string, number>();
-for (const item of allPosts) for (const tag of getPostTags(item.data.slug)) tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
-const sidebarTags = [...tagCounts.entries()].filter(([,count]) => count >= 3).sort((a,b) => b[1]-a[1]).slice(0, 16);
+  .filter(item => item.data.slug !== post.data.slug);
+const relatedPosts = allPosts.map(item => {
+  const sharedGenres = getPostGenres({ ...item.data, slug: item.data.slug }).filter(genre => genres.includes(genre)).length;
+  const sameArea = getPostArea(item.data) === area;
+  return { item, score: sharedGenres * 3 + (sameArea ? 2 : 0) };
+}).filter(entry => entry.score > 0)
+  .sort((a,b) => b.score-a.score || b.item.data.publishedAt.getTime()-a.item.data.publishedAt.getTime())
+  .slice(0, 4).map(entry => entry.item);
+const recentPosts = allPosts.sort((a,b) => b.data.publishedAt.getTime()-a.data.publishedAt.getTime()).slice(0,5);
 ---
 
 <!doctype html>
@@ -43,47 +38,30 @@ const sidebarTags = [...tagCounts.entries()].filter(([,count]) => count >= 3).so
     <link rel="stylesheet" href={sitePath("styles/site.css")} /><link rel="icon" href={sitePath("favicon.svg")} type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="Kumarism RSS" href={sitePath("rss.xml")}/>
     <title>{post.data.title} | Kumarism</title>
     <meta name="description" content={post.data.description} />
-    <link
-      rel="canonical"
-      href={absoluteSiteUrl(`articles/${encodeURIComponent(post.data.slug)}/`)}
-    />
+    <link rel="canonical" href={absoluteSiteUrl(`articles/${encodeURIComponent(post.data.slug)}/`)} />
   </head>
-
   <body>
-    <header class="site-header"><div class="header-inner"><a class="site-brand" href={sitePath("")}><span class="brand-word">Kumarism</span><span class="brand-tagline">For us<br/>For Kumamoto</span></a><nav class="site-nav" aria-label="メインナビ"><a href={sitePath("")}>ホーム</a><a href={sitePath("articles/")}>記事を読む</a><a href={sitePath("categories/")}>エリアから探す</a><a href={sitePath("tags/")}>タグから探す</a><a href={sitePath("about/")}>私たちについて</a><a href={sitePath("imadoki/")}>連載・活動</a></nav></div></header>
-
+    <header class="site-header"><div class="header-inner"><a class="site-brand" href={sitePath("")}><span class="brand-word">Kumarism</span><span class="brand-tagline">For us<br/>For Kumamoto</span></a><nav class="site-nav" aria-label="メインナビ"><a href={sitePath("")}>ホーム</a><a href={sitePath("articles/")}>記事を読む</a><a href={sitePath("categories/")}>エリアから探す</a><a href={sitePath("genres/")}>ジャンルから探す</a><a href={sitePath("about/")}>私たちについて</a><a href={sitePath("imadoki/")}>連載・活動</a></nav></div></header>
     <main class="article-layout">
       <div class="article-main">
-      <nav class="breadcrumbs" aria-label="パンくず"><a href={sitePath("")}>ホーム</a> › <a href={sitePath("articles/")}>記事一覧</a> › <a href={sitePath(`categories/${encodeURIComponent(post.data.category)}/`)}>{post.data.category}</a></nav>
-      <article class="article-panel">
-        <header class="article-heading"><span class="page-kicker">{post.data.category}</span>
-        <h1>{post.data.title}</h1>
-
-        {post.data.thumbnail && (
-          <img
-            src={sitePath(post.data.thumbnail)}
-            alt={post.data.title}
-            class="article-thumbnail"
-          />
-        )}
-
-        <p class="article-byline"><time datetime={post.data.publishedAt.toISOString()}>{post.data.publishedAt.toLocaleDateString("ja-JP")}</time><span>執筆：{post.data.author}</span></p>{tags.length > 0 && <nav class="article-tags" aria-label="この記事のタグ"><span>タグ：</span>{tags.map(tag => <a class="tag-pill" href={sitePath(`tags/${encodeURIComponent(tag)}/`)}>{tag}</a>)}</nav>}</header>
-
-        <div class="content article-content">
-          <Content />
-        </div>
-
-      <div class="article-bottom"><a class="section-link" href={sitePath(`categories/${encodeURIComponent(post.data.category)}/`)}>{post.data.category}の記事を見る →</a><p><a class="section-link" href={sitePath("articles/")}>記事一覧へ戻る →</a></p></div>
-      </article>
+        <nav class="breadcrumbs" aria-label="パンくず"><a href={sitePath("")}>ホーム</a> › <a href={sitePath("articles/")}>記事一覧</a> › <a href={sitePath(`categories/${encodeURIComponent(area)}/`)}>{area}</a></nav>
+        <article class="article-panel">
+          <header class="article-heading"><span class="page-kicker">{area}</span><h1>{post.data.title}</h1>
+            {post.data.thumbnail && <img src={sitePath(post.data.thumbnail)} alt={post.data.title} class="article-thumbnail" />}
+            <p class="article-byline"><time datetime={post.data.publishedAt.toISOString()}>{post.data.publishedAt.toLocaleDateString("ja-JP")}</time><span>執筆：{post.data.author}</span></p>
+            {genres.length > 0 && <nav class="article-genres" aria-label="この記事のジャンル"><span>ジャンル：</span>{genres.map(genre => <a class="genre-pill" href={sitePath(`genres/${encodeURIComponent(genre)}/`)}>{genre}</a>)}</nav>}
+          </header>
+          <div class="content article-content"><Content /></div>
+          <div class="article-bottom"><a class="section-link" href={sitePath(`categories/${encodeURIComponent(area)}/`)}>{area}の記事を見る →</a><p><a class="section-link" href={sitePath("articles/")}>記事一覧へ戻る →</a></p></div>
+        </article>
       </div>
       <aside class="site-sidebar" aria-label="関連記事とサイト案内">
-        <section class="sidebar-widget"><h2>この記事について</h2><p class="sidebar-category"><a href={sitePath(`categories/${encodeURIComponent(post.data.category)}/`)}>{post.data.category}</a></p><p class="sidebar-meta">{post.data.publishedAt.toLocaleDateString('ja-JP')} 公開</p>{tags.length > 0 && <div class="sidebar-tags">{tags.map(tag => <a class="tag-pill" href={sitePath(`tags/${encodeURIComponent(tag)}/`)}>{tag}</a>)}</div>}</section>
-        {relatedPosts.length > 0 && <section class="sidebar-widget"><h2>関連記事</h2><ul class="sidebar-post-list">{relatedPosts.map(item => <li><a href={sitePath(`articles/${encodeURIComponent(item.data.slug)}/`)}>{item.data.title}</a></li>)}</ul></section>}
-        <section class="sidebar-widget"><h2>よく使われるタグ</h2><div class="sidebar-tags">{sidebarTags.map(([tag,count]) => <a class="tag-pill" href={sitePath(`tags/${encodeURIComponent(tag)}/`)}>{tag}</a>)}</div><a class="sidebar-more" href={sitePath("tags/")}>タグ一覧を見る →</a></section>
+        <section class="sidebar-widget"><h2>この記事について</h2><p class="sidebar-category"><a href={sitePath(`categories/${encodeURIComponent(area)}/`)}>{area}</a></p><p class="sidebar-meta">{post.data.publishedAt.toLocaleDateString('ja-JP')} 公開</p><div class="sidebar-genres">{genres.map(genre => <a class="genre-pill" href={sitePath(`genres/${encodeURIComponent(genre)}/`)}>{genre}</a>)}</div></section>
+        {relatedPosts.length > 0 && <section class="sidebar-widget"><h2>関連記事</h2><ul class="sidebar-post-list">{relatedPosts.map(item => <li><a href={sitePath(`articles/${encodeURIComponent(item.data.slug)}/`)}>{item.data.title}</a><small>{getPostArea(item.data)}</small></li>)}</ul></section>}
         <section class="sidebar-widget"><h2>新着記事</h2><ul class="sidebar-post-list">{recentPosts.map(item => <li><a href={sitePath(`articles/${encodeURIComponent(item.data.slug)}/`)}>{item.data.title}</a></li>)}</ul></section>
       </aside>
-    </main><footer class="site-footer"><div class="footer-inner"><div class="footer-top"><a class="footer-brand" href={sitePath("")}>Kumarism</a><nav class="footer-nav"><a href={sitePath("articles/")}>記事一覧</a><a href={sitePath("categories/")}>エリア一覧</a><a href={sitePath("tags/")}>タグ一覧</a><a href={sitePath("about/")}>私たちについて</a><a href={sitePath("imadoki/")}>連載・活動</a></nav></div><p class="footer-motto">For us For Kumamoto</p><div class="footer-bottom">© {new Date().getFullYear()} Kumarism くまりずむ</div></div></footer>
-
+    </main>
+    <footer class="site-footer"><div class="footer-inner"><div class="footer-top"><a class="footer-brand" href={sitePath("")}>Kumarism</a><nav class="footer-nav"><a href={sitePath("articles/")}>記事一覧</a><a href={sitePath("categories/")}>エリア一覧</a><a href={sitePath("genres/")}>ジャンル一覧</a><a href={sitePath("about/")}>私たちについて</a><a href={sitePath("imadoki/")}>連載・活動</a></nav></div><p class="footer-motto">For us For Kumamoto</p><div class="footer-bottom">© {new Date().getFullYear()} Kumarism くまりずむ</div></div></footer>
     <script>
       (() => {
         const content = document.querySelector('.article-content');
@@ -98,47 +76,27 @@ const sidebarTags = [...tagCounts.entries()].filter(([,count]) => count >= 3).so
             let id = heading.id || base;
             let suffix = 2;
             while (used.has(id)) id = base + '-' + suffix++;
-            heading.id = id;
-            used.add(id);
+            heading.id = id; used.add(id);
           });
           const signature = headings.map(h => h.tagName + ':' + h.id + ':' + h.textContent).join('|');
           if (signature === lastSignature) return;
           lastSignature = signature;
           content.querySelectorAll('.article-toc, [data-auto-toc="true"]').forEach(toc => {
             toc.querySelectorAll(':scope > ol, :scope > p').forEach(node => node.remove());
-            const list = document.createElement('ol');
-            let parent = null;
+            const list = document.createElement('ol'); let parent = null;
             headings.forEach(heading => {
-              const item = document.createElement('li');
-              const link = document.createElement('a');
-              link.href = '#' + heading.id;
-              link.textContent = heading.textContent || '';
-              item.append(link);
-              if (heading.tagName === 'H3' && parent) {
-                let nested = parent.querySelector(':scope > ol');
-                if (!nested) { nested = document.createElement('ol'); parent.append(nested); }
-                nested.append(item);
-              } else {
-                list.append(item);
-                if (heading.tagName === 'H2') parent = item;
-              }
+              const item = document.createElement('li'); const link = document.createElement('a');
+              link.href = '#' + heading.id; link.textContent = heading.textContent || ''; item.append(link);
+              if (heading.tagName === 'H3' && parent) { let nested = parent.querySelector(':scope > ol'); if (!nested) { nested = document.createElement('ol'); parent.append(nested); } nested.append(item); }
+              else { list.append(item); if (heading.tagName === 'H2') parent = item; }
             });
             if (headings.length) toc.append(list);
-            else {
-              const note = document.createElement('p');
-              note.textContent = '目次に表示できる見出しがありません。';
-              toc.append(note);
-            }
+            else { const note = document.createElement('p'); note.textContent = '目次に表示できる見出しがありません。'; toc.append(note); }
           });
         };
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build, { once: true });
-        else build();
-        const observer = new MutationObserver(() => build());
-        observer.observe(content, { childList: true, subtree: true, characterData: true });
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build, { once: true }); else build();
+        new MutationObserver(build).observe(content, { childList: true, subtree: true, characterData: true });
       })();
     </script>
-
   </body>
 </html>
-
-
