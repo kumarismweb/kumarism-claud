@@ -55,7 +55,7 @@ const { category, posts } = Astro.props;
                 ? <img src={sitePath(post.data.thumbnail)} alt={post.data.title} loading="lazy"/>
                 : <span class="region-story-placeholder">Kumarism</span>}
             </span>
-            <span class="region-story-meta">{post.data.category}</span>
+            <span class="region-story-meta">{getPostArea(post.data)}</span>
             <span class="region-story-title">{post.data.title}</span>
             <span class="region-story-description">{post.data.description}</span>
             <time class="region-story-date" datetime={post.data.publishedAt.toISOString()}>{post.data.publishedAt.toLocaleDateString('ja-JP')}</time>
