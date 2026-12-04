@@ -18,6 +18,15 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const tags = getPostTags(post.data.slug);
+const allPosts = (await getCollection('posts', ({data}) => data.draft !== true && data.publishedAt <= new Date()))
+  .sort((a,b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+const relatedPosts = allPosts
+  .filter((item) => item.data.slug !== post.data.slug && (item.data.category === post.data.category || getPostTags(item.data.slug).some(tag => tags.includes(tag))))
+  .slice(0, 4);
+const recentPosts = allPosts.filter(item => item.data.slug !== post.data.slug).slice(0, 5);
+const tagCounts = new Map<string, number>();
+for (const item of allPosts) for (const tag of getPostTags(item.data.slug)) tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+const sidebarTags = [...tagCounts.entries()].filter(([,count]) => count >= 3).sort((a,b) => b[1]-a[1]).slice(0, 16);
 ---
 
 <!doctype html>
@@ -41,12 +50,12 @@ const tags = getPostTags(post.data.slug);
   </head>
 
   <body>
-    <header class="site-header"><div class="header-inner"><a class="site-brand" href={sitePath("")}><span class="brand-word">Kumarism</span><span class="brand-tagline">For us<br/>For Kumamoto</span></a><nav class="site-nav" aria-label="メインナビ"><a href={sitePath("")}>ホーム</a><a href={sitePath("articles/")}>記事を読む</a><a href={sitePath("categories/")}>カテゴリー</a><a href={sitePath("about/")}>私たちについて</a></nav></div></header>
+    <header class="site-header"><div class="header-inner"><a class="site-brand" href={sitePath("")}><span class="brand-word">Kumarism</span><span class="brand-tagline">For us<br/>For Kumamoto</span></a><nav class="site-nav" aria-label="メインナビ"><a href={sitePath("")}>ホーム</a><a href={sitePath("articles/")}>記事を読む</a><a href={sitePath("categories/")}>エリアから探す</a><a href={sitePath("about/")}>私たちについて</a><a href={sitePath("imadoki/")}>連載・活動</a></nav></div></header>
 
     <main class="article-layout">
-      <nav class="breadcrumbs" aria-label="パンくず"><a href={sitePath("")}>ホーム</a> › <a href={sitePath("articles/")}>記事一覧</a> › {post.data.category}</nav>
-
-      <article>
+      <div class="article-main">
+      <nav class="breadcrumbs" aria-label="パンくず"><a href={sitePath("")}>ホーム</a> › <a href={sitePath("articles/")}>記事一覧</a> › <a href={sitePath(`categories/${encodeURIComponent(post.data.category)}/`)}>{post.data.category}</a></nav>
+      <article class="article-panel">
         <header class="article-heading"><span class="page-kicker">{post.data.category}</span>
         <h1>{post.data.title}</h1>
 
@@ -65,7 +74,15 @@ const tags = getPostTags(post.data.slug);
         </div>
 
       <div class="article-bottom"><a class="section-link" href={sitePath(`categories/${encodeURIComponent(post.data.category)}/`)}>{post.data.category}の記事を見る →</a><p><a class="section-link" href={sitePath("articles/")}>記事一覧へ戻る →</a></p></div>
-    </article></main><footer class="site-footer"><div class="footer-inner"><div class="footer-top"><a class="footer-brand" href={sitePath("")}>Kumarism</a><nav class="footer-nav"><a href={sitePath("articles/")}>記事一覧</a><a href={sitePath("categories/")}>カテゴリー</a><a href={sitePath("about/")}>私たちについて</a></nav></div><p class="footer-motto">For us For Kumamoto</p><div class="footer-bottom">© {new Date().getFullYear()} Kumarism くまりずむ</div></div></footer>
+      </article>
+      </div>
+      <aside class="site-sidebar" aria-label="関連記事とサイト案内">
+        <section class="sidebar-widget"><h2>この記事について</h2><p class="sidebar-category"><a href={sitePath(`categories/${encodeURIComponent(post.data.category)}/`)}>{post.data.category}</a></p><p class="sidebar-meta">{post.data.publishedAt.toLocaleDateString('ja-JP')} 公開</p>{tags.length > 0 && <div class="sidebar-tags">{tags.map(tag => <a class="tag-pill" href={sitePath(`tags/${encodeURIComponent(tag)}/`)}>{tag}</a>)}</div>}</section>
+        {relatedPosts.length > 0 && <section class="sidebar-widget"><h2>関連記事</h2><ul class="sidebar-post-list">{relatedPosts.map(item => <li><a href={sitePath(`articles/${encodeURIComponent(item.data.slug)}/`)}>{item.data.title}</a></li>)}</ul></section>}
+        <section class="sidebar-widget"><h2>よく使われるタグ</h2><div class="sidebar-tags">{sidebarTags.map(([tag,count]) => <a class="tag-pill" href={sitePath(`tags/${encodeURIComponent(tag)}/`)}>{tag}</a>)}</div><a class="sidebar-more" href={sitePath("tags/")}>タグ一覧を見る →</a></section>
+        <section class="sidebar-widget"><h2>新着記事</h2><ul class="sidebar-post-list">{recentPosts.map(item => <li><a href={sitePath(`articles/${encodeURIComponent(item.data.slug)}/`)}>{item.data.title}</a></li>)}</ul></section>
+      </aside>
+    </main><footer class="site-footer"><div class="footer-inner"><div class="footer-top"><a class="footer-brand" href={sitePath("")}>Kumarism</a><nav class="footer-nav"><a href={sitePath("articles/")}>記事一覧</a><a href={sitePath("categories/")}>エリア一覧</a><a href={sitePath("tags/")}>タグ一覧</a><a href={sitePath("about/")}>私たちについて</a><a href={sitePath("imadoki/")}>連載・活動</a></nav></div><p class="footer-motto">For us For Kumamoto</p><div class="footer-bottom">© {new Date().getFullYear()} Kumarism くまりずむ</div></div></footer>
 
     <script>
       (() => {

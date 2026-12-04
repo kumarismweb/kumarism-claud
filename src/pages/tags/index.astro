@@ -1,13 +1,53 @@
 ---
-import { sitePath } from '../../lib/paths';
+import { sitePath, absoluteSiteUrl } from '../../lib/paths';
 import { getCollection } from 'astro:content';
 import { getPostTags } from '../../lib/tags';
 const posts = await getCollection('posts', ({data}) => data.draft !== true && data.publishedAt <= new Date());
 const counts = new Map<string, number>();
 for (const post of posts) for (const tag of getPostTags(post.data.slug)) counts.set(tag, (counts.get(tag) ?? 0) + 1);
-const tags = [...counts.entries()].sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0], 'ja'));
+const sorted = [...counts.entries()].sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0], 'ja'));
+const commonTags = sorted.filter(([,count]) => count >= 3);
+const specificTags = sorted.filter(([,count]) => count < 3);
 ---
-<!doctype html><html lang="ja"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href={sitePath("styles/site.css")}/><title>タグ一覧 | Kumarism</title><meta name="description" content="Kumarismの記事をタグから探せます。"/></head>
-<body><header class="site-header"><div class="header-inner"><a class="site-brand" href={sitePath("")}><span class="brand-word">Kumarism</span><span class="brand-tagline">For us<br/>For Kumamoto</span></a><nav class="site-nav"><a href={sitePath("")}>ホーム</a><a href={sitePath("articles/")}>記事を読む</a><a href={sitePath("categories/")}>エリアから探す</a></nav></div></header>
-<main class="page-shell section-block tag-directory"><span class="page-kicker">Browse by tag</span><h1 class="page-title">タグ一覧</h1><p class="page-intro">キーワードを選ぶと、関連する記事を一覧できます。</p><div class="tag-directory-grid">{tags.map(([tag,count])=><a class="tag-directory-item" href={sitePath(`tags/${encodeURIComponent(tag)}/`)}><span class="tag-pill">{tag}</span><strong>{count} 記事</strong></a>)}</div></main>
-<footer class="site-footer"><div class="footer-inner"><a class="footer-brand" href={sitePath("")}>Kumarism</a><div class="footer-bottom">© {new Date().getFullYear()} Kumarism くまりずむ</div></div></footer></body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#3288b8" />
+  <meta name="description" content="Kumarismの記事を、共通タグや記事固有のキーワードから探せます。" />
+  <link rel="canonical" href={absoluteSiteUrl("tags/")} />
+  <link rel="stylesheet" href={sitePath("styles/site.css")} />
+  <link rel="icon" href={sitePath("favicon.svg")} type="image/svg+xml" />
+  <title>タグ一覧 | Kumarism くまりずむ</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href={sitePath("")}><span class="brand-word">Kumarism</span><span class="brand-tagline">For us<br/>For Kumamoto</span></a>
+      <nav class="site-nav" aria-label="メインナビ">
+        <a href={sitePath("")}>ホーム</a><a href={sitePath("articles/")}>記事を読む</a><a href={sitePath("categories/")}>エリアから探す</a><a href={sitePath("about/")}>私たちについて</a><a href={sitePath("imadoki/")}>連載・活動</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page-shell section-block tag-directory">
+    <div class="archive-heading"><span class="page-kicker">Browse by tag</span><h1 class="page-title">タグから記事を探す</h1><p class="page-intro">複数の記事に共通するテーマを中心に、記事固有のキーワードもまとめています。</p></div>
+    <section class="tag-directory-section">
+      <div class="tag-section-heading"><h2>よく使われるタグ</h2><span>{commonTags.length}種類</span></div>
+      <div class="tag-directory-grid tag-directory-grid--common">
+        {commonTags.map(([tag,count]) => <a class="tag-directory-item" href={sitePath(`tags/${encodeURIComponent(tag)}/`)}><span class="tag-pill">{tag}</span><strong>{count} 記事</strong></a>)}
+      </div>
+    </section>
+    {specificTags.length > 0 && <section class="tag-directory-section tag-directory-specific">
+      <div class="tag-section-heading"><h2>記事固有のキーワード</h2><span>内容を絞って探すためのタグ</span></div>
+      <p class="tag-section-note">特定の料理・施設・交通手段など、記事の内容を直接探せるキーワードです。</p>
+      <div class="tag-directory-grid">
+        {specificTags.map(([tag,count]) => <a class="tag-directory-item" href={sitePath(`tags/${encodeURIComponent(tag)}/`)}><span class="tag-pill">{tag}</span><strong>{count} 記事</strong></a>)}
+      </div>
+    </section>}
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner"><div class="footer-top"><a class="footer-brand" href={sitePath("")}>Kumarism</a><nav class="footer-nav"><a href={sitePath("articles/")}>記事一覧</a><a href={sitePath("categories/")}>エリア一覧</a><a href={sitePath("about/")}>私たちについて</a><a href={sitePath("imadoki/")}>連載・活動</a></nav></div><p class="footer-motto">For us For Kumamoto</p><div class="footer-bottom">© {new Date().getFullYear()} Kumarism くまりずむ</div></div>
+  </footer>
+</body>
+</html>
