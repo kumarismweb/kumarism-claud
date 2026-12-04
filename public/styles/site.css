@@ -410,3 +410,19 @@ body{background:#f5f8fa}
 .article-map-link{display:inline-block;margin-top:8px;font-size:.85em}
 @media(max-width:800px){.home-genre-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.home-genres-section{padding:38px 0 44px}.home-genre-grid{grid-template-columns:1fr;gap:9px}.home-genre-card{padding:14px}.article-info-box{padding:14px}.article-info-box dl{grid-template-columns:1fr}.article-info-box dt{padding-bottom:2px;border-bottom:0}.article-info-box dd{padding-top:3px}}
+
+
+/* Homepage discovery and area ranking */
+.home-discovery{width:min(var(--content),calc(100% - 48px));margin:26px auto 0;padding:28px 32px;display:grid;grid-template-columns:1fr 1.1fr;gap:16px 34px;align-items:center;border:1px solid #dceaf2;border-radius:12px;background:linear-gradient(110deg,#f4fafc,#fff)}
+.home-discovery h2{margin:5px 0;color:#2d5067;font-size:22px}
+.home-discovery p{margin:0;color:#718694;font-size:12px;line-height:1.8}
+.home-discovery-search{display:flex;gap:8px;min-width:0}
+.home-discovery-search input{min-width:0;flex:1;border:1px solid #d5e5ef;border-radius:6px;padding:11px 13px;font:inherit;font-size:13px}
+.home-discovery-search button{flex:none;border:0;border-radius:6px;background:#3288b8;color:#fff;padding:10px 17px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.home-discovery-links{grid-column:2;display:flex;gap:18px}
+.home-discovery-links a{color:#267ba9;font-size:11px;font-weight:700}
+.home-discovery-links span{margin-left:8px}
+.home-area-list>a{grid-template-columns:28px minmax(0,1fr) auto auto}
+.area-count{color:#91a2ac;font-size:10px;white-space:nowrap}
+@media(max-width:800px){.home-discovery{grid-template-columns:1fr;gap:13px}.home-discovery-links{grid-column:1}}
+@media(max-width:520px){.home-discovery{width:calc(100% - 32px);padding:21px 18px;margin-top:18px}.home-discovery h2{font-size:19px}.home-discovery-search{flex-direction:column}.home-discovery-search button{padding:12px}.home-discovery-links{gap:15px;flex-wrap:wrap}.home-area-list>a{grid-template-columns:22px minmax(0,1fr) auto auto;gap:5px}.area-count{font-size:9px}}
