@@ -33,7 +33,7 @@ const popularTags = [...tagCounts.entries()].filter(([,count]) => count >= 3).so
         <a href={sitePath("")} aria-current="page">ホーム</a>
         <a href={sitePath("articles/")}>記事を読む</a>
         <a href={sitePath("categories/")}>エリアから探す</a>
-        <a href={sitePath("about/")}>私たちについて</a>
+        <a href={sitePath("tags/")}>タグから探す</a><a href={sitePath("about/")}>私たちについて</a>
         <a href={sitePath("imadoki/")}>連載・活動</a>
         <form class="nav-search" action={sitePath("articles/")} role="search">
           <input name="q" type="search" placeholder="記事を検索" aria-label="記事を検索" />
