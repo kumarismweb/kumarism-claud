@@ -8,6 +8,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: kumagoro-favicon
+  cancel-in-progress: true
 jobs:
   create-favicon:
     runs-on: ubuntu-latest
@@ -26,4 +29,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/favicon.png
           git diff --cached --quiet || git commit -m "Create Kumagoro favicon"
+          git pull --rebase origin main
           git push
