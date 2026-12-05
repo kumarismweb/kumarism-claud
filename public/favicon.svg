@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <title>Kumarism くまごろう</title>
   <defs>
     <clipPath id="round"><rect x="0" y="0" width="64" height="64" rx="13"/></clipPath>
   </defs>
   <rect width="64" height="64" rx="13" fill="#ffffff"/>
-  <image href="https://kumarism.jp/wp-content/uploads/2040/12/97cf515463732c8f29d9b479572bcb23.jpg" x="0" y="0" width="64" height="64" preserveAspectRatio="xMidYMid slice" clip-path="url(#round)"/>
+  <image href="images/wordpress/2040/12/97cf515463732c8f29d9b479572bcb23.jpg" x="0" y="0" width="64" height="64" preserveAspectRatio="xMidYMid slice" clip-path="url(#round)"/>
 </svg>
