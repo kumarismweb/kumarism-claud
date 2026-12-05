@@ -1,29 +1,29 @@
-name: Create transparent Kumagoro mascot
+name: Build Kumagoro favicon
 on:
   push:
     branches: [main]
     paths:
       - ".github/workflows/process-kumagoro.yml"
-      - "scripts/remove-kumagoro-background.py"
+      - "scripts/create-kumagoro-favicon.py"
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
-  remove-background:
+  create-favicon:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install background removal
-        run: pip install "rembg[cpu]" pillow
-      - name: Create transparent PNG
-        run: python scripts/remove-kumagoro-background.py
-      - name: Commit generated PNG
+      - name: Create favicon
+        run: |
+          pip install pillow
+          python scripts/create-kumagoro-favicon.py
+      - name: Commit favicon
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/images/uploads/kumagoro-transparent.png
-          git diff --cached --quiet || git commit -m "Add transparent Kumagoro mascot PNG"
+          git add public/favicon.png
+          git diff --cached --quiet || git commit -m "Create Kumagoro favicon"
           git push
