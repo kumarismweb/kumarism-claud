@@ -35,7 +35,7 @@ const { category, posts } = Astro.props;
   <link rel="canonical" href={absoluteSiteUrl(`categories/${encodeURIComponent(category)}/`)} />
   <meta name="description" content={`${category}の記事。熊本の魅力をKumarismが紹介します。`} />
   <link rel="stylesheet" href={sitePath("styles/site.css")} />
-  <link rel="icon" href={sitePath("images/wordpress/2040/12/97cf515463732c8f29d9b479572bcb23.jpg")} type="image/jpeg"/>
+  <link rel="icon" type="image/png" href={sitePath("favicon.png")} sizes="512x512"/>
   <link rel="alternate" type="application/rss+xml" title="Kumarism RSS" href={sitePath("rss.xml")}/>
 </head>
 <body>
