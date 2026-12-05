@@ -35,7 +35,7 @@ const recentPosts = allPosts.sort((a,b) => b.data.publishedAt.getTime()-a.data.p
     <meta property="og:description" content={post.data.description} />
     <meta property="og:url" content={absoluteSiteUrl(`articles/${encodeURIComponent(post.data.slug)}/`)} />
     {post.data.thumbnail && <meta property="og:image" content={absoluteSiteUrl(post.data.thumbnail)} />}
-    <link rel="stylesheet" href={sitePath("styles/site.css")} /><link rel="icon" href={sitePath("favicon.svg")} type="image/svg+xml"/><link rel="alternate" type="application/rss+xml" title="Kumarism RSS" href={sitePath("rss.xml")}/>
+    <link rel="stylesheet" href={sitePath("styles/site.css")} /><link rel="icon" href={sitePath("images/wordpress/2040/12/97cf515463732c8f29d9b479572bcb23.jpg")} type="image/jpeg"/><link rel="alternate" type="application/rss+xml" title="Kumarism RSS" href={sitePath("rss.xml")}/>
     <title>{post.data.title} | Kumarism</title>
     <meta name="description" content={post.data.description} />
     <link rel="canonical" href={absoluteSiteUrl(`articles/${encodeURIComponent(post.data.slug)}/`)} />
