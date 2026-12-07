@@ -436,3 +436,9 @@ body{background:#f5f8fa}
 .article-content .article-toc a{color:var(--brand);text-decoration:none}
 .article-content .article-toc a:hover{text-decoration:underline}
 .article-content h2[id],.article-content h3[id]{scroll-margin-top:1.5rem}
+
+
+/* Consistent heading appearance and reliable in-page anchors in article view and editor preview */
+.article-content h2{margin:2.2em 0 1em;padding:.35em .65em;border-left:4px solid var(--brand);border-radius:var(--radius-sm);background:var(--brand-pale);color:var(--ink);font-size:1.45em;line-height:1.55;scroll-margin-top:1.5rem}
+.article-content h3{margin:1.8em 0 .8em;color:var(--brand-dark);font-size:1.2em;line-height:1.6;scroll-margin-top:1.5rem}
+.article-content [id]{scroll-margin-top:1.5rem}
