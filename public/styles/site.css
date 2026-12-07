@@ -433,6 +433,6 @@ body{background:#f5f8fa}
 .article-content .article-toc>ol{margin:.65em 0 0;padding-left:1.5em}
 .article-content .article-toc ol{line-height:1.85}
 .article-content .article-toc li{margin:.15em 0}
-.article-content .article-toc a{color:var(--link);text-decoration:none}
+.article-content .article-toc a{color:var(--brand);text-decoration:none}
 .article-content .article-toc a:hover{text-decoration:underline}
 .article-content h2[id],.article-content h3[id]{scroll-margin-top:1.5rem}
