@@ -587,3 +587,10 @@ img,video,iframe{max-width:100%;}
   .article-content { font-size: 16px !important; }
   .home-genre-grid { grid-template-columns: 1fr !important; }
 }
+
+
+/* Accessibility and contrast refinements */
+:root{--ink:#243746;--muted:#586f7e;--brand:#246b91;--heading-blue:#2d789f;--heading-blue-deep:#205f83}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #a65b00;outline-offset:3px}
+.story-meta,.story-date,.listing-count,.region-story-date,.sidebar-meta{color:#586f7e}
+.article-content h6{color:#526d7e}
