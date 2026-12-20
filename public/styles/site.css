@@ -518,3 +518,72 @@ img,video,iframe{max-width:100%;}
   .footer-nav{font-size:12px;}
 }
 @media(prefers-reduced-motion:reduce){.story-card,.category-pill{transition:none!important;}}
+
+
+/* Mobile layout v2 — target the actual Astro page classes. */
+@media (max-width: 760px) {
+  html { font-size: 16px !important; -webkit-text-size-adjust: 100%; }
+  body { min-width: 320px !important; width: 100%; overflow-x: hidden !important; font-size: 16px !important; line-height: 1.8 !important; }
+  .site-header { position: relative; }
+  .header-inner { width: calc(100% - 28px) !important; min-height: 0 !important; padding: 12px 0 8px !important; display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 8px !important; }
+  .site-brand { align-self: flex-start; }
+  .site-nav { width: 100% !important; display: flex !important; flex-wrap: nowrap !important; justify-content: flex-start !important; gap: 18px !important; overflow-x: auto !important; overflow-y: hidden !important; padding: 4px 0 10px !important; white-space: nowrap !important; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav a { flex: 0 0 auto !important; display: inline-flex; align-items: center; min-height: 40px; padding: 4px 0 !important; font-size: 14px !important; }
+  .nav-search { display: none !important; }
+  .page-shell, .hero-inner, .footer-inner { width: calc(100% - 32px) !important; }
+  .legacy-hero { min-height: 0 !important; }
+  .legacy-hero .hero-inner { min-height: 290px !important; padding: 42px 0 !important; align-items: center !important; }
+  .legacy-hero .hero-copy { max-width: 100% !important; }
+  .legacy-hero .hero-kicker { font-size: clamp(28px, 8vw, 42px) !important; line-height: 1.25 !important; margin-bottom: 14px !important; }
+  .legacy-hero .hero-title { font-size: clamp(18px, 4.8vw, 22px) !important; line-height: 1.65 !important; }
+  .legacy-hero .hero-note { font-size: 15px !important; line-height: 1.8 !important; }
+  .hero-ornament { width: 35% !important; opacity: .55; }
+  .section-block { padding: 38px 0 !important; }
+  .section-head { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 10px !important; margin-bottom: 20px !important; }
+  .section-head h2 { font-size: 24px !important; line-height: 1.45 !important; }
+  .page-title { font-size: clamp(27px, 7vw, 36px) !important; line-height: 1.4 !important; }
+  .page-intro { font-size: 15px !important; line-height: 1.85 !important; }
+  .story-grid, .listing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 22px 14px !important; }
+  .story-title { font-size: 16px !important; line-height: 1.6 !important; }
+  .story-description { font-size: 14px !important; line-height: 1.7 !important; }
+  .story-meta { font-size: 11px !important; }
+  .category-cloud { gap: 8px !important; }
+  .category-pill { font-size: 14px !important; padding: 9px 12px !important; }
+  .listing-tools { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 10px !important; }
+  .listing-tools input { width: 100% !important; min-height: 46px !important; font-size: 16px !important; }
+  .article-layout { width: calc(100% - 28px) !important; margin: 24px auto 54px !important; }
+  .article-heading h1 { font-size: clamp(25px, 6.5vw, 34px) !important; line-height: 1.5 !important; }
+  .article-byline { font-size: 12px !important; gap: 8px !important; }
+  .article-content { font-size: 16px !important; line-height: 1.95 !important; }
+  .article-content h1 { font-size: 1.6em !important; }
+  .article-content h2 { font-size: 1.35em !important; line-height: 1.5 !important; }
+  .article-content h3 { font-size: 1.15em !important; }
+  .article-content img, .article-thumbnail, .article-content video, .article-content iframe { max-width: 100% !important; height: auto; }
+  .article-content table { display: block !important; width: 100% !important; max-width: 100% !important; overflow-x: auto !important; }
+  .article-info-box dl { grid-template-columns: 1fr !important; }
+  .home-discovery { width: calc(100% - 28px) !important; grid-template-columns: 1fr !important; padding: 20px 16px !important; gap: 12px !important; }
+  .home-discovery-links { grid-column: 1 !important; flex-wrap: wrap; }
+  .home-area-section { grid-template-columns: 1fr !important; }
+  .home-area-list { min-width: 0 !important; }
+  .home-genre-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .footer-top { flex-direction: column !important; gap: 16px !important; }
+  .footer-nav { display: flex !important; flex-wrap: wrap !important; gap: 12px 16px !important; font-size: 13px !important; }
+}
+@media (max-width: 520px) {
+  .brand-word { font-size: 26px !important; }
+  .brand-tagline { font-size: 10px !important; }
+  .site-nav { gap: 16px !important; }
+  .site-nav a { font-size: 13px !important; }
+  .legacy-hero .hero-inner { min-height: 260px !important; padding: 34px 0 !important; }
+  .legacy-hero .hero-kicker { font-size: 30px !important; }
+  .legacy-hero .hero-title { font-size: 18px !important; }
+  .story-grid, .listing-grid { grid-template-columns: 1fr !important; gap: 24px !important; }
+  .story-image { aspect-ratio: 16 / 9 !important; }
+  .story-title { font-size: 18px !important; }
+  .section-head h2 { font-size: 22px !important; }
+  .article-layout { width: calc(100% - 24px) !important; }
+  .article-heading h1 { font-size: 26px !important; }
+  .article-content { font-size: 16px !important; }
+  .home-genre-grid { grid-template-columns: 1fr !important; }
+}
