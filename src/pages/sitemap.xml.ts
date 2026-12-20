@@ -3,6 +3,7 @@ import type { APIRoute } from 'astro';
 import { GENRES, getPostArea, getPostGenres } from '../lib/classification';
 
 // Astro's BASE_URL already ends with "/". Normalize it before joining page paths.
+// Sitemap output is rebuilt and deployed immediately on every source update.
 const site = new URL(import.meta.env.BASE_URL, import.meta.env.SITE).toString().replace(/\/$/, '');
 const xml = (value: string) => value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
 
