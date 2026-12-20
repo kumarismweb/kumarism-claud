@@ -9,6 +9,20 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
+const articleUrl = absoluteSiteUrl(`articles/${encodeURIComponent(post.data.slug)}/`);
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.publishedAt.toISOString(),
+  author: { '@type': 'Organization', name: post.data.author || 'Kumarism' },
+  publisher: { '@type': 'Organization', name: 'Kumarism' },
+  articleSection: getPostArea(post.data),
+  ...(post.data.thumbnail ? { image: absoluteSiteUrl(post.data.thumbnail) } : {}),
+  ...(post.data.keywords?.length ? { keywords: post.data.keywords.join(', ') } : {})
+};
 const { Content } = await render(post);
 const area = getPostArea(post.data);
 const genres = getPostGenres({ ...post.data, slug: post.data.slug });
@@ -39,6 +53,7 @@ const recentPosts = allPosts.sort((a,b) => b.data.publishedAt.getTime()-a.data.p
     <title>{post.data.title} | Kumarism</title>
     <meta name="description" content={post.data.description} />
     <link rel="canonical" href={absoluteSiteUrl(`articles/${encodeURIComponent(post.data.slug)}/`)} />
+    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   </head>
   <body>
     <header class="site-header"><div class="header-inner"><a class="site-brand" href={sitePath("")}><span class="brand-word">Kumarism</span><span class="brand-tagline">For us<br/>For Kumamoto</span></a><nav class="site-nav" aria-label="メインナビ"><a href={sitePath("")}>ホーム</a><a href={sitePath("articles/")}>記事を読む</a><a href={sitePath("categories/")}>エリアから探す</a><a href={sitePath("genres/")}>ジャンルから探す</a><a href={sitePath("about/")}>私たちについて</a><a href={sitePath("imadoki/")}>連載・活動</a></nav></div></header>
