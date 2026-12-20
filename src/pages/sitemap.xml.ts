@@ -9,7 +9,7 @@ export const GET: APIRoute = async () => {
   const posts = await getCollection('posts', ({ data }) => data.draft !== true && data.publishedAt <= new Date());
   const categories = [...new Set(posts.map(post => getPostArea(post.data)))];
   const urls = [
-    '/', '/articles/', '/categories/', '/genres/', '/about/',
+    '/', '/articles/', '/categories/', '/genres/', '/about/', '/imadoki/',
     ...GENRES.filter(genre => posts.some(post => getPostGenres({ ...post.data, slug: post.data.slug }).includes(genre))).map(genre => `/genres/${encodeURIComponent(genre)}/`),
     ...posts.map(post => `/articles/${encodeURIComponent(post.data.slug)}/`),
     ...categories.map(category => `/categories/${encodeURIComponent(category)}/`)
