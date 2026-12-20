@@ -81,6 +81,12 @@ const recentPosts = allPosts.sort((a,b) => b.data.publishedAt.getTime()-a.data.p
       (() => {
         const content = document.querySelector('.article-content');
         if (!content) return;
+        // Remove legacy SANGO heading icons imported from WordPress.
+        const removeLegacyHeadingIcons = () => {
+          content.querySelectorAll('h1 i.fas, h2 i.fas, h3 i.fas, h4 i.fas, h5 i.fas, h6 i.fas, h1 i.far, h2 i.far, h3 i.far, h4 i.far, h5 i.far, h6 i.far').forEach(icon => icon.remove());
+          content.querySelectorAll('h1 .sgb-heading__inner, h2 .sgb-heading__inner, h3 .sgb-heading__inner, h4 .sgb-heading__inner, h5 .sgb-heading__inner, h6 .sgb-heading__inner').forEach(inner => inner.classList.remove('with-icon'));
+        };
+        removeLegacyHeadingIcons();
         let lastSignature = '';
         const build = () => {
           const headings = [...content.querySelectorAll('h2, h3')];
