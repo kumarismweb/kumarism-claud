@@ -1,3 +1,10 @@
 {
-  "locks": {}
+  "locks": {
+    "test": {
+      "login": "kumarismweb",
+      "sessionId": "aeb5ceeb-75fa-4ca7-83c6-1ac94055dd35",
+      "updatedAt": "2026-12-23T11:52:12.556Z",
+      "expiresAt": 1798027152556
+    }
+  }
 }
