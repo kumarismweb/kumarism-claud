@@ -3,12 +3,12 @@ title: "【テスト】編集室の動作確認用記事"
 slug: "editor-test-post"
 description: "develop編集室の表示・保存動作を確認するためのテスト記事です。"
 area: "熊本県内全域"
-genres: ["イベント"]
-keywords: ["テスト", "編集室"]
-publishedAt: "2026-12-23T21:00:00+09:00"
-author: "Kumarism編集部"
+genres: []
+keywords: ["テスト","編集室"]
+publishedAt: "2026-12-23T21:21:00+09:00"
+author: Kumarism編集部
 thumbnail: ""
-draft: true
+draft: false
 ---
 
 # 編集室のテスト記事
