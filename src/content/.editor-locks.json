@@ -1,10 +1,3 @@
 {
-  "locks": {
-    "loiseaubleu": {
-      "login": "kumarismweb",
-      "sessionId": "2cab9cda-7cae-4c54-9b03-3ea98c85ea14",
-      "updatedAt": "2026-12-27T01:25:03.809Z",
-      "expiresAt": 1798335123809
-    }
-  }
+  "locks": {}
 }
