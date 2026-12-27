@@ -5,10 +5,10 @@ description: "develop編集室の表示・保存動作を確認するための�
 area: "熊本県内全域"
 genres: []
 keywords: ["テスト","編集室"]
-publishedAt: "2026-12-23T21:21:00+09:00"
+publishedAt: "2026-12-27T11:00:00+09:00"
 author: Kumarism編集部
 thumbnail: ""
-draft: false
+draft: true
 ---
 
 # 編集室のテスト記事
