@@ -11,6 +11,12 @@
       "sessionId": "a5ca3d2c-9f98-42f0-8bb6-285c00dc4c7d",
       "updatedAt": "2026-12-29T01:23:47.484Z",
       "expiresAt": 1798507847484
+    },
+    "editor-test-post": {
+      "login": "kumarismweb",
+      "sessionId": "d4b25d37-9b19-4629-8285-eef967bb40ca",
+      "updatedAt": "2026-12-29T15:46:14.682Z",
+      "expiresAt": 1798559594682
     }
   }
 }
