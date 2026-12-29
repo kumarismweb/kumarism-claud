@@ -11,6 +11,7 @@ on:
     branches: [main, develop]
     paths:
       - "src/content/posts/**"
+      - "src/content/test-posts/**"
       - "src/pages/**"
       - "public/styles/site.css"
       - ".github/workflows/astro-build.yml"
