@@ -3,11 +3,12 @@ on:
   pull_request:
     paths:
       - "src/content/posts/**"
+      - "src/content/test-posts/**"
       - "src/pages/**"
       - "public/styles/site.css"
       - ".github/workflows/astro-build.yml"
   push:
-    branches: [main]
+    branches: [main, develop]
     paths:
       - "src/content/posts/**"
       - "src/pages/**"
@@ -39,37 +40,12 @@ jobs:
           const fs = require('node:fs');
           const before = process.env.BEFORE_SHA;
           const after = process.env.AFTER_SHA;
-          const raw = execFileSync('git', ['-c','core.quotepath=false','diff','--name-status','-z',before,after,'--','src/content/posts'], {encoding:'utf8'});
-          const fields = raw.split('\0').filter(Boolean);
-          const rows = [];
-          for (let i=0; i<fields.length;) {
-            const status=fields[i++];
-            if (status.startsWith('R') || status.startsWith('C')) rows.push({status,oldPath:fields[i++],path:fields[i++]});
-            else rows.push({status,path:fields[i++]});
-          }
-          const scalar = v => { v=v.trim(); if(v==='true')return true; if(v==='false')return false; if(v.startsWith('"')){try{return JSON.parse(v)}catch{}} return v.replace(/^['"]|['"]$/g,''); };
-          const isPublicNow = raw => {
-            const m=raw.match(/^---\s*\r?\n([\s\S]*?)\r?\n---/); if(!m)return false;
-            const f={}; for(const line of m[1].split(/\r?\n/)){const i=line.indexOf(':');if(i>0)f[line.slice(0,i).trim()]=scalar(line.slice(i+1));}
-            const date=new Date(f.publishedAt).getTime();
-            return f.draft!==true && Number.isFinite(date) && date<=Date.now();
-          };
-          let notify=false;
-          const siteChanges=execFileSync('git',['diff','--name-only','-z',before,after,'--','src/pages','public/styles/site.css'],{encoding:'utf8'}).split('\0').filter(Boolean);
-          if(siteChanges.length)notify=true;
-          for(const row of rows){
-            if(row.status==='D'){
-              const old=execFileSync('git',['show',before+':'+row.path],{encoding:'utf8'});
-              if(isPublicNow(old))notify=true;
-            } else {
-              const current=fs.readFileSync(row.path,'utf8');
-              if(isPublicNow(current))notify=true;
-              if(row.status.startsWith('R')){
-                const old=execFileSync('git',['show',before+':'+row.oldPath],{encoding:'utf8'});
-                if(isPublicNow(old))notify=true;
-              }
-            }
-          }
+          const contentDir = process.env.GITHUB_REF_NAME === 'develop' ? 'src/content/test-posts' : 'src/content/posts';
+          const changedContent = execFileSync('git', ['diff','--name-only','-z',before,after,'--',contentDir], {encoding:'utf8'}).split('\0').filter(Boolean);
+          const siteChanges = execFileSync('git', ['diff','--name-only','-z',before,after,'--','src/pages','public/styles/site.css'], {encoding:'utf8'}).split('\0').filter(Boolean);
+          // Refresh the editor index for every article change, including drafts.
+          // The Pages workflow separately excludes drafts from public article pages.
+          const notify = changedContent.length > 0 || siteChanges.length > 0;
           if(!notify){console.log('No public article changed; deployment skipped.');process.exit(0);}
           if(!process.env.GH_TOKEN){throw new Error('PAGES_DISPATCH_TOKEN is not configured; cannot trigger the Pages deployment.');}
           fetch('https://api.github.com/repos/kumarismweb/kumarism/dispatches',{
